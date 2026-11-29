@@ -4,6 +4,7 @@ main:has(>#history:not([hidden])){max-width:1280px;padding:38px 44px 64px}
 #history .page-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:30px}
 #history h1{font-size:32px;line-height:1.3;margin:0 0 8px;font-weight:750;letter-spacing:0}
 #history #guild-history-description{color:var(--history-muted);font-size:15px;margin:0;word-break:keep-all}
+#history #guild-history-description [data-section-description-text]{white-space:pre-wrap;overflow-wrap:anywhere}
 #history button{font:inherit;cursor:pointer}
 #history .history-add{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid #28645e;background:#28645e;border-radius:4px;color:white;font-size:15px;white-space:nowrap}
 #history .history-add svg{width:18px;height:18px}
