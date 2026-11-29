@@ -97,7 +97,7 @@ main:has(>#history:not([hidden])){max-width:1280px;padding:38px 44px 64px}
 #history .guild-history-week{scroll-margin-top:140px}
 #history .guild-history-form{padding:16px 0 16px 82px;margin:0;border-color:#e0e6e5}
 #history .guild-history-form input,#history .guild-history-editor{min-height:44px;font-size:15px;min-width:0;max-width:100%;box-sizing:border-box}
-#history .guild-history-editor{flex-basis:100%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+#history .guild-history-editor{flex-basis:100%;min-height:96px;max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
 #history .guild-history-form :is(.primary-button,.secondary-button){min-height:40px;font-size:14px}
 #history .guild-history-toolbar button{height:36px;min-width:40px}
 #history .guild-history-move-controls button{min-height:40px}
