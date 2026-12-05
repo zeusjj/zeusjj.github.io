@@ -108,6 +108,8 @@ input,select,textarea{color:var(--ink)}
 /* Keep the roster role visible beside the member identity. */
 .member-grid{--role-width:82px;--identity-width:calc(var(--number-width) + var(--name-width) + var(--class-width) + var(--role-width))}
 #member-table .role-column{width:var(--role-width)}
+.rich-editor .guild-video-placeholder{padding:16px;border:1px dashed #94aaa4;background:#f0f6f4;color:#345b54;text-align:center}
+.rich-content .guild-video-placeholder{white-space:normal}
 #member-table .member-role{position:sticky;left:calc(var(--number-width) + var(--class-width) + var(--name-width));z-index:2;background:#fff;color:#697c72;font-size:11px}
 #member-table th.member-role{background:#f5f8f7;z-index:4}
 #member-table tbody tr:hover .member-role{background:#f7faf8}

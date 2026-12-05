@@ -510,7 +510,7 @@ async function copyTipLink(id,button,board='tips'){
   } catch{status.textContent='링크를 직접 복사해주세요.';window.prompt('게시글 공유 링크',url.href);}
 }
 function createTipVideo(body,tip){
-  const figure=element('figure',undefined,'tip-video-attachment'),player=element('video'),status=element('p',undefined,'tip-video-status');player.controls=true;player.preload='none';player.playsInline=true;player.setAttribute('aria-label','팁 영상');status.setAttribute('role','status');figure.append(player,status);body.append(figure);let objectUrl='',request=null,generation=0;
+  const figure=element('figure',undefined,'tip-video-attachment'),player=element('video'),status=element('p',undefined,'tip-video-status');player.controls=true;player.preload='none';player.playsInline=true;player.setAttribute('aria-label','팁 영상');status.setAttribute('role','status');figure.append(player,status);const slot=body.querySelector('.guild-video-placeholder');if(slot)slot.replaceChildren(figure);else body.append(figure);let objectUrl='',request=null,generation=0;
   return {load(){if(objectUrl||request)return;const current=++generation;status.textContent='영상을 불러오는 중입니다.';request=fetch(tipVideoUrl(tip.id),{headers:window.GuildAuth?.headers(),cache:'no-store',signal:AbortSignal.timeout(120000)}).then(response=>{if(!response.ok)throw new Error('로그인 상태를 확인하고 영상을 다시 열어주세요.');return response.blob();}).then(blob=>{if(current!==generation)return;if(blob.type!=='video/mp4')throw new Error('영상 형식을 확인하지 못했습니다.');objectUrl=URL.createObjectURL(blob);player.src=objectUrl;player.load();status.textContent='';}).catch(error=>{if(current===generation)status.textContent=error.name==='TimeoutError'?'영상 응답 시간이 초과되었습니다. 다시 열어주세요.':error.message;}).finally(()=>{if(current===generation)request=null;});},stop(){generation++;request=null;player.pause();player.removeAttribute('src');player.load();if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl='';status.textContent='';}};
 }
 function createTipPrivateImages(body,tip){
@@ -596,10 +596,19 @@ function tipManageForm(tip,mode,item,body){
   const cancel=element('button','취소','secondary-button');cancel.type='button';cancel.addEventListener('click',()=>{form.remove();applyPendingTips();});
   const submit=element('button',mode==='edit'?'저장':'삭제',mode==='edit'?'primary-button':'danger-button');submit.type='submit';actions.append(status,cancel,submit);form.append(actions);
   const attachments=mode==='edit'?GuildRich.editor(form,{status,content:tip.content,images:tip.images || [],url:image=>tipImageUrl(tip.id,image.id),encode:encodeNoticeImage}):null;
+  let editVideo=null,videoIndex=0;
+  if(attachments){
+    const picker=element('input'),attach=element('button',undefined,'secondary-button');picker.type='file';picker.accept='video/mp4,.mp4';picker.hidden=true;
+    attach.type='button';attach.title='커서 위치에 영상 첨부';attach.setAttribute('aria-label','영상 첨부');const icon=element('i');icon.dataset.lucide='video';attach.append(icon,document.createTextNode(' 영상 첨부'));
+    attach.addEventListener('click',()=>{videoIndex=(attachments.quill.getSelection(true)||{index:attachments.quill.getLength()-1}).index;picker.click();});
+    picker.addEventListener('change',()=>{const file=picker.files?.[0];if(!file)return;if(!/\.mp4$/i.test(file.name)||file.type&&file.type!=='video/mp4'||file.size>25000000){status.textContent='25MB 이하의 MP4 영상을 선택해주세요.';picker.value='';return;}editVideo=file;if(!attachments.quill.getContents().ops.some(op=>op.insert?.guildVideo===true)){attachments.quill.insertEmbed(videoIndex,'guildVideo',true,'user');attachments.quill.setSelection(videoIndex+1,0,'silent');}status.textContent=file.name+' · 저장 시 업로드됩니다.';});
+    actions.prepend(attach,picker);
+  }
   form.addEventListener('submit',async event=>{
     event.preventDefault();submit.disabled=true;cancel.disabled=true;status.textContent='처리 중입니다.';
     try{
       const values=Object.fromEntries(new FormData(form));if(mode==='edit')values.members_only=form.elements.members_only.checked;if(attachments)Object.assign(values,await attachments.values());
+      if(editVideo){status.textContent='영상을 업로드 중입니다.';const uploaded=await fetch(tipVideoUrl(tip.id),{method:'PUT',headers:{'Content-Type':'video/mp4',...window.GuildAuth?.headers()},body:editVideo,signal:AbortSignal.timeout(180000)});const uploadResult=await uploaded.json();if(!uploaded.ok)throw new Error(uploadResult.error||'영상을 올리지 못했습니다.');editVideo=null;}
       const response=await fetch(tipsApi+'/'+encodeURIComponent(tip.id),{method:mode==='edit'?'PUT':'DELETE',headers:{'Content-Type':'application/json',...window.GuildAuth?.headers()},body:JSON.stringify(values),signal:AbortSignal.timeout(60000)});
       const result=await response.json();if(response.status===401){window.GuildAuth?.invalidate();tipLogin();}if(!response.ok)throw new Error(result.error || '처리하지 못했습니다.');
       const id=tip.id;if(mode==='delete' && sharedTipId()===id)history.replaceState(null,'','#tips');
