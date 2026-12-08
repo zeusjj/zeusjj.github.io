@@ -154,7 +154,7 @@ function renderWeeklyStats(){
   const summary=weeklyOverview({...source,rules:rulesWithWeeklyGoal(effectiveRules,savedGoal)},start,today),growth=summary.growth;
   const latestRows=summary.last?source.members.filter(row=>Number.isFinite(row[summary.last.index])):[],mean=latestRows.length?latestRows.reduce((sum,row)=>sum+row[summary.last.index],0)/latestRows.length:null;
   const average=growth.length?growth.reduce((sum,row)=>sum+row.value,0)/growth.length:null;
-  const temporary=new Set(source.temporaryMembers??[]),memberCount=source.members.filter(row=>!temporary.has(row[report.nameIndex])).length;
+  const memberCount=source.members.length;
   document.getElementById('weekly-caption').textContent=short(summary.start)+' ~ '+short(summary.end)+' · '+short(summary.until)+' 기준 · 현재 길드원 '+memberCount+'명';
   let goalLine=document.getElementById('weekly-growth-goal');
   if(!goalLine){goalLine=el('p',undefined,'weekly-growth-goal');goalLine.id='weekly-growth-goal';document.querySelector('#weekly>.page-heading').append(goalLine);}
