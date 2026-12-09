@@ -21,6 +21,11 @@
 #member-password-dialog{width:min(420px,calc(100% - 32px));border:1px solid var(--line);border-radius:6px;background:var(--page);color:var(--ink);padding:24px}
 .member-password-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
 .member-password-heading h2{font-size:19px;margin:0}
+#member-login-greeting{box-sizing:border-box;width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:24px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);box-shadow:0 16px 48px #0003}
+#member-login-greeting::backdrop{background:#14252380}
+#member-login-greeting h2{margin:0 0 16px;font-size:19px}
+#member-login-greeting p{margin:0 0 24px;font-size:16px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+#member-login-greeting button{min-height:44px}
 #profile-viewer-controls{display:flex;align-items:center;gap:6px;max-width:100%}
 #profile-viewer-controls[hidden]{display:none}
 #profile-viewer{width:230px;max-width:calc(100% - 50px)}

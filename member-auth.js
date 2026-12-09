@@ -12,10 +12,24 @@ import {passwordKeys} from './password-keyboard.js?v=20261021-198';
     const response=await fetch(api+path,{method,headers:{...(body?{'Content-Type':'application/json'}:{}),...(auth?headers():{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(15000)});
     const data=await response.json();if(!response.ok){const error=new Error(data.error||'요청을 처리하지 못했습니다.');error.status=response.status;throw error;}return data;
   }
-  async function signIn(username,password){const data=await request('/login',{method:'POST',auth:false,body:{username,password:passwordKeys(password)}});apply(data);return data;}
+  async function signIn(username,password){const data=await request('/login',{method:'POST',auth:false,body:{username,password:passwordKeys(password)}});apply(data);showLoginGreeting();return data;}
   async function signOut(){await request('/session',{method:'DELETE'});apply(null);}
+  function showLoginGreeting(){
+    if(user?.username!=='주영이는휴식중')return;
+    let greeting=document.getElementById('member-login-greeting');
+    if(!greeting){
+      greeting=node('dialog');greeting.id='member-login-greeting';greeting.setAttribute('aria-labelledby','member-login-greeting-title');greeting.setAttribute('aria-describedby','member-login-greeting-message');
+      const title=node('h2','주영님께');title.id='member-login-greeting-title';
+      const message=node('p','주영님 잘지내시나요? 갑자기 사라져서 길드원들이 많이 걱정하고있어요');message.id='member-login-greeting-message';
+      const confirm=node('button','확인');confirm.type='button';confirm.className='primary-button';confirm.autofocus=true;confirm.addEventListener('click',()=>greeting.close());
+      const actions=node('div');actions.className='form-actions';actions.append(confirm);greeting.append(title,message,actions);document.body.append(greeting);
+      greeting.addEventListener('click',event=>{if(event.target!==greeting)return;const box=greeting.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)greeting.close();});
+    }
+    if(!greeting.open)greeting.showModal();
+  }
   function apply(data,persist=true){
     generation++;user=data?.user||null;token=user?data.token:'';expiresAt=user?data.expiresAt:0;clearTimeout(timer);
+    if(user?.username!=='주영이는휴식중')document.getElementById('member-login-greeting')?.close();
     if(persist)try{if(user)localStorage.setItem(key,JSON.stringify({token,expiresAt}));else localStorage.removeItem(key);}catch{}
     window.GuildNickname?.set(user?.nickname||'');
     if(user)timer=setTimeout(()=>expiresAt>Date.now()?restore():apply(null),Math.min(2147483647,Math.max(0,expiresAt-Date.now())));
@@ -61,9 +75,9 @@ import {passwordKeys} from './password-keyboard.js?v=20261021-198';
     catch(error){status.textContent=error.status?error.message:'연결하지 못했습니다. 다시 시도해주세요.';if(error.status===401){dialog.close();apply(null);location.hash='login';}}
     finally{submit.disabled=false;}
   });
-  async function restore(){
+  async function restore(showGreeting=false){
     const value=saved(),version=++generation;if(!value){apply(null,false);return;}token=value.token;
-    try{const data=await request('/session');if(generation===version)apply({...data,token:value.token},false);}
+    try{const data=await request('/session');if(generation===version){apply({...data,token:value.token},false);if(showGreeting)showLoginGreeting();}}
     catch(error){if(generation===version){apply(null,error.status===401);if(!error.status)announce('로그인 상태를 확인하지 못했습니다. 새로고침 후 다시 확인해주세요.');}}
   }
   let visitBusy=false;
@@ -75,5 +89,5 @@ import {passwordKeys} from './password-keyboard.js?v=20261021-198';
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)trackVisit();});
   window.addEventListener('pageshow',trackVisit);
   window.addEventListener('storage',event=>{if(event.key===key)restore();});
-  window.GuildNickname?.set('');renderHeader();renderForms();restore();
+  window.GuildNickname?.set('');renderHeader();renderForms();restore(true);
 })();
