@@ -21,6 +21,8 @@ import {passwordKeys} from './password-keyboard.js?v=20261021-198';
       greeting=node('dialog');greeting.id='member-login-greeting';greeting.setAttribute('aria-labelledby','member-login-greeting-title');greeting.setAttribute('aria-describedby','member-login-greeting-message');
       const title=node('h2','주영님께');title.id='member-login-greeting-title';
       const message=node('p','주영님 잘지내시나요? 갑자기 사라져서 길드원들이 많이 걱정하고있어요');message.id='member-login-greeting-message';
+      const link=node('a','안부 한 번 전해 주세요');link.href='https://open.kakao.com/o/s5vRShYi';link.target='_blank';link.rel='noopener noreferrer';
+      message.append(document.createElement('br'),document.createElement('br'),document.createTextNode('분위기메이커가 하루아침에 사라져서 너무 허전해졌네요'),document.createElement('br'),link);
       const confirm=node('button','확인');confirm.type='button';confirm.className='primary-button';confirm.autofocus=true;confirm.addEventListener('click',()=>greeting.close());
       const actions=node('div');actions.className='form-actions';actions.append(confirm);greeting.append(title,message,actions);document.body.append(greeting);
       greeting.addEventListener('click',event=>{if(event.target!==greeting)return;const box=greeting.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)greeting.close();});

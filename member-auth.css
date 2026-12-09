@@ -25,6 +25,8 @@
 #member-login-greeting::backdrop{background:#14252380}
 #member-login-greeting h2{margin:0 0 16px;font-size:19px}
 #member-login-greeting p{margin:0 0 24px;font-size:16px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+#member-login-greeting a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#member-login-greeting a:hover{color:var(--ink)}
 #member-login-greeting button{min-height:44px}
 #profile-viewer-controls{display:flex;align-items:center;gap:6px;max-width:100%}
 #profile-viewer-controls[hidden]{display:none}
