@@ -4,7 +4,7 @@
   const bitmap=document.createElement('canvas');bitmap.width=bitmap.height=120;const pixels=bitmap.getContext('2d');
   let board=null,revision=-1,me=null,selected=null,zoom=1,pan={x:0,y:0},width=0,height=0;
   let generation=0,busy=false,reading=false,seen=-1,seenBusy=false,offset=0,lastSync=0,pending=null;
-  let pollTimer,badgeTimer,authKey='',paintLockedUntil=0;
+  let pollTimer,badgeTimer,authKey='',paintLockedUntil=0,ownReadyAt=0;
   const requests=new Set(),pointers=new Map();let gesture=null;
   const identity=()=>window.GuildAuth?.expiresAt>Date.now()?window.GuildAuth.user?.username:null;
   const active=()=>!!identity()&&location.hash==='#territory'&&!$('canvas').closest('[hidden]')&&!document.hidden;
@@ -65,11 +65,14 @@
   canvas.addEventListener('pointerup',e=>{if(gesture&&!gesture.moved&&board){const p=point(e),g=geometry(),x=Math.floor((p.x-g.x)/g.scale),y=Math.floor((p.y-g.y)/g.scale);if(x>=0&&x<120&&y>=0&&y<120){selected={x,y};$('feedback').textContent='';renderControls();draw();}}pointers.delete(e.pointerId);if(!pointers.size)gesture=null;});
   canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);gesture=null;});
   function renderRankings(){
-    const list=$('ranking');list.replaceChildren();const owners=board.players.filter(p=>p.pixels>0);
-    if(!owners.length){const empty=node('li','아직 칠해진 땅이 없습니다.');empty.className='territory-ranking-empty';list.append(empty);}
-    owners.forEach((p,index)=>{const row=node('li');row.dataset.me=String(p.id===me.id);const swatch=node('i');swatch.className='territory-rank-color';swatch.style.background=p.color;row.append(node('span',index+1),swatch,node('span',p.nickname+(p.id===me.id?' (나)':'')),node('strong',nf.format(p.pixels)));list.append(row);});
+    for(const [id,metric] of [['ranking','pixels'],['total-ranking','totalPaints']]){
+      const list=$(id),scrollTop=list.scrollTop,players=[...board.players].sort((a,b)=>(b[metric]||0)-(a[metric]||0)||a.id-b.id);
+      const rows=players.map((p,index)=>{const row=node('li');row.dataset.me=String(p.id===me.id);const swatch=node('i');swatch.className='territory-rank-color';swatch.style.background=p.color;const name=node('span',p.nickname+(p.id===me.id?' (나)':''));name.title=name.textContent;row.append(node('span',index+1),swatch,name,node('strong',nf.format(p[metric]||0)));return row;});
+      if(!rows.length){const empty=node('li','아직 참여자가 없습니다.');empty.className='territory-ranking-empty';rows.push(empty);}
+      list.replaceChildren(...rows);list.scrollTop=scrollTop;
+    }
     const mine=board.players.find(p=>p.id===me.id);$('score').textContent=nf.format(mine?.pixels||0)+'칸';$('my-color').style.background=mine?.color||'#8ca397';
-    const occupied=owners.reduce((sum,p)=>sum+p.pixels,0);$('occupied').textContent=nf.format(occupied)+'칸 점령 · '+(occupied/14400*100).toFixed(1)+'%';$('revision').textContent='참여 '+owners.length+'명';
+    const occupied=board.players.reduce((sum,p)=>sum+p.pixels,0);$('occupied').textContent=nf.format(occupied)+'칸 점령 · '+(occupied/14400*100).toFixed(1)+'%';$('revision').textContent='참여 '+board.players.length+'명';
   }
   function renderControls(){
     if(!me)return;const now=serverNow(),extra=me.nextChargeAt&&now>=me.nextChargeAt?Math.floor((now-me.nextChargeAt)/60000)+1:0,charges=Math.min(100,me.charges+extra);
@@ -77,16 +80,17 @@
     $('charges').textContent=charges;$('charge-bar').value=charges;$('recharge').textContent=next?'다음 충전 '+Math.max(0,Math.ceil((next-now)/1000))+'초 · 1분마다 +1':'충전 완료 · 최대 100회';
     const owner=selected&&board?.players.find(p=>p.id===board.cells[selected.y*120+selected.x]);
     $('coordinate').textContent=selected?`${selected.x+1}, ${selected.y+1}`:'선택한 칸 없음';$('owner').textContent=selected?(owner?.nickname||'빈 땅'):'-';
-    const cooldown=Math.max((me.readyAt||0)-now,paintLockedUntil-Date.now());
+    // This tab's request time is already part of its cooldown; only newer actions from another tab use the server deadline.
+    const cooldown=Math.max(me.readyAt>ownReadyAt?me.readyAt-now:0,paintLockedUntil-performance.now());
     const button=$('paint');button.disabled=busy||!selected||!board||!identity()||(!pending&&(charges<1||cooldown>0||owner?.id===me.id));
     button.querySelector('span').textContent=busy?'칠하는 중':pending?'다시 시도':cooldown>0?(Math.ceil(cooldown/100)/10).toFixed(1)+'초 대기':owner?.id===me.id?'내 땅':'칠하기';
     if(Date.now()-lastSync>15000&&active())status('재연결 중',true);
   }
   async function paint(){
     if(!active()||$('paint').disabled)return;busy=true;const gen=generation;
-    pending ||= {...selected,id:crypto.randomUUID()};renderControls();
-    try{const result=await request('/paint',pending);if(gen!==generation)return;pending=null;paintLockedUntil=result.unchanged?0:Date.now()+Math.max(0,(result.me.readyAt||0)-result.serverNow);accept(result);$('feedback').textContent=result.unchanged?'이미 내 땅입니다.':result.captured?`둘러싼 ${nf.format(result.captured)}칸을 함께 획득했습니다.`:'1칸을 칠했습니다.';}
-    catch(e){if(gen!==generation)return;if(e.status&&e.status<500){pending=null;if(e.data?.readyAt)paintLockedUntil=Date.now()+Math.max(0,e.data.readyAt-e.data.serverNow);}handleError(e);if(pending)$('feedback').textContent='결과 확인이 필요합니다. 다시 시도해도 중복 차감되지 않습니다.';refresh();}
+    if(!pending){pending={...selected,id:crypto.randomUUID()};paintLockedUntil=performance.now()+2000;}renderControls();
+    try{const result=await request('/paint',pending);if(gen!==generation)return;pending=null;if(result.unchanged)paintLockedUntil=0;else ownReadyAt=Math.max(ownReadyAt,result.readyAt||0);accept(result);$('feedback').textContent=result.unchanged?'이미 내 땅입니다.':result.captured?`둘러싼 ${nf.format(result.captured)}칸을 함께 획득했습니다.`:'1칸을 칠했습니다.';}
+    catch(e){if(gen!==generation)return;if(e.status&&e.status<500){pending=null;if(e.data?.readyAt)paintLockedUntil=performance.now()+Math.max(0,e.data.readyAt-e.data.serverNow);}handleError(e);if(pending)$('feedback').textContent='결과 확인이 필요합니다. 다시 시도해도 중복 차감되지 않습니다.';refresh();}
     finally{if(gen===generation){busy=false;renderControls();}}
   }
   $('paint').onclick=paint;
@@ -96,7 +100,7 @@
   });
   function schedule(){clearInterval(pollTimer);clearInterval(badgeTimer);if(active()){refresh();pollTimer=setInterval(refresh,1000);}else if(identity()&&!document.hidden){refreshBadge();badgeTimer=setInterval(refreshBadge,8000);}}
   function authChanged(){
-    const key=identity()||'';if(authKey!==key){authKey=key;generation++;requests.forEach(c=>c.abort());board=null;revision=-1;me=null;selected=null;busy=false;reading=false;seenBusy=false;pending=null;seen=-1;paintLockedUntil=0;$('menu-new').hidden=true;$('ranking').replaceChildren();$('feedback').textContent='';$('loading').hidden=false;$('paint').disabled=true;draw();}
+    const key=identity()||'';if(authKey!==key){authKey=key;generation++;requests.forEach(c=>c.abort());board=null;revision=-1;me=null;selected=null;busy=false;reading=false;seenBusy=false;pending=null;seen=-1;paintLockedUntil=0;ownReadyAt=0;$('menu-new').hidden=true;$('ranking').replaceChildren();$('total-ranking').replaceChildren();$('feedback').textContent='';$('loading').hidden=false;$('paint').disabled=true;draw();}
     schedule();
   }
   window.addEventListener('guild-auth-change',authChanged);window.addEventListener('guild-territory-open',schedule);window.addEventListener('hashchange',()=>queueMicrotask(schedule));document.addEventListener('visibilitychange',schedule);window.addEventListener('online',schedule);
