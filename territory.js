@@ -10,6 +10,7 @@
   const active=()=>!!identity()&&location.hash==='#territory'&&!$('canvas').closest('[hidden]')&&!document.hidden;
   const serverNow=()=>Date.now()+offset;
   const nf=new Intl.NumberFormat('ko-KR');
+  const rankings=[['ranking','pixels'],['total-ranking','totalPaints'],['invasion-ranking','directSteals'],['loss-ranking','directLosses']];
   const node=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;};
   function status(text,offline=false){$('connection').textContent=text;$('connection').dataset.offline=String(offline);}
   async function request(path,body){
@@ -65,7 +66,7 @@
   canvas.addEventListener('pointerup',e=>{if(gesture&&!gesture.moved&&board){const p=point(e),g=geometry(),x=Math.floor((p.x-g.x)/g.scale),y=Math.floor((p.y-g.y)/g.scale);if(x>=0&&x<120&&y>=0&&y<120){selected={x,y};$('feedback').textContent='';renderControls();draw();}}pointers.delete(e.pointerId);if(!pointers.size)gesture=null;});
   canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);gesture=null;});
   function renderRankings(){
-    for(const [id,metric] of [['ranking','pixels'],['total-ranking','totalPaints']]){
+    for(const [id,metric] of rankings){
       const list=$(id),scrollTop=list.scrollTop,players=[...board.players].sort((a,b)=>(b[metric]||0)-(a[metric]||0)||a.id-b.id);
       const rows=players.map((p,index)=>{const row=node('li');row.dataset.me=String(p.id===me.id);const swatch=node('i');swatch.className='territory-rank-color';swatch.style.background=p.color;const name=node('span',p.nickname+(p.id===me.id?' (나)':''));name.title=name.textContent;row.append(node('span',index+1),swatch,name,node('strong',nf.format(p[metric]||0)));return row;});
       if(!rows.length){const empty=node('li','아직 참여자가 없습니다.');empty.className='territory-ranking-empty';rows.push(empty);}
@@ -100,7 +101,7 @@
   });
   function schedule(){clearInterval(pollTimer);clearInterval(badgeTimer);if(active()){refresh();pollTimer=setInterval(refresh,1000);}else if(identity()&&!document.hidden){refreshBadge();badgeTimer=setInterval(refreshBadge,8000);}}
   function authChanged(){
-    const key=identity()||'';if(authKey!==key){authKey=key;generation++;requests.forEach(c=>c.abort());board=null;revision=-1;me=null;selected=null;busy=false;reading=false;seenBusy=false;pending=null;seen=-1;paintLockedUntil=0;ownReadyAt=0;$('menu-new').hidden=true;$('ranking').replaceChildren();$('total-ranking').replaceChildren();$('feedback').textContent='';$('loading').hidden=false;$('paint').disabled=true;draw();}
+    const key=identity()||'';if(authKey!==key){authKey=key;generation++;requests.forEach(c=>c.abort());board=null;revision=-1;me=null;selected=null;busy=false;reading=false;seenBusy=false;pending=null;seen=-1;paintLockedUntil=0;ownReadyAt=0;$('menu-new').hidden=true;for(const [id] of rankings)$(id).replaceChildren();$('feedback').textContent='';$('loading').hidden=false;$('paint').disabled=true;draw();}
     schedule();
   }
   window.addEventListener('guild-auth-change',authChanged);window.addEventListener('guild-territory-open',schedule);window.addEventListener('hashchange',()=>queueMicrotask(schedule));document.addEventListener('visibilitychange',schedule);window.addEventListener('online',schedule);
