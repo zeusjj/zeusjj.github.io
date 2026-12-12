@@ -1,6 +1,6 @@
 function normalizeProbabilityRoute(){if(/^#probabilities(?:\/|$)/.test(location.hash))history.replaceState(null,'','#tools/probabilities'+location.hash.slice('#probabilities'.length));}
 normalizeProbabilityRoute();
-const tabs = ['rules', 'november-plan', 'notices', 'members', 'distribution', 'siege-distribution', 'tips', 'tools', 'history', 'admin', 'profile', 'weekly', 'community', 'login'];
+const tabs = ['rules', 'november-plan', 'notices', 'members', 'distribution', 'siege-distribution', 'tips', 'tools', 'history', 'territory', 'admin', 'profile', 'weekly', 'community', 'login'];
 const novemberPlanPublic=true;
 const octoberArchiveDeadline=Date.parse('2026-10-29T00:00:00+09:00');
 let octoberArchiveTimer;
@@ -67,10 +67,10 @@ window.addEventListener('scroll',updateChapterNavigation,{passive:true});
 function switchTab(route) {
   let tab=route.split('/')[0];
   if (!tabs.includes(tab) || tab === 'alarms') tab = distributionSignedIn()?'weekly':'rules';
-  const memberReturn=location.hash.match(/^#login\/(distribution|siege-distribution(?:\/(?:second|third))?|history)$/)?.[1];
+  const memberReturn=location.hash.match(/^#login\/(distribution|siege-distribution(?:\/(?:second|third))?|history|territory)$/)?.[1];
   if(memberReturn&&distributionSignedIn()){route=memberReturn;tab=route.split('/')[0];history.replaceState(null,'','#'+route);}
-  if(tab==='history'&&!distributionSignedIn()){
-    route='login/history';
+  if(['history','territory'].includes(tab)&&!distributionSignedIn()){
+    route='login/'+tab;
     tab='login';
     history.replaceState(null,'','#'+route);
   }
@@ -98,6 +98,7 @@ function switchTab(route) {
   else if(tab==='notices')openSharedNotice();
   if(tab==='members')requestAnimationFrame(centerMemberToday);
   if(tab==='history')window.dispatchEvent(new Event('guild-history-open'));
+  if(tab==='territory')window.dispatchEvent(new Event('guild-territory-open'));
   if(tab==='admin')window.dispatchEvent(new Event('guild-admin-open'));
   if(tab==='siege-distribution')window.dispatchEvent(new Event('guild-siege-distribution-open'));
   if(tab==='distribution')window.dispatchEvent(new Event('guild-distribution-open'));
@@ -114,8 +115,8 @@ window.addEventListener('guild-auth-change',()=>{
   syncDistributionMenu();
   if(!location.hash)switchTab('');
   renderDistribution(publicMemberSource?.distribution??[]);
-  if(location.hash.split('/')[0]==='#history'&&!distributionSignedIn())switchTab('history');
-  if(['#distribution','#siege-distribution'].includes(location.hash.split('/')[0])||/^#login\/(distribution|siege-distribution(?:\/(?:second|third))?|history)$/.test(location.hash))switchTab(location.hash.slice(1));
+  if(['#history','#territory'].includes(location.hash.split('/')[0])&&!distributionSignedIn())switchTab(location.hash.slice(1));
+  if(['#distribution','#siege-distribution'].includes(location.hash.split('/')[0])||/^#login\/(distribution|siege-distribution(?:\/(?:second|third))?|history|territory)$/.test(location.hash))switchTab(location.hash.slice(1));
 });
 const element = (tag, text, className) => {const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;};
 function renderRules(text) {

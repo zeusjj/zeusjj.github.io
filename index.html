@@ -26,14 +26,14 @@
   <script src="guild-data.js?v=20261205-members" defer></script>
   <link rel="stylesheet" href="section-editor.css?v=20261104-bid-restrictions">
   <script src="section-editor.js?v=20261122-week-target" defer></script>
-  <script type="module" src="member-auth.js?v=20261209-login-greeting-contact"></script>
+  <script type="module" src="member-auth.js?v=20261212-territory"></script>
   <link rel="stylesheet" href="member-auth.css?v=20261209-login-greeting-contact">
   <link rel="stylesheet" href="profile-preview.css?v=20261025-preview">
   <script src="profile-preview.js?v=20261025-preview" defer></script>
   <script src="raid-distribution.js?v=20261104-card-editor" defer></script>
   <script src="arcadia-seasons.js?v=20261122-filter" defer></script>
   <script src="guild-schedule.js?v=20261122-weekdays" defer></script>
-  <script src="vendor/lucide.min.js" defer></script><script src="vendor/quill.js" defer></script><script src="rich-editor.js?v=20261205-inline-video" defer></script><script src="nickname-search.js?v=20261018-169" defer></script><script src="app.js?v=20261208-temp-scope" defer></script><script src="tool-suggestions.js?v=20261018-156" defer></script><script src="admin-suggestions.js?v=20261014-114" defer></script>
+  <script src="vendor/lucide.min.js" defer></script><script src="vendor/quill.js" defer></script><script src="rich-editor.js?v=20261205-inline-video" defer></script><script src="nickname-search.js?v=20261018-169" defer></script><script src="app.js?v=20261212-territory" defer></script><script src="tool-suggestions.js?v=20261018-156" defer></script><script src="admin-suggestions.js?v=20261014-114" defer></script>
   <script type="module" src="member-growth-history.js?v=20261119-growth-axis-break-spacing"></script>
   <script type="module" src="member-growth-achievements.js?v=20261122-rejoin-v2"></script>
   <script type="module" src="member-distributions.js?v=20261125-shared-distributions"></script>
@@ -79,7 +79,7 @@
   <script src="november-plan.js?v=20261104-card-editor" defer></script>
   <link rel="stylesheet" href="member-mobile.css?v=20261020-189">
   <script src="site-design.js?v=20261122-remodel" defer></script>
-  <script src="main-menu-share.js?v=20261122-home" defer></script>
+  <script src="main-menu-share.js?v=20261212-territory" defer></script>
   <link rel="stylesheet" href="guild-overviews.css?v=20261103-tip-ownership">
   <script type="module" src="guild-overviews.js?v=20261208-temp-scope"></script>
   <script type="module" src="community-page.js?v=20261021-196"></script>
@@ -93,6 +93,8 @@
   <link rel="stylesheet" href="history-remodel.css?v=20261129-description-lines">
   <link rel="stylesheet" href="skill-calculator.css?v=20261212-skill-ux">
   <script src="site-remodel.js?v=20261128-stable-navigation" defer></script>
+  <link rel="stylesheet" href="territory.css?v=20261212-1">
+  <script src="territory.js?v=20261212-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문으로 이동</a>
@@ -113,6 +115,8 @@
       <button data-tab="rules" class="active"><i data-lucide="book-open"></i><span>운영 방식</span></button>
       <button data-tab="tips"><i data-lucide="messages-square"></i><span>팁 공유 <small id="tip-menu-new" class="menu-new" hidden>New</small></span></button>
       <button data-tab="tools"><i data-lucide="sliders-horizontal"></i><span>편의 기능 <small id="tools-menu-new" class="menu-new" data-new-parent="tools" hidden>New</small></span></button>
+      <div class="territory-nav-heading">게임</div>
+      <button data-tab="territory"><i data-lucide="grid-3x3"></i><span>땅따먹기 <small id="territory-menu-new" class="territory-new" hidden><span aria-hidden="true"></span>New</small></span></button>
     </nav>
     <div class="sidebar-foot">
       <div class="member-shortcuts"><button data-tab="profile" type="button"><i data-lucide="user-round"></i><span>내 정보</span></button></div>
@@ -126,6 +130,26 @@
     <main id="main-content" tabindex="-1">
       <p id="loading" role="status">길드 정보를 불러오는 중입니다.</p>
       <section id="login" hidden aria-labelledby="member-login-heading"><div class="page-heading"><h1 id="member-login-heading">로그인</h1></div><div id="member-login-page" class="member-login-mount"></div></section>
+      <section id="territory" hidden aria-labelledby="territory-heading">
+        <div class="territory-heading"><div><p class="territory-eyebrow">GUILD PLAYGROUND</p><h1 id="territory-heading">땅따먹기</h1></div><span id="territory-connection" role="status">연결 중</span></div>
+        <div class="territory-layout">
+          <div class="territory-board-column">
+            <div class="territory-board-toolbar"><span>120 × 120 <span class="territory-muted">· 14,400칸</span></span><div><button type="button" class="icon-button" id="territory-zoom-out" title="축소" aria-label="축소"><i data-lucide="minus"></i></button><output id="territory-zoom">100%</output><button type="button" class="icon-button" id="territory-zoom-in" title="확대" aria-label="확대"><i data-lucide="plus"></i></button><button type="button" class="icon-button" id="territory-fit" title="판 전체 보기" aria-label="판 전체 보기"><i data-lucide="scan"></i></button></div></div>
+            <div class="territory-stage"><canvas id="territory-canvas" tabindex="0" aria-label="땅따먹기 판. 칸 선택 후 스페이스키로 칠하기. 방향키로 선택 이동." role="application"></canvas><div id="territory-loading">판을 불러오는 중입니다.</div></div>
+            <div class="territory-board-footer"><span id="territory-occupied">-</span><span id="territory-revision">-</span></div>
+          </div>
+          <aside class="territory-controls" aria-label="게임 현황">
+            <div class="territory-wallet"><span>남은 칠하기</span><div><strong id="territory-charges">-</strong><span>/ 100</span></div><progress id="territory-charge-bar" max="100" value="0" aria-label="남은 칠하기 횟수"></progress><p id="territory-recharge">1분마다 +1 · 최대 100회</p></div>
+            <div class="territory-selection"><span id="territory-coordinate">선택한 칸 없음</span><strong id="territory-owner">-</strong></div>
+            <button id="territory-paint" type="button" disabled><i data-lucide="paint-bucket"></i><span>칠하기</span><kbd>Space</kbd></button>
+            <p id="territory-feedback" role="status" aria-live="polite"></p>
+            <div class="territory-my-score"><span><i id="territory-my-color"></i>내 땅</span><strong id="territory-score">0칸</strong></div>
+            <div class="territory-ranking-heading"><h2>랭킹</h2><span>보유한 땅</span></div>
+            <ol id="territory-ranking"></ol>
+            <details class="territory-rules"><summary>게임 규칙</summary><p>상대의 땅도 칠할 수 있습니다. 내 색으로 둘러싸서 상하좌우로 빠져나갈 수 없어진 내부는 추가 횟수 없이 내 땅이 됩니다.</p><p>칠하기는 1초에 한 번, 1분마다 1회씩 최대 100회까지 충전됩니다. 이미 내 땅인 칸은 횟수를 사용하지 않습니다.</p></details>
+          </aside>
+        </div>
+      </section>
       <section id="november-plan" hidden aria-labelledby="november-plan-heading"><div class="page-heading"><div><h1 id="november-plan-heading">11월 길드레이드 아이템 분배 룰 제안</h1><p>검토 중인 제안</p></div></div><p class="overview-note">분배안을 불러오는 중입니다.</p></section>
       <section id="siege-distribution" class="siege-page" data-track="false" hidden aria-labelledby="siege-distribution-heading">
         <div class="page-heading"><div><h1 id="siege-distribution-heading">공성전 분배표</h1><p>공성전 참여 기록 반영 · 회원 전용</p><p>성장도는 11/15 00:00 기준입니다.</p></div></div>
