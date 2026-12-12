@@ -11,6 +11,7 @@
   const serverNow=()=>Date.now()+offset;
   const nf=new Intl.NumberFormat('ko-KR');
   const rankings=[['ranking','pixels'],['total-ranking','totalPaints'],['invasion-ranking','directSteals'],['loss-ranking','directLosses']];
+  const keyboardMoves={KeyW:[0,-1],KeyA:[-1,0],KeyS:[0,1],KeyD:[1,0],ArrowUp:[0,-1],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowRight:[1,0]};
   const node=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;};
   function status(text,offline=false){$('connection').textContent=text;$('connection').dataset.offline=String(offline);}
   async function request(path,body){
@@ -95,9 +96,11 @@
     finally{if(gen===generation){busy=false;renderControls();}}
   }
   $('paint').onclick=paint;
-  window.addEventListener('keydown',e=>{if(!active()||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable=true]'))return;
+  window.addEventListener('keydown',e=>{if(!active()||!board||e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||e.target.isContentEditable||e.target.closest('input,textarea,select,[role="textbox"]'))return;
     if(e.code==='Space'&&(e.target===canvas||e.target===document.body||e.target===$('paint'))){e.preventDefault();if(!e.repeat)paint();}
-    if(e.target===canvas&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();selected||={x:60,y:60};selected={x:Math.max(0,Math.min(119,selected.x+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0))),y:Math.max(0,Math.min(119,selected.y+(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0)))};renderControls();draw();}
+    const movement=keyboardMoves[e.code];
+    if(movement&&(!e.code.startsWith('Arrow')||e.target===canvas)){e.preventDefault();canvas.focus({preventScroll:true});selected||={x:60,y:60};selected={x:Math.max(0,Math.min(119,selected.x+movement[0])),y:Math.max(0,Math.min(119,selected.y+movement[1]))};renderControls();draw();}
+    if(e.code==='KeyQ'||e.code==='KeyE'){e.preventDefault();canvas.focus({preventScroll:true});zoomTo(e.code==='KeyQ'?zoom/1.6:zoom*1.6);}
   });
   function schedule(){clearInterval(pollTimer);clearInterval(badgeTimer);if(active()){refresh();pollTimer=setInterval(refresh,1000);}else if(identity()&&!document.hidden){refreshBadge();badgeTimer=setInterval(refreshBadge,8000);}}
   function authChanged(){

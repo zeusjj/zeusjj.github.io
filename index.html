@@ -94,7 +94,7 @@
   <link rel="stylesheet" href="skill-calculator.css?v=20261212-skill-ux">
   <script src="site-remodel.js?v=20261128-stable-navigation" defer></script>
   <link rel="stylesheet" href="territory.css?v=20261212-rankings">
-  <script src="territory.js?v=20261212-invasion" defer></script>
+  <script src="territory.js?v=20261213-keyboard" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문으로 이동</a>
@@ -134,8 +134,8 @@
         <div class="territory-heading"><div><p class="territory-eyebrow">GUILD PLAYGROUND</p><h1 id="territory-heading">땅따먹기</h1></div><span id="territory-connection" role="status">연결 중</span></div>
         <div class="territory-layout">
           <div class="territory-board-column">
-            <div class="territory-board-toolbar"><span>120 × 120 <span class="territory-muted">· 14,400칸</span></span><div><button type="button" class="icon-button" id="territory-zoom-out" title="축소" aria-label="축소"><i data-lucide="minus"></i></button><output id="territory-zoom">100%</output><button type="button" class="icon-button" id="territory-zoom-in" title="확대" aria-label="확대"><i data-lucide="plus"></i></button><button type="button" class="icon-button" id="territory-fit" title="판 전체 보기" aria-label="판 전체 보기"><i data-lucide="scan"></i></button></div></div>
-            <div class="territory-stage"><canvas id="territory-canvas" tabindex="0" aria-label="땅따먹기 판. 칸 선택 후 스페이스키로 칠하기. 방향키로 선택 이동." role="application"></canvas><div id="territory-loading">판을 불러오는 중입니다.</div></div>
+            <div class="territory-board-toolbar"><span>120 × 120 <span class="territory-muted">· 14,400칸</span></span><div><button type="button" class="icon-button" id="territory-zoom-out" title="축소 (Q)" aria-label="축소" aria-keyshortcuts="q"><i data-lucide="minus"></i></button><output id="territory-zoom">100%</output><button type="button" class="icon-button" id="territory-zoom-in" title="확대 (E)" aria-label="확대" aria-keyshortcuts="e"><i data-lucide="plus"></i></button><button type="button" class="icon-button" id="territory-fit" title="판 전체 보기" aria-label="판 전체 보기"><i data-lucide="scan"></i></button></div></div>
+            <div class="territory-stage"><canvas id="territory-canvas" tabindex="0" aria-label="땅따먹기 판. 칸 선택 후 스페이스키로 칠하기. WASD 또는 방향키로 선택 이동. Q 축소, E 확대." aria-keyshortcuts="w a s d ArrowUp ArrowLeft ArrowDown ArrowRight q e Space" role="application"></canvas><div id="territory-loading">판을 불러오는 중입니다.</div></div>
             <div class="territory-board-footer"><span id="territory-occupied">-</span><span id="territory-revision">-</span></div>
           </div>
           <aside class="territory-controls" aria-label="게임 현황">
