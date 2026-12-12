@@ -10,6 +10,26 @@ export function skillRates(grade) {
   return rises.map((up, index) => ({target: index + 1, up, down: drops[grade][index], stay: 1 - up - drops[grade][index]}));
 }
 
+export function skillOutcomeDistribution(grade, start, count, stopAt = 10) {
+  if (!Number.isInteger(start) || start < 0 || start > 10 || !Number.isInteger(stopAt) || stopAt < start || stopAt > 10 || !Number.isInteger(count) || count < 0 || count > 10000) throw new RangeError('Invalid skill outcome settings');
+  const rates = skillRates(grade);
+  let states = new Float64Array(11);
+  states[start] = 1;
+  // Keep completed paths at the stopping level; other paths may fall and recover.
+  for (let used = 0; used < count; used++) {
+    const next = new Float64Array(11);
+    next[stopAt] = states[stopAt];
+    for (let level = 0; level < stopAt; level++) {
+      const mass = states[level], rate = rates[level];
+      next[level + 1] += mass * rate.up;
+      next[level] += mass * rate.stay;
+      if (level > 0) next[level - 1] += mass * rate.down;
+    }
+    states = next;
+  }
+  return Array.from(states);
+}
+
 export function skillDistribution(grade, start, target) {
   if (!Number.isInteger(start) || target !== start + 1 || start < 0 || target > 10) throw new RangeError('Invalid skill target');
   const rates = skillRates(grade);

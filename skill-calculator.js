@@ -1,4 +1,4 @@
-import {skillDistribution, skillRates} from './skill-model.js';
+import {skillDistribution, skillRates, skillOutcomeDistribution} from './skill-model.js?v=20261212-outcomes';
 
 const form = document.getElementById('skill-settings');
 const input = document.getElementById('skill-stock');
@@ -9,12 +9,34 @@ const cache = new Map();
 const integer = new Intl.NumberFormat('ko-KR');
 const decimal = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 2, minimumFractionDigits: 2});
 const percent = value => decimal.format(value * 100) + '%';
+const outcomeBody = document.querySelector('#skill-outcomes tbody');
+const outcomeMode = document.getElementById('skill-outcome-mode');
+
+function renderOutcomes(grade, count) {
+  outcomeBody.replaceChildren();
+  for (let start = 0; start < 10; start++) {
+    const row = document.createElement('tr'),heading = document.createElement('th');
+    heading.scope = 'row';heading.textContent = start + '강';row.append(heading);
+    const probabilities = skillOutcomeDistribution(grade, start, count, outcomeMode.value === 'target' ? start + 1 : 10);
+    probabilities.forEach((chance, end) => {
+      const cell = document.createElement('td');
+      cell.className = end < start ? 'skill-outcome-down' : end > start ? 'skill-outcome-up' : 'skill-outcome-same';
+      if (chance === 0) cell.className += ' skill-outcome-zero';
+      cell.textContent = chance === 0 ? '0%' : chance < .0001 ? '<0.01%' : percent(chance);
+      cell.title = `${start}강 시작 → ${end}강 종료: ${chance === 0 ? '0%' : (chance * 100).toPrecision(8) + '%'}`;
+      row.append(cell);
+    });
+    outcomeBody.append(row);
+  }
+  document.getElementById('skill-outcome-caption').textContent = `주문서 ${integer.format(count)}개 기준`;
+  document.getElementById('skill-outcome-note').textContent = (outcomeMode.value === 'target' ? '각 출발 단계보다 한 단계 높아지면 종료합니다. 그 목표 단계의 확률은 위 표의 완료 확률과 같습니다.' : '보유 주문서 기준으로 끝나는 단계의 확률입니다. 목표에 한 번이라도 도달할 확률과는 다릅니다.') + ' 각 행의 합은 100%이며, 표시 반올림으로 합계에 차이가 날 수 있습니다.';
+}
 
 function update() {
   const valid = input.validity.valid;
   input.setAttribute('aria-invalid', String(!valid));
   error.hidden = valid;
-  if (!valid) {error.textContent = '보유 주문서는 0~10,000 사이의 정수로 입력해주세요.';body.replaceChildren();return;}
+  if (!valid) {error.textContent = '보유 주문서는 0~10,000 사이의 정수로 입력해주세요.';body.replaceChildren();outcomeBody.replaceChildren();document.getElementById('skill-outcome-caption').textContent='';document.getElementById('skill-stock-caption').textContent='';return;}
   const grade = form.elements.grade.value;
   const rates=skillRates(grade);
   if (!cache.has(grade)) cache.set(grade, rates.filter(rate=>rate.down>0&&rate.up<1).map(rate=>({...skillDistribution(grade,rate.target-1,rate.target),successProbability:rate.up})));
@@ -33,6 +55,7 @@ function update() {
     body.append(row);
   }
   document.getElementById('skill-stock-caption').textContent = `보유 ${integer.format(input.valueAsNumber)}개 기준`;
+  renderOutcomes(grade, input.valueAsNumber);
   const ratesBody = document.querySelector('#skill-rates tbody');
   ratesBody.replaceChildren();
   for (const rate of rates.filter(rate=>rate.up<1)) {
@@ -50,7 +73,8 @@ form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('change', update);
 input.addEventListener('input', () => {if (input.validity.valid) slider.value = Math.min(Number(slider.max), input.valueAsNumber);update();});
 slider.addEventListener('input', () => {input.value = slider.value;update();});
-form.addEventListener('reset', () => queueMicrotask(update));
+outcomeMode.addEventListener('change', update);
+form.addEventListener('reset', () => requestAnimationFrame(() => {outcomeMode.value='stock';update();}));
 update();
 
 const toolTabs = [...document.querySelectorAll('[data-calculator]')];

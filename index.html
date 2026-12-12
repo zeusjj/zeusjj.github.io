@@ -15,7 +15,7 @@
   <script src="site-themes.js?v=20261122-unified"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c7270'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='23' fill='white'%3E중%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/quill.snow.css">
-  <link rel="stylesheet" href="style.css?v=20261205-inline-video">
+  <link rel="stylesheet" href="style.css?v=20261212-skill-outcomes">
   <link rel="stylesheet" href="official-news.css?v=20261019-181">
   <script type="module" src="official-news.js?v=20261019-181"></script>
   <link rel="stylesheet" href="probabilities.css?v=20261012-89">
@@ -41,7 +41,7 @@
   <script src="member-mobile.js?v=20261018-170" defer></script>
   <script src="admin-statistics.js?v=20261021-201" defer></script>
   <script type="module" src="collection-calculator.js?v=20261019-174"></script>
-  <script type="module" src="skill-calculator.js?v=20261123-midas"></script>
+  <script type="module" src="skill-calculator.js?v=20261212-skill-outcomes"></script>
   <link rel="stylesheet" href="enhancement-profit.css?v=20261123-midas-layout">
   <script type="module" src="enhancement-profit.js?v=20261123-midas"></script>
   <link rel="stylesheet" href="fate-prices.css?v=20261017-124">
@@ -304,6 +304,12 @@
           <div class="collection-result-heading"><h2>목표 달성까지 필요한 주문서</h2><span id="skill-stock-caption">보유 100개 기준</span></div>
           <div class="collection-table-scroll" tabindex="0" role="region" aria-label="스킬 강화 주문서 개수와 완료 확률"><table id="skill-results"><thead><tr><th scope="col">도전 구간</th><th scope="col">성공확률</th><th scope="col" class="collection-mean">평균 개수</th><th scope="col">25% 완료<small>운이 좋은 쪽</small></th><th scope="col">50% 완료<small>중앙값</small></th><th scope="col">75% 완료<small>여유 있게 준비</small></th><th scope="col">보유 개수로<small>완료할 확률</small></th><th scope="col">평균 개수<small>초과 확률</small></th><th scope="col">평균의 2배<small>초과 확률</small></th></tr></thead><tbody></tbody></table></div>
           <div class="collection-distribution-note"><span>시도당 주문서 1개 · 하락 시 −1강 · 하락 후 복구 소모 포함</span><span>단계별 확률 누적 계산</span></div>
+          <section class="skill-outcome-section" aria-labelledby="skill-outcome-heading">
+            <div class="collection-result-heading"><h2 id="skill-outcome-heading">출발 단계별 최종 강화 확률</h2><span id="skill-outcome-caption"></span></div>
+            <div class="skill-outcome-toolbar"><label for="skill-outcome-mode">종료 기준</label><select id="skill-outcome-mode"><option value="stock">주문서 소진까지 강화</option><option value="target">한 단계 상승하면 중단</option></select><span>10강 도달 시에는 남은 주문서와 관계없이 종료</span></div>
+            <div class="collection-table-scroll" tabindex="0" role="region" aria-label="출발 단계별 최종 강화 단계 확률"><table id="skill-outcomes"><thead><tr><th scope="col">출발</th><th scope="col">0강</th><th scope="col">1강</th><th scope="col">2강</th><th scope="col">3강</th><th scope="col">4강</th><th scope="col">5강</th><th scope="col">6강</th><th scope="col">7강</th><th scope="col">8강</th><th scope="col">9강</th><th scope="col">10강</th></tr></thead><tbody></tbody></table></div>
+            <p id="skill-outcome-note" class="skill-outcome-note">보유 주문서 기준으로 끝나는 단계의 확률입니다. 목표에 한 번이라도 도달할 확률과는 다릅니다. 각 행의 합은 100%이며, 표시 반올림으로 합계에 차이가 날 수 있습니다.</p>
+          </section>
           <section class="collection-reading" aria-labelledby="skill-reading-heading">
             <h2 id="skill-reading-heading">몇 개를 모아서 도전할까요?</h2>
             <p>각 행은 <strong>표시된 시작 강화에서 출발해 목표 강화에 처음 도달할 때까지</strong> 쓰는 총주문서 개수입니다. 예를 들어 8→9강은 8강에서 시작하며, 7강 이하로 하락했다면 다시 올라오는 주문서도 모두 포함합니다. 다른 행의 개수를 더할 필요는 없습니다.</p>
@@ -312,7 +318,7 @@
             <p class="collection-reading-note">인원은 확률을 설명하는 비유입니다. 실제 4명의 결과를 보장하지 않습니다. 목표 달성 전 주문서가 떨어지면 시작 강화보다 낮은 상태로 끝날 수도 있습니다. 25%·50%·75%는 해당 완료 확률에 처음 도달하는 정수 개수이며, 실제 완료 확률은 표시된 기준보다 높을 수 있습니다.</p>
           </section>
           <details class="collection-method"><summary><span>등급별 강화 확률표</span><i data-lucide="chevron-down"></i></summary><div class="collection-method-body"><div class="collection-table-scroll"><table id="skill-rates"><thead><tr><th scope="col">강화 목표</th><th scope="col">상승</th><th scope="col">유지</th><th scope="col">하락</th></tr></thead><tbody></tbody></table></div></div></details>
-          <details class="collection-method"><summary><span>계산 과정과 통계 모델</span><i data-lucide="chevron-down"></i></summary><div class="collection-method-body"><h3>1. 파괴 없이 상승·유지·하락</h3><p>제공된 일반·고급·희귀 확률표를 사용합니다. 표의 +8단계는 7→8강 도전에 해당합니다. 한 번 시도할 때 주문서 1개를 쓰며, 상승하면 +1강, 유지하면 같은 단계, 하락하면 −1강입니다. 목표 도달 즉시 계산을 끝냅니다. 보호·확률 보정·천장 효과는 포함하지 않습니다.</p><h3>2. 수학적 기댓값</h3><p>현재 i강에서 i+1강까지 올라가는 평균 시도 수를 mᵢ, 상승 확률을 uᵢ, 하락 확률을 dᵢ라 하면 아래 식으로 낮은 단계부터 계산합니다. 하락한 경우 아래 단계에서 돌아오는 시도와 다시 도전하는 시도가 모두 포함됩니다.</p><div class="collection-equations">m₀ = 1 / u₀<br>mᵢ = (1 + dᵢ · mᵢ₋₁) / uᵢ</div><h3>3. 주문서 개수별 완료 확률</h3><p>시작 강화에 확률 1을 두고, 주문서 1개마다 각 단계의 확률을 상승·유지·하락 확률에 따라 다음 상태로 전달합니다. 목표 단계로 넘어간 확률을 누적해 F(n) = Pr(총소모 ≤ n)을 구합니다. F(n)이 25%·50%·75% 이상이 되는 최초의 정수 n이 표의 개수입니다.</p><p>평균 초과 확률은 1 − F(⌊평균⌋), 평균의 2배 초과 확률은 1 − F(⌊2 × 평균⌋)입니다. 정규분포를 가정하지 않으며, 무작위 시뮬레이션도 사용하지 않습니다. 미완료 확률이 10⁻¹³ 미만이 될 때까지 누적하며, 부동소수점 계산에 따른 미세한 오차가 있을 수 있습니다.</p></div></details>
+          <details class="collection-method"><summary><span>계산 과정과 통계 모델</span><i data-lucide="chevron-down"></i></summary><div class="collection-method-body"><h3>1. 파괴 없이 상승·유지·하락</h3><p>공식 일반·고급·희귀 확률표를 사용합니다. 표의 +8단계는 7→8강 도전에 해당합니다. 한 번 시도할 때 주문서 1개를 쓰며, 상승하면 +1강, 유지하면 같은 단계, 하락하면 −1강입니다. 주문서 소모량 표는 목표 도달 즉시 계산을 끝냅니다. 최종 강화 확률 표는 선택한 종료 기준을 적용합니다. 보호·확률 보정·천장 효과는 포함하지 않습니다.</p><h3>2. 수학적 기댓값</h3><p>현재 i강에서 i+1강까지 올라가는 평균 시도 수를 mᵢ, 상승 확률을 uᵢ, 하락 확률을 dᵢ라 하면 아래 식으로 낮은 단계부터 계산합니다. 하락한 경우 아래 단계에서 돌아오는 시도와 다시 도전하는 시도가 모두 포함됩니다.</p><div class="collection-equations">m₀ = 1 / u₀<br>mᵢ = (1 + dᵢ · mᵢ₋₁) / uᵢ</div><h3>3. 주문서 개수별 완료 확률</h3><p>시작 강화에 확률 1을 두고, 주문서 1개마다 각 단계의 확률을 상승·유지·하락 확률에 따라 다음 상태로 전달합니다. 목표 단계로 넘어간 확률을 누적해 F(n) = Pr(총소모 ≤ n)을 구합니다. F(n)이 25%·50%·75% 이상이 되는 최초의 정수 n이 표의 개수입니다.</p><p>평균 초과 확률은 1 − F(⌊평균⌋), 평균의 2배 초과 확률은 1 − F(⌊2 × 평균⌋)입니다. 정규분포를 가정하지 않으며, 무작위 시뮬레이션도 사용하지 않습니다. 미완료 확률이 10⁻¹³ 미만이 될 때까지 누적하며, 부동소수점 계산에 따른 미세한 오차가 있을 수 있습니다.</p><h3>4. 최종 단계 분포와 교차 검증</h3><p>상승·유지·하락을 전이행렬 P로 놓으면 n개 사용 후 분포는 p(n) = p(0) · Pⁿ입니다. 종료 단계는 도달한 확률이 그대로 남는 흡수 상태입니다. 주문서 소모량의 평균은 별도로 (I − Q) · E = 1을 풀어 대조했고, 정수 가중치 경로 계산 및 행렬 거듭제곱으로 분포·분위수·초과 확률을 교차 검증했습니다.</p><p>2026-12-12 공식표 대조: <a href="https://lim.com2us.com/0ff0ef099ecb754b08b36053f2a8327f0d5b470cc3656c9fd043b9d1a2d719f5/growth03?lang=ko" target="_blank" rel="noopener noreferrer">액티브 스킬</a> · <a href="https://lim.com2us.com/0ff0ef099ecb754b08b36053f2a8327f0d5b470cc3656c9fd043b9d1a2d719f5/growth04?lang=ko" target="_blank" rel="noopener noreferrer">패시브 스킬</a>. 공개 확률을 적용한 계산의 검증이며, 게임 내부 난수나 공개되지 않은 보정은 검증 대상이 아닙니다.</p></div></details>
         </div>
         <div id="sinkwa-panel" class="calculator-panel" role="tabpanel" aria-labelledby="sinkwa-heading" hidden>
           <div class="sinkwa-price-note">
