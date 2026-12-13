@@ -13,6 +13,16 @@
   const rankings=[['ranking','pixels'],['total-ranking','totalPaints'],['invasion-ranking','directSteals'],['loss-ranking','directLosses']];
   const keyboardMoves={KeyW:[0,-1],KeyA:[-1,0],KeyS:[0,1],KeyD:[1,0],ArrowUp:[0,-1],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowRight:[1,0]};
   const node=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;};
+  for(const diagram of document.querySelectorAll('[data-territory-example]')){
+    const context=diagram.getContext('2d'),rows=diagram.dataset.territoryExample.split('/'),cell=28;
+    const colors={'.':'#f8faf7',M:'#296b59',N:'#296b59',P:'#a44a73',C:'#a6d5c6'};
+    rows.forEach((row,y)=>[...row].forEach((value,x)=>{
+      context.fillStyle=colors[value];context.fillRect(x*cell,y*cell,cell,cell);
+      context.strokeStyle='#d3ded8';context.lineWidth=1;context.strokeRect(x*cell+.5,y*cell+.5,cell-1,cell-1);
+      if(value==='N'){context.strokeStyle='#b9801f';context.lineWidth=3;context.strokeRect(x*cell+2,y*cell+2,cell-4,cell-4);context.fillStyle='#fff';context.fillRect(x*cell+7,y*cell+13,14,2);context.fillRect(x*cell+13,y*cell+7,2,14);}
+    }));
+    if(diagram.dataset.territoryEdge){context.strokeStyle='#536760';context.lineWidth=4;context.beginPath();context.moveTo(0,194);context.lineTo(196,194);context.stroke();}
+  }
   function status(text,offline=false){$('connection').textContent=text;$('connection').dataset.offline=String(offline);}
   async function request(path,body){
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);requests.add(controller);

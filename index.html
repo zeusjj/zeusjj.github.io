@@ -93,8 +93,8 @@
   <link rel="stylesheet" href="history-remodel.css?v=20261129-description-lines">
   <link rel="stylesheet" href="skill-calculator.css?v=20261212-skill-ux">
   <script src="site-remodel.js?v=20261128-stable-navigation" defer></script>
-  <link rel="stylesheet" href="territory.css?v=20261212-rankings">
-  <script src="territory.js?v=20261213-keyboard" defer></script>
+  <link rel="stylesheet" href="territory.css?v=20261213-enclosure">
+  <script src="territory.js?v=20261213-enclosure" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문으로 이동</a>
@@ -148,13 +148,37 @@
             <ol id="territory-ranking" class="territory-ranking" tabindex="0" aria-labelledby="territory-ranking-title"></ol>
             <div class="territory-ranking-heading"><h2 id="territory-total-ranking-title">누적 색칠 랭킹</h2><span>직접 칠하기 · 회</span></div>
             <ol id="territory-total-ranking" class="territory-ranking" tabindex="0" aria-labelledby="territory-total-ranking-title"></ol>
-            <div class="territory-ranking-heading"><h2 id="territory-invasion-ranking-title">침략 랭킹</h2><span>상대 땅 덧칠 · 회</span></div>
+            <div class="territory-ranking-heading"><h2 id="territory-invasion-ranking-title">침략 랭킹</h2><span>빼앗은 땅 · 칸</span></div>
             <ol id="territory-invasion-ranking" class="territory-ranking" tabindex="0" aria-labelledby="territory-invasion-ranking-title"></ol>
-            <div class="territory-ranking-heading"><h2 id="territory-loss-ranking-title">피해 랭킹</h2><span>덧칠당한 횟수 · 회</span></div>
+            <div class="territory-ranking-heading"><h2 id="territory-loss-ranking-title">피해 랭킹</h2><span>빼앗긴 땅 · 칸</span></div>
             <ol id="territory-loss-ranking" class="territory-ranking" tabindex="0" aria-labelledby="territory-loss-ranking-title"></ol>
             <details class="territory-rules"><summary>게임 규칙</summary><p>상대의 땅도 칠할 수 있습니다. 내 색으로 둘러싸서 상하좌우로 빠져나갈 수 없어진 내부는 추가 횟수 없이 내 땅이 됩니다.</p><p>칠하기는 통신 시간을 포함해 2초에 한 번, 1분마다 1회씩 최대 100회까지 충전됩니다. 이미 내 땅인 칸은 횟수를 사용하지 않습니다.</p></details>
           </aside>
         </div>
+        <section class="territory-guide" aria-labelledby="territory-guide-heading">
+          <h2 id="territory-guide-heading">둘러싸면 안쪽도 내 땅</h2>
+          <p class="territory-guide-intro">내 색으로 상하좌우를 모두 막으면 안쪽의 빈 땅과 상대 땅을 함께 가져옵니다. 안쪽은 칠하기 횟수가 추가로 들지 않습니다.</p>
+          <div class="territory-guide-legend" aria-label="그림 범례"><span><i class="territory-guide-own"></i>내 땅</span><span><i class="territory-guide-opponent"></i>상대 땅</span><span><i class="territory-guide-last"></i>마지막으로 칠한 칸</span></div>
+          <div class="territory-guide-examples">
+            <figure class="territory-guide-success">
+              <div class="territory-guide-diagrams">
+                <canvas width="196" height="196" data-territory-example="......./.MMNMM./.M...M./.M.P.M./.M...M./.MMMMM./......." role="img" aria-label="마지막 한 칸을 칠해 빈 땅 여덟 칸과 상대 땅 한 칸의 사방을 막은 모습"></canvas>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+                <canvas width="196" height="196" data-territory-example="......./.MMMMM./.MCCCM./.MCCCM./.MCCCM./.MMMMM./......." role="img" aria-label="둘러싼 안쪽 아홉 칸이 모두 내 땅이 된 결과"></canvas>
+              </div>
+              <figcaption><strong>사방을 막으면 획득</strong><p>안쪽 9칸 획득, 그중 상대 땅 1칸은 침략·피해에 각각 1칸 집계됩니다.</p></figcaption>
+            </figure>
+            <figure>
+              <div class="territory-guide-diagrams"><canvas width="196" height="196" data-territory-example="......./.MMNMM./.M...M./...P.M./.M...M./.MMMMM./......." role="img" aria-label="왼쪽에 빈틈이 있어 밖으로 이어지는 모습. 영역 획득 불가"></canvas></div>
+              <figcaption><strong>한쪽이라도 열리면 불가</strong><p>상하좌우로 빈틈을 따라 밖으로 나갈 수 있으면 내 땅이 되지 않습니다.</p></figcaption>
+            </figure>
+            <figure>
+              <div class="territory-guide-diagrams"><canvas width="196" height="196" data-territory-edge="true" data-territory-example="......./......./......./...M.../..M.M../.M.P.M./N.....M" role="img" aria-label="대각선 모양이 보드 양쪽 끝에 닿았지만 아래쪽은 내 색으로 막히지 않은 모습. 영역 획득 불가"></canvas></div>
+              <figcaption><strong>보드 가장자리도 벽이 아님</strong><p>그림처럼 끝까지 둘러도 아래쪽이 열려 있으면 불가합니다. 가장자리 쪽도 내 색으로 막아야 합니다.</p></figcaption>
+            </figure>
+          </div>
+          <p class="territory-guide-ranking-note">침략·피해 랭킹은 직접 덧칠하거나 둘러싸서 빼앗은 상대 땅을 모두 합산합니다. 빈 땅은 집계하지 않습니다.</p>
+        </section>
       </section>
       <section id="november-plan" hidden aria-labelledby="november-plan-heading"><div class="page-heading"><div><h1 id="november-plan-heading">11월 길드레이드 아이템 분배 룰 제안</h1><p>검토 중인 제안</p></div></div><p class="overview-note">분배안을 불러오는 중입니다.</p></section>
       <section id="siege-distribution" class="siege-page" data-track="false" hidden aria-labelledby="siege-distribution-heading">
