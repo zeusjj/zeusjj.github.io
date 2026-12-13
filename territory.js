@@ -100,7 +100,7 @@
   }
   async function paint(){
     if(!active()||$('paint').disabled)return;busy=true;const gen=generation;
-    if(!pending){pending={...selected,id:crypto.randomUUID()};paintLockedUntil=performance.now()+2000;}renderControls();
+    if(!pending){pending={...selected,id:crypto.randomUUID()};paintLockedUntil=performance.now()+1000;}renderControls();
     try{const result=await request('/paint',pending);if(gen!==generation)return;pending=null;if(result.unchanged)paintLockedUntil=0;else ownReadyAt=Math.max(ownReadyAt,result.readyAt||0);accept(result);$('feedback').textContent=result.unchanged?'이미 내 땅입니다.':result.captured?`둘러싼 ${nf.format(result.captured)}칸을 함께 획득했습니다.`:'1칸을 칠했습니다.';}
     catch(e){if(gen!==generation)return;if(e.status&&e.status<500){pending=null;if(e.data?.readyAt)paintLockedUntil=performance.now()+Math.max(0,e.data.readyAt-e.data.serverNow);}handleError(e);if(pending)$('feedback').textContent='결과 확인이 필요합니다. 다시 시도해도 중복 차감되지 않습니다.';refresh();}
     finally{if(gen===generation){busy=false;renderControls();}}
