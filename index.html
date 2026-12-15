@@ -94,7 +94,7 @@
   <link rel="stylesheet" href="skill-calculator.css?v=20261212-skill-ux">
   <script src="site-remodel.js?v=20261128-stable-navigation" defer></script>
   <link rel="stylesheet" href="territory.css?v=20261213-shortcuts">
-  <script src="territory.js?v=20261213-cooldown-1s" defer></script>
+  <script src="territory.js?v=20261215-capacity" defer></script>
   <link rel="stylesheet" href="silver/switch.css?v=20261215">
   <script src="silver/switch.js?v=20261215-motion" defer></script>
 </head>
@@ -141,7 +141,7 @@
             <div class="territory-board-footer"><span id="territory-occupied">-</span><span id="territory-revision">-</span></div>
           </div>
           <aside class="territory-controls" aria-label="게임 현황">
-            <div class="territory-wallet"><span>남은 칠하기</span><div><strong id="territory-charges">-</strong><span>/ 100</span></div><progress id="territory-charge-bar" max="100" value="0" aria-label="남은 칠하기 횟수"></progress><p id="territory-recharge">1분마다 +1 · 최대 100회</p></div>
+            <div class="territory-wallet"><span>남은 칠하기</span><div><strong id="territory-charges">-</strong><span id="territory-capacity">/ –</span></div><progress id="territory-charge-bar" max="100" value="0" aria-label="남은 칠하기 횟수"></progress><p id="territory-recharge">1분마다 +1</p></div>
             <div class="territory-selection"><span id="territory-coordinate">선택한 칸 없음</span><strong id="territory-owner">-</strong></div>
             <button id="territory-paint" type="button" disabled><i data-lucide="paint-bucket"></i><span>칠하기</span><kbd>Space</kbd></button>
             <p id="territory-feedback" role="status" aria-live="polite"></p>
@@ -154,7 +154,7 @@
             <ol id="territory-invasion-ranking" class="territory-ranking" tabindex="0" aria-labelledby="territory-invasion-ranking-title"></ol>
             <div class="territory-ranking-heading"><h2 id="territory-loss-ranking-title">피해 랭킹</h2><span>빼앗긴 땅 · 칸</span></div>
             <ol id="territory-loss-ranking" class="territory-ranking" tabindex="0" aria-labelledby="territory-loss-ranking-title"></ol>
-            <details class="territory-rules"><summary>게임 규칙</summary><p>상대의 땅도 칠할 수 있습니다. 내 색으로 둘러싸서 상하좌우로 빠져나갈 수 없어진 내부는 추가 횟수 없이 내 땅이 됩니다.</p><p>칠하기는 통신 시간을 포함해 1초에 한 번, 1분마다 1회씩 최대 100회까지 충전됩니다. 이미 내 땅인 칸은 횟수를 사용하지 않습니다.</p></details>
+            <details class="territory-rules"><summary>게임 규칙</summary><p>상대의 땅도 칠할 수 있습니다. 내 색으로 둘러싸서 상하좌우로 빠져나갈 수 없어진 내부는 추가 횟수 없이 내 땅이 됩니다.</p><p>칠하기는 통신 시간을 포함해 1초에 한 번 가능하며, 1분마다 1회씩 충전됩니다. 이미 내 땅인 칸은 횟수를 사용하지 않습니다.</p><p>보관 한도는 처음 100회에서 내 땅 100칸마다 10회씩 줄어듭니다. 900칸부터는 10회입니다. 한도를 넘는 횟수는 사라지며, 땅을 잃어 한도가 늘면 다시 충전됩니다.</p></details>
           </aside>
         </div>
         <section class="territory-guide" aria-labelledby="territory-guide-heading">

@@ -87,9 +87,12 @@
     const occupied=board.players.reduce((sum,p)=>sum+p.pixels,0);$('occupied').textContent=nf.format(occupied)+'칸 점령 · '+(occupied/14400*100).toFixed(1)+'%';$('revision').textContent='참여 '+board.players.length+'명';
   }
   function renderControls(){
-    if(!me)return;const now=serverNow(),extra=me.nextChargeAt&&now>=me.nextChargeAt?Math.floor((now-me.nextChargeAt)/60000)+1:0,charges=Math.min(100,me.charges+extra);
-    const next=charges===100?null:me.nextChargeAt+extra*60000;
-    $('charges').textContent=charges;$('charge-bar').value=charges;$('recharge').textContent=next?'다음 충전 '+Math.max(0,Math.ceil((next-now)/1000))+'초 · 1분마다 +1':'충전 완료 · 최대 100회';
+    if(!me)return;
+    const capacity=me.capacity??100,now=serverNow(),extra=me.nextChargeAt&&now>=me.nextChargeAt?Math.floor((now-me.nextChargeAt)/60000)+1:0;
+    const charges=Math.min(capacity,me.charges+extra),next=charges===capacity?null:me.nextChargeAt+extra*60000;
+    $('charges').textContent=charges;$('capacity').textContent='/ '+capacity;
+    $('charge-bar').max=capacity;$('charge-bar').value=charges;
+    $('recharge').textContent=next?'다음 충전 '+Math.max(0,Math.ceil((next-now)/1000))+'초 · 1분마다 +1':'충전 완료 · 최대 '+capacity+'회';
     const owner=selected&&board?.players.find(p=>p.id===board.cells[selected.y*120+selected.x]);
     $('coordinate').textContent=selected?`${selected.x+1}, ${selected.y+1}`:'선택한 칸 없음';$('owner').textContent=selected?(owner?.nickname||'빈 땅'):'-';
     // This tab's request time is already part of its cooldown; only newer actions from another tab use the server deadline.
