@@ -128,6 +128,19 @@ h1{font-size:40px;margin:13px 0 17px}.meta{font-size:12px}.meta span,.meta a{gap
 .event span,.event time{flex-shrink:0}
 .event .clock,.event .due{min-width:max-content}
 .event .due{padding-inline:6px}
+@keyframes arrive{from{opacity:0;transform:translateY(7px)}}
+@media(prefers-reduced-motion:no-preference){
+ .grid{animation:arrive .35s ease-out}
+ .tool svg:last-child,.light svg,.post small{transition:transform .2s}
+ .tool:hover svg:last-child,.light:hover svg,.post:hover small{transform:translateX(3px)}
+ .point:after{transition:opacity .15s,translate .2s;translate:0 4px}
+ .point:is(:focus-visible,:hover):after{translate:0}
+}
+.grid>*{min-width:0}
+.event strong,.details span,.post span{min-width:0;overflow-wrap:anywhere}
+.post time{flex:none}
+@media(pointer:coarse){.filters button,.light{min-height:40px}.point{min-width:36px;justify-content:center}}
+@media(max-width:460px){.news .heading{flex-wrap:wrap;gap:4px 10px}.details{gap:12px}.details span+span{padding-left:12px}}
 .event time{white-space:nowrap}
 @media(min-width:821px){.event{min-height:90px}}
 @media(max-width:590px){.event{min-height:72px}.event .clock{max-width:50px;min-width:0}.event .due{padding-inline:2px}.event strong{column-gap:3px}}

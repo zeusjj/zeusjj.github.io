@@ -65,7 +65,7 @@ export function mountSilk(banner) {
   image.onload=()=>{
     resize();
     new ResizeObserver(resize).observe(banner);
-    new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(banner);
+    new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(canvas);
   };
   image.src=new URL('./standard.png',import.meta.url).href;
 }

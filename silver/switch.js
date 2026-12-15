@@ -14,7 +14,7 @@
     if (useNew) {
       control.setAttribute('aria-busy','true');
       try {
-        module ??= await import('./layout.js?v=20261215');
+        module ??= await import('./layout.js?v=20261215-motion');
         await module.ready;
         if (!desired) return;
         module.show(control);

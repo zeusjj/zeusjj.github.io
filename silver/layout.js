@@ -1,4 +1,5 @@
-import {mountSilk} from './silk.js';
+import {mountSilk} from './silk.js?v=20261215-motion';
+import {installInteractions} from './interactions.js';
 import {renderDashboard, icon, el} from './weekly.js';
 import {koreaDay} from '../guild-overview-model.js?v=20261122-rejoin-v2';
 
@@ -35,6 +36,7 @@ head.innerHTML = `
   </nav>
   <div class="banner">
     <canvas id="silk" aria-hidden="true"></canvas>
+    <button type="button" class="spin" title="길드 문장 돌리기" aria-label="길드 문장 돌리기" hidden></button>
     <div class="wrap intro">
       <div class="server"><a class="logo" href="#weekly" aria-label="제우스 오만의 신 홈">ZEUS<small>오만의 신</small></a>
       <div>아테나 2</div><b>/</b><div id="season"></div></div>
@@ -47,12 +49,12 @@ head.querySelectorAll('[data-icon]').forEach(node=>node.replaceWith(icon(node.da
 const loadCSS=(root,file)=>new Promise((resolve,reject)=>{
   const link=el('link');
   link.rel='stylesheet';
-  link.href=new URL(file+'?v=20261215',import.meta.url);
+  link.href=new URL(file+'?v=20261215-motion',import.meta.url);
   link.onload=resolve;
   link.onerror=()=>reject(new Error('Stylesheet unavailable: '+file));
   root.append(link);
 });
-export const ready=Promise.all([loadCSS(document.head,'content.css'),loadCSS(head,'home.css'),loadCSS(head,'nav.css'),loadCSS(dashboard,'home.css')]);
+export const ready=Promise.all([loadCSS(document.head,'content.css'),loadCSS(head,'home.css'),loadCSS(head,'nav.css'),loadCSS(dashboard,'home.css'),loadCSS(document.head,'responsive.css')]);
 
 let enabled=false, source, mounted=false, frame;
 function toggleMenu(open){
@@ -150,7 +152,23 @@ export function show(control){
   source=window.currentMemberSource?.()||source;
   mast.append(control);
   mast.hidden=false;
-  if(!mounted){mountSilk(get('.banner'));mounted=true;}
+  if(!mounted){
+    mountSilk(get('.banner'));
+    installInteractions(head);
+    const canvas=document.createElement('canvas');
+    const context=canvas.getContext('webgl2',{alpha:false,antialias:true});
+    if(context){
+      canvas.className='metal';
+      canvas.setAttribute('aria-hidden','true');
+      get('.banner').prepend(canvas);
+      import('./insignia.js').then(({mountInsignia})=>mountInsignia(get('.banner'),get('.spin'),context))
+        .then(()=>get('#silk').hidden=true)
+        .catch(()=>{canvas.remove();get('.spin').hidden=true});
+      canvas.addEventListener('webglcontextlost',()=>get('#silk').hidden=false);
+      canvas.addEventListener('webglcontextrestored',()=>get('#silk').hidden=true);
+    }
+    mounted=true;
+  }
   menuObserver.observe($('#site-navigation'),{attributes:true,subtree:true,attributeFilter:['hidden','class'],childList:true});
   observer.observe($('#weekly-content'),{childList:true,subtree:true});
   observer.observe($('#weekly'),{attributes:true,attributeFilter:['hidden']});
