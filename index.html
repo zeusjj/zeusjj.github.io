@@ -1,8 +1,16 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="new-pending">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f6f8"><title>절대중립 | 길드</title>
+  <style>
+    html.new-pending,html.layout-failed{background:#f5f4ed!important}
+    html.new-pending body{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+    html.layout-failed body>:not(#layout-error){display:none!important}
+    #layout-error{margin:20vh auto;text-align:center;padding:20px}
+    #layout-error button{cursor:pointer;padding:12px 20px}
+  </style>
+  <link rel="modulepreload" href="silver/report-layout.js?v=20261219-only">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/guild-app-192.png">
   <link rel="stylesheet" href="shortcut-install.css?v=20261123-install">
@@ -96,11 +104,27 @@
   <script src="site-remodel.js?v=20261219-policy" defer></script>
   <link rel="stylesheet" href="territory.css?v=20261213-shortcuts">
   <script src="territory.js?v=20261215-capacity" defer></script>
-  <link rel="stylesheet" href="silver/switch.css?v=20261215">
   <link rel="stylesheet" href="guild-policy.css?v=20261219-contact">
-  <script src="silver/switch.js?v=20261219-groups" defer></script>
+  <script type="module">
+    const root=document.documentElement;
+    try {
+      const layout=await import('./silver/report-layout.js?v=20261219-only');
+      await layout.ready;
+      root.classList.add('silver-on');
+      layout.show();
+      window.dispatchEvent(new Event('resize'));
+      window.dispatchEvent(new Event('guild-theme-change'));
+    } catch(error) {
+      console.error(error);
+      root.classList.add('layout-failed');
+      document.getElementById('layout-error').hidden=false;
+    } finally {
+      root.classList.remove('new-pending');
+    }
+  </script>
 </head>
 <body>
+  <div hidden id="layout-error" role="alert"><p>화면을 불러오지 못했습니다.</p><button type="button" onclick="location.reload()">다시 시도</button></div>
   <a class="skip-link" href="#main-content">본문으로 이동</a>
   <aside class="sidebar">
     <div class="sidebar-brand">

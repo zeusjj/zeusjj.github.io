@@ -18,7 +18,7 @@ head.innerHTML=`
   <div role="group" aria-label="길드"><span aria-hidden="true">길드</span><div class="guild-links"></div></div>
   <div role="group" aria-label="커뮤니티"><span aria-hidden="true">커뮤니티</span><div class="community-links"></div></div>
  </nav>
- <div class="tools"><slot></slot>
+ <div class="tools">
  <button data-button="push-settings-open" aria-label="알림 설정" title="알림 설정"><i data-icon="Bell"></i></button>
  <a class="account"><i data-icon="UserRound"></i></a>
  <button class="more" aria-haspopup="dialog" aria-label="전체 메뉴"><i data-icon="Menu"></i></button>
@@ -44,12 +44,12 @@ head.querySelectorAll('[data-icon]').forEach(node=>node.replaceWith(icon(node.da
 const menu=get('dialog'),dock=get('.dock'),report=el('div');
 dashboard.append(report);
 const css=(target,file)=>new Promise((resolve,reject)=>{
- const link=el('link');link.rel='stylesheet';link.href=new URL(file+'.css?v=20261219-groups',import.meta.url);
+ const link=el('link');link.rel='stylesheet';link.href=new URL(file+'.css?v=20261219-only',import.meta.url);
  link.onload=resolve;link.onerror=reject;target.append(link);
 });
 export const ready=Promise.all([css(document.head,'responsive'),css(document.head,'report-site'),css(head,'report-nav'),css(dashboard,'report')]);
-let enabled=false,installed=false,frame,dispose,source,agenda=false;
-const tabs=[['weekly','홈','House'],['agenda','일정','CalendarDays'],['members','참여','UsersRound'],['tools','편의 기능','LayoutGrid'],['menu','전체','Menu']];
+let enabled=false,frame,dispose,source,agenda=false;
+const tabs=[['weekly','홈','House'],['agenda','일정','CalendarDays'],['members','참여현황','UsersRound'],['tools','편의 기능','LayoutGrid'],['menu','전체','Menu']];
 for(const [id,name,mark] of tabs){
  const item=el('button');item.dataset.tab=id;item.append(icon(mark),el('span',name));dock.append(item);
 }
@@ -75,9 +75,9 @@ function sync(){
  get('.issue time').textContent=day.replaceAll('-','.')+'　'+['SUN','MON','TUE','WED','THU','FRI','SAT'][new Date(day).getUTCDay()];
  const groups=routeGroups.map(group=>({...group,links:[],items:[]}));
  for(const b of document.querySelectorAll('#site-navigation nav [data-tab]:not([hidden])')){
-   const id=b.dataset.tab,label=b.querySelector('span').firstChild.textContent.trim();
+   const id=b.dataset.tab,label=id==='members'?'참여현황':b.querySelector('span').firstChild.textContent.trim();
    const {routes,pages,links,items}=groups[communityTabs.has(id)?1:0];
-   const a=routes.querySelector('[href="#'+id+'"]')||el('a',({weekly:'홈',members:'길드원',history:'길드 히스토리'})[id]||label);
+   const a=routes.querySelector('[href="#'+id+'"]')||el('a',({weekly:'홈',history:'길드 히스토리'})[id]||label);
    a.href='#'+id;
    if(id==='weekly')a.textContent=signed()?'홈':'이번 주';
    if(current()===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
@@ -148,19 +148,13 @@ window.addEventListener('hashchange',()=>{
  update();
 });
 window.addEventListener('guild-auth-change',()=>{if(enabled){account();update()}});
-export function show(control){
+export function show(){
  enabled=true;source=window.currentMemberSource?.()||source;
- mast.append(control);mast.hidden=false;
- if(!installed){installInteractions(head);installAdmin();installed=true}
+ mast.hidden=false;
+ installInteractions(head);installAdmin();
  menuObserver.observe($('#site-navigation'),{attributes:true,subtree:true,attributeFilter:['hidden','class'],childList:true});
  observer.observe($('#weekly-content'),{childList:true});
  observer.observe($('#weekly'),{attributes:true,attributeFilter:['hidden']});
  accountObserver.observe($('#header-nickname'),{childList:true,subtree:true});
  account();sync();update();
-}
-export function hide(){
- enabled=false;agenda=false;cancelAnimationFrame(frame);dispose?.();
- observer.disconnect();menuObserver.disconnect();accountObserver.disconnect();
- if(menu.open)menu.close();
- mast.hidden=home.hidden=true;
 }
