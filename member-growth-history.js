@@ -1,3 +1,4 @@
+import {mountHistoryPlot} from './member-history-plot.js?v=20261219-window';
 import {personalParticipationHistory,guildParticipationHistory} from './participation-history.js?v=20261115-siege';
 export function growthHistory(data,name=''){
  const nameIndex=data.headers.indexOf('닉네임'),rows=name?data.members.filter(row=>row[nameIndex]===name):data.members;
@@ -29,10 +30,10 @@ export function overlappingHistoryLines(lines,x,y){
  const distances=lines.map(line=>Math.min(...line.points.map((a,i)=>{const b=line.points[i+1]||a,dx=b.x-a.x,dy=b.y-a.y,length=dx*dx+dy*dy,t=length?Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/length)):0;return Math.hypot(x-a.x-t*dx,y-a.y-t*dy);}))),minimum=Math.min(...distances);
  return minimum<16?lines.filter((line,index)=>Math.abs(distances[index]-minimum)<.0001):[];
 }
-export function historyEndLabels(lines,top,bottom,x){
+export function historyEndLabels(lines,top,bottom,x,spacing=12){
  const labels=lines.filter(line=>line.name&&line.points.length).map(line=>({name:line.name,color:line.color,end:line.points.at(-1),x,y:line.points.at(-1).y})).sort((a,b)=>a.y-b.y||a.name.localeCompare(b.name,'ko'));
- for(let i=0;i<labels.length;i++)labels[i].y=Math.max(labels[i].y,top,i?labels[i-1].y+12:top);
- for(let i=labels.length-1;i>=0;i--)labels[i].y=Math.min(labels[i].y,bottom,i<labels.length-1?labels[i+1].y-12:bottom);
+ for(let i=0;i<labels.length;i++)labels[i].y=Math.max(labels[i].y,top,i?labels[i-1].y+spacing:top);
+ for(let i=labels.length-1;i>=0;i--)labels[i].y=Math.min(labels[i].y,bottom,i<labels.length-1?labels[i+1].y-spacing:bottom);
  return labels;
 }
 export function resetHistoryAxisDOM(root=document){
@@ -53,26 +54,22 @@ if(typeof document!=='undefined'&&document.documentElement.dataset.memberGrowthH
  resetHistoryAxisDOM(document);
  const frame=document.createElement('div'),axisCanvas=document.createElement('canvas');frame.className='member-history-frame';axisCanvas.id='member-history-axis';axisCanvas.setAttribute('aria-hidden','true');axisCanvas.width=72;axisCanvas.height=300;scroll.before(frame);frame.append(axisCanvas,scroll);
  const guild=document.getElementById('member-history-guild'),tooltip=document.createElement('div');tooltip.id='member-history-tooltip';tooltip.className='member-history-tooltip';tooltip.setAttribute('role','tooltip');tooltip.hidden=true;document.body.append(tooltip);
- const footer=document.createElement('div'),stepLabel=document.createElement('label'),step=document.createElement('select');footer.className='member-history-footer';step.id='member-history-step';step.setAttribute('aria-label','눈금 간격');for(const value of [100,500,1000,2500,5000])step.add(new Option(value.toLocaleString('ko-KR'),String(value)));step.value='500';stepLabel.append('눈금 간격 ',step);status.before(footer);footer.append(status,stepLabel);
+ const footer=document.createElement('div'),stepLabel=document.createElement('label'),step=document.createElement('select');footer.className='member-history-footer';step.id='member-history-step';step.setAttribute('aria-label','눈금 간격');step.append(new Option("자동","auto"));for(const value of [100,500,1000,2500,5000])step.add(new Option(value.toLocaleString('ko-KR'),String(value)));step.value='auto';stepLabel.append('눈금 간격 ',step);status.before(footer);footer.append(status,stepLabel);
  const participationBasis=document.createElement('small');participationBasis.className='member-history-basis';participationBasis.hidden=true;participationBasis.textContent='최근 28일 · 진행 콘텐츠 기준 (일요일 20% + 성물 5%). 길드 집계는 당시 O/X 기록 기준이며 탈퇴자를 포함합니다. 미기록(-)은 불참으로 간주하지 않습니다.';footer.after(participationBasis);
- function hideTooltip(){tooltip.hidden=true;canvas.removeAttribute('aria-describedby');clearHighlight();}
- const number=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});let source,points=[],positions=[],scrollEnd=true,lastEnd=0,axis={minimum:0,maximum:500,step:500};
- const levelNumber=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1}),percent=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});let lastMetric='growth';const savedSteps={growth:'500',level:'1',participation:'10'};
+ function hideTooltip(){tooltip.hidden=true;canvas.removeAttribute('aria-describedby');plot.highlight(null);}
+ const number=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});let source,points=[],scrollEnd=true,lastEnd=0,axis={minimum:0,maximum:500,step:500};
+ const levelNumber=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1}),percent=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});let lastMetric='growth';const savedSteps={growth:'auto',level:'1',participation:'10'};
  const metricKey=()=>participationMetric.checked?'participation':levelMetric.checked?'level':'growth';
  const history=data=>participationMetric.checked?(guild.checked?guildParticipationHistory(source,{klass:classes.value,band:bands.value}):personalParticipationHistory(data,source)):levelMetric.checked?levelHistory(data):growthHistory(data),formatValue=value=>participationMetric.checked?percent.format(value)+'%':levelMetric.checked?(guild.checked?'':'Lv. ')+levelNumber.format(value):number.format(value);
- let lines=[],baseImage=null,hovered=-1,animation=0;
- const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
- function restoreGraph(){if(!baseImage)return;const ctx=canvas.getContext('2d');ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(baseImage,0,0);ctx.restore();}
- function clearHighlight(){cancelAnimationFrame(animation);animation=0;if(hovered<0)return;hovered=-1;delete canvas.dataset.hoveredSeries;restoreGraph();}
- function paintHighlight(time){animation=0;restoreGraph();const line=lines[hovered];if(!line)return;const ctx=canvas.getContext('2d'),pulse=reducedMotion.matches?1:(1+Math.sin(time*Math.PI/650))/2;ctx.save();ctx.globalAlpha=1;ctx.strokeStyle=line.dark;ctx.fillStyle=line.dark;ctx.lineWidth=4.5+pulse;ctx.lineJoin='round';ctx.lineCap='round';ctx.shadowColor=line.color;ctx.shadowBlur=7+pulse*10;ctx.beginPath();line.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();for(const p of line.points){ctx.beginPath();ctx.arc(p.x,p.y,4.5+pulse*.5,0,Math.PI*2);ctx.fill();}ctx.restore();if(!reducedMotion.matches)animation=requestAnimationFrame(paintHighlight);}
- function highlightAt(x,y){let closest=-1,best=16;for(const [index,line] of lines.entries()){for(let i=0;i<line.points.length;i++){const a=line.points[i],b=line.points[i+1]||a,dx=b.x-a.x,dy=b.y-a.y,length=dx*dx+dy*dy,t=length?Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/length)):0,distance=Math.hypot(x-a.x-t*dx,y-a.y-t*dy);if(distance<best){best=distance;closest=index;}}}if(closest===hovered)return;clearHighlight();if(closest<0)return;hovered=closest;canvas.dataset.hoveredSeries=lines[hovered].name||'guild';paintHighlight(performance.now());}
- reducedMotion.addEventListener('change',()=>{if(hovered>=0){cancelAnimationFrame(animation);paintHighlight(performance.now());}});
  const names=document.getElementById('member-history-names'),open=document.getElementById('member-history-open');let active=-1;
  const clear=document.createElement('button'),clearIcon=document.createElement('i');clear.id='member-history-clear';clear.type='button';clear.hidden=true;clear.title='검색 지우고 전체 현황 보기';clear.setAttribute('aria-label',clear.title);clearIcon.dataset.lucide='x';clearIcon.setAttribute('aria-hidden','true');clear.append(clearIcon);open.before(clear);window.lucide?.createIcons();
  function updateClear(){clear.hidden=!select.value.trim();}
  function suggestions(){if(!source)return [];const index=source.headers.indexOf('닉네임');return GuildNicknameSearch.suggest(window.GuildMemberArchive.all(source).map(row=>row[index]),select.value);}
  function displayName(name){return name+(name&&window.GuildMemberArchive.has(source,name)?' (탈퇴자)':'');}
- function endLabelWidth(series){const context=canvas.getContext('2d');context.font='10px Arial';return Math.max(140,...series.map(line=>Math.ceil(context.measureText(displayName(line.name)).width)+36));}
+ function endLabelWidth(series){
+   const context=canvas.getContext('2d');context.font='550 12px Pretendard, sans-serif';
+   return Math.max(85,...series.map(line=>Math.ceil(context.measureText(displayName(line.name)).width)+36));
+ }
  function choose(name){name=[...names.querySelectorAll('[role=option]')].find(option=>option.textContent===name)?.dataset.nickname??name;select.value=name;updateClear();individual.checked=true;scrollEnd=true;draw();select.focus({preventScroll:true});close();}
  function close(){names.hidden=true;select.setAttribute('aria-expanded','false');select.removeAttribute('aria-activedescendant');active=-1;}
  function suggest(){names.replaceChildren();active=-1;select.removeAttribute('aria-activedescendant');for(const [index,name] of suggestions().entries()){const option=document.createElement('button');option.type='button';option.role='option';option.id='growth-option-'+index;option.tabIndex=-1;option.dataset.nickname=name;option.textContent=displayName(name);option.setAttribute('aria-selected',String(select.value===name));names.append(option);}if(!names.children.length){const empty=document.createElement('span');empty.textContent='일치하는 길드원이 없습니다.';names.append(empty);}names.hidden=false;select.setAttribute('aria-expanded','true');}
@@ -83,6 +80,7 @@ if(typeof document!=='undefined'&&document.documentElement.dataset.memberGrowthH
  const date=value=>value.slice(5).replace('-','/');
  function describe(point){if(participationMetric.checked)return `${date(point.date)} · ${displayName(point.name)||'길드'} ${formatValue(point.value)} · 최근 4주${point.eligible?' · 당일 참여기록 '+point.attended+'/'+point.eligible:''}${point.incomplete?' · 미기록 포함':''}`;return `${date(point.date)} · ${displayName(point.name)||'평균'} ${formatValue(point.value)}${point.name?'':' · '+point.count+'명 기록'}`;}
  function filtered(){const query=select.value.trim().toLowerCase();classes.disabled=bands.disabled=Boolean(query);if(query)individual.checked=true;const nameIndex=source.headers.indexOf('닉네임'),classIndex=source.headers.indexOf('클래스'),available=query?window.GuildMemberArchive.all(source):source.members,exact=available.find(row=>String(row[nameIndex]).toLowerCase()===query),matches=query?new Set(exact?[exact[nameIndex]]:suggestions()):null;return {...source,members:available.filter(row=>{if(query)return matches.has(row[nameIndex]);if(classes.value&&row[classIndex]!==classes.value)return false;if(bands.value){const last=growthHistory({...source,members:[row]}).at(-1);if(!last||Math.floor(last.value/5000)*5000!==Number(bands.value))return false;}return true;})};}
+ const plot=mountHistoryPlot({frame,scroll,canvas,axisCanvas,format:formatValue,date,displayName,hideTooltip});
  let nearChart=false,dirty=true,drawnWidth=0,drawnRatio=0;
  function draw(){dirty=true;drawIfNeeded();}
  function drawIfNeeded(){
@@ -92,38 +90,79 @@ if(typeof document!=='undefined'&&document.documentElement.dataset.memberGrowthH
   const size=scroll.clientWidth;
   if(!size||(!dirty&&size===drawnWidth&&drawnRatio===devicePixelRatio))return;
   drawnWidth=size;drawnRatio=devicePixelRatio;dirty=false;
-  const selected=filtered();participationBasis.hidden=!participationMetric.checked;document.getElementById('member-history-count').textContent=selected.members.length+'명';if(!scroll.clientWidth)return;const followEnd=scrollEnd||Math.abs(scroll.scrollLeft-lastEnd)<2;points=history(selected);if(participationMetric.checked&&guild.checked)document.getElementById('member-history-count').textContent='당시 집계 '+(points.at(-1)?.count??0)+'명';const nameIndex=source.headers.indexOf('닉네임');const series=individual.checked?selected.members.map(row=>({name:row[nameIndex],points:history({...source,members:[row]})})).filter(s=>s.points.length):[{name:'',points}];axis=participationMetric.checked?{minimum:0,maximum:100,step:Number(step.value),breaks:[],breakSize:0,visibleRange:100}:levelMetric.checked?levelAxis(selected,Number(step.value)):growthAxis(selected,0,Number(step.value),points.map(point=>point.value));axis.breaks??=[];axis.breakSize??=0;axis.visibleRange??=axis.maximum-axis.minimum;const all=series.flatMap(s=>s.points.map(p=>({...p,name:s.name})));const left=24,right=individual.checked?endLabelWidth(series):40;const span=points.length?growthDateOffset(points.at(-1).date,points[0].date):0;const height=Math.max(300,axis.visibleRange/axis.step*18+86+axis.breaks.length*axis.breakSize,individual.checked?series.length*12+86:0),width=Math.max(scroll.clientWidth,left+span+right),ratio=devicePixelRatio||1;canvas.style.width=width+'px';canvas.style.height=height+'px';canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);canvas.dataset.axisMinimum=axis.minimum;canvas.dataset.axisMaximum=axis.maximum;canvas.dataset.axisStep=axis.step;canvas.dataset.axisBreaks=JSON.stringify(axis.breaks);canvas.dataset.axisVisibleRange=axis.visibleRange;canvas.dataset.axisBreakSize=axis.breakSize;canvas.dataset.metric=metricKey();const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);positions=[];canvas.dataset.endLabelCount='0';
-  const theme=getComputedStyle(document.documentElement),themeColor=name=>theme.getPropertyValue(name).trim();
-  ctx.fillStyle=themeColor('--surface')||'#fff';ctx.fillRect(0,0,width,height);
-  axisCanvas.style.height=height+'px';axisCanvas.width=Math.round(72*ratio);axisCanvas.height=Math.round(height*ratio);const axisContext=axisCanvas.getContext('2d');axisContext.scale(ratio,ratio);axisContext.fillStyle=themeColor('--surface')||'#fff';axisContext.fillRect(0,0,72,height);for(const key of ['axisMinimum','axisMaximum','axisStep','axisBreaks','axisVisibleRange','axisBreakSize','metric'])axisCanvas.dataset[key]=canvas.dataset[key];
-  const metric=participationMetric.checked?'최근 4주 참여율':levelMetric.checked?'레벨':'성장도';document.querySelector('#member-history-values caption').textContent='날짜별 '+metric;document.querySelectorAll('#member-history-values th')[1].textContent=metric;
-  baseImage=null;lines=[];hideTooltip();if(!points.length){ctx.fillStyle=themeColor('--muted');ctx.font='13px Arial';ctx.fillText(metric+' 기록이 없습니다.',24,40);status.textContent='';canvas.setAttribute('aria-label',metric+' 기록이 없습니다.');document.querySelector('#member-history-values tbody').replaceChildren();return;}
-  const low=axis.minimum,high=axis.maximum,top=38,bottom=height-48;
-  const yFor=value=>growthMetric.checked?growthAxisY(value,axis,top,bottom):bottom-(value-low)/(high-low)*(bottom-top);ctx.font='11px Arial';ctx.textBaseline='middle';axisContext.font='11px Arial';axisContext.textBaseline='middle';axisContext.textAlign='right';for(let value=levelMetric.checked?low:Math.ceil(low/axis.step)*axis.step;value<=high;value+=axis.step){if(growthMetric.checked&&axis.breaks.some(gap=>value>gap.from&&value<gap.to))continue;const y=yFor(value),major=growthMetric.checked&&value%5000===0,strong=major&&value%10000===0;ctx.save();ctx.strokeStyle=themeColor(major?'--gold-line':'--line');ctx.lineWidth=major?(strong?.6:.45):.7;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(width-right,y);ctx.stroke();ctx.restore();axisContext.fillStyle=themeColor(major?'--warning':'--muted');axisContext.fillText(formatValue(value),60,y);}
-  if(growthMetric.checked)for(const gap of axis.breaks){const topOfBreak=yFor(gap.to),bottomOfBreak=yFor(gap.from),center=(topOfBreak+bottomOfBreak)/2;axisContext.save();axisContext.strokeStyle=themeColor('--warning')||'#8b6b35';axisContext.lineWidth=1.7;for(const offset of [-15,0,15]){const y=center+offset;axisContext.beginPath();axisContext.moveTo(42,y+3);axisContext.lineTo(46,y-3);axisContext.lineTo(50,y+3);axisContext.lineTo(54,y-3);axisContext.lineTo(58,y+3);axisContext.lineTo(62,y-3);axisContext.stroke();}axisContext.restore();}
-  const x=date=>left+growthDateOffset(date,points[0].date),colors=(themeColor('--chart-series')||'#237b70,#b64f58,#547b9b,#906bb0,#aa7c28,#448f9f').split(',').map(color=>color.trim());
-  for(const [index,s] of series.entries()){const color=colors[index%colors.length],line=s.points.map(p=>({x:x(p.date),y:yFor(p.value),point:{...p,name:s.name}})),dark=document.documentElement.dataset.theme==='graphite'?color:'#'+color.slice(1).match(/../g).map(c=>Math.round(parseInt(c,16)*.72).toString(16).padStart(2,'0')).join('');lines.push({name:s.name,color,dark,points:line});positions.push(...line);ctx.strokeStyle=color;ctx.lineWidth=series.length>8?1.5:2.5;ctx.globalAlpha=1;ctx.beginPath();line.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();for(const p of line){ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,series.length>8?2.5:4,0,Math.PI*2);ctx.fill();if(series.length<=3){ctx.fillStyle=themeColor('--ink');ctx.textAlign=p.x===left?'left':p.x===width-right?'right':'center';ctx.font='600 11px Arial';ctx.fillText(formatValue(p.point.value),p.x+(p.x===left?8:p.x===width-right?-8:0),p.y-16);}}}ctx.globalAlpha=1;
-  if(growthMetric.checked&&axis.breaks.length){ctx.save();ctx.strokeStyle=themeColor('--warning')||'#8b6b35';ctx.globalAlpha=.34;ctx.lineWidth=1.15;for(const gap of axis.breaks){const upper=yFor(gap.to),lower=yFor(gap.from),center=(upper+lower)/2;for(const offset of [-15,0,15]){ctx.beginPath();for(let px=left;px<=width-right;px+=6){const py=center+offset+Math.sin((px-left)/12*Math.PI)*3;if(px===left)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.stroke();}}ctx.restore();}
-  for(const p of points){ctx.textAlign='center';ctx.font='11px Arial';ctx.fillStyle=themeColor('--muted');ctx.fillText(date(p.date),x(p.date),bottom+25);}
-  const labels=historyEndLabels(lines,top,bottom,width-right+18);canvas.dataset.endLabelCount=labels.length;ctx.font='10px Arial';ctx.textAlign='left';ctx.textBaseline='middle';for(const label of labels){ctx.strokeStyle=label.color;ctx.globalAlpha=.25;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(label.end.x+4,label.end.y);ctx.lineTo(label.x-5,label.y);ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle=label.color;ctx.fillText(displayName(label.name),label.x,label.y);}
-  baseImage=document.createElement('canvas');baseImage.width=canvas.width;baseImage.height=canvas.height;baseImage.getContext('2d').drawImage(canvas,0,0);
-  canvas.setAttribute('aria-label',metric+': '+all.map(p=>(displayName(p.name)||'평균')+' '+date(p.date)+' '+formatValue(p.value)).join(', '));
-  status.textContent=describe(positions.at(-1).point);const body=document.querySelector('#member-history-values tbody');body.replaceChildren();for(const p of all){const row=document.createElement('tr');for(const text of [(p.name?displayName(p.name)+' ':'')+p.date,formatValue(p.value),p.count]){const cell=document.createElement('td');cell.textContent=text;row.append(cell);}body.append(row);}
-  lastEnd=scroll.scrollWidth-scroll.clientWidth;if(followEnd)scroll.scrollLeft=lastEnd;scrollEnd=false;
+  const selected=filtered(),metric=participationMetric.checked?'최근 4주 참여율':levelMetric.checked?'레벨':'성장도';
+  participationBasis.hidden=!participationMetric.checked;
+  const followEnd=scrollEnd||Math.abs(scroll.scrollLeft-lastEnd)<2;
+  points=history(selected);
+  document.getElementById('member-history-count').textContent=participationMetric.checked&&guild.checked?
+    '당시 집계 '+(points.at(-1)?.count??0)+'명':selected.members.length+'명';
+  const nameIndex=source.headers.indexOf('닉네임');
+  const series=individual.checked?selected.members.map(row=>({name:row[nameIndex],points:history({...source,members:[row]})})).filter(s=>s.points.length):
+    points.length?[{name:'',points}]:[];
+  const auto=step.value==='auto';
+  const target=Math.max(360,series.length*17);
+  if(participationMetric.checked)axis={minimum:0,maximum:100,step:Number(step.value)};
+  else if(levelMetric.checked)axis=levelAxis(selected,Number(step.value));
+  else{
+    const axisSource=auto&&guild.checked?{...selected,members:[]}:selected;
+    const compute=n=>growthAxis(axisSource,0,n,points.map(point=>point.value));
+    axis=compute(auto?500:Number(step.value));
+    if(auto)axis=compute([100,500,1000,2500,5000].find(n=>axis.visibleRange/n*19<=target)??5000);
+  }
+  axis.breaks??=[];axis.breakSize??=0;axis.visibleRange??=axis.maximum-axis.minimum;
+  const values=size>=600,top=43,left=32,right=individual.checked&&series.length?endLabelWidth(series)+(values?65:0):40;
+  const span=points.length?growthDateOffset(points.at(-1).date,points[0].date):0;
+  const scale=Math.min(1,Math.max(.16,(size-left-right)/740));
+  const height=Math.ceil(Math.max(395,axis.visibleRange/axis.step*19+92+axis.breaks.length*axis.breakSize,series.length*17+92));
+  const width=Math.ceil(Math.max(size,left+span*scale+right)),bottom=height-49,end=width-right;
+  const x=d=>span?left+growthDateOffset(d,points[0].date)*(end-left)/span:end;
+  const y=v=>growthMetric.checked?growthAxisY(v,axis,top,bottom):bottom-(v-axis.minimum)/(axis.maximum-axis.minimum)*(bottom-top);
+  const ticks=points.map(p=>({date:p.date,x:x(p.date)}));
+  let last=Infinity;
+  for(let i=ticks.length-1;i>=0;i--){
+    const t=ticks[i];if(last-t.x<52)continue;
+    t.label=date(t.date);last=t.x;
+  }
+  for(const s of series)s.points=s.points.map(p=>({x:x(p.date),y:y(p.value),point:{...p,name:s.name}}));
+  const labels=historyEndLabels(series,top,bottom,end+17,17);
+  const meta={axisMinimum:axis.minimum,axisMaximum:axis.maximum,axisStep:axis.step,axisBreaks:JSON.stringify(axis.breaks),
+    axisVisibleRange:axis.visibleRange,axisBreakSize:axis.breakSize,metric:metricKey()};
+  for(const target of [canvas,axisCanvas])Object.assign(target.dataset,meta);
+  canvas.dataset.endLabelCount=labels.length;
+  document.querySelector('#member-history-values caption').textContent='날짜별 '+metric;
+  document.querySelectorAll('#member-history-values th')[1].textContent=metric;
+  hideTooltip();
+  status.textContent=points.length?(series.length===1?describe(series[0].points.at(-1).point):''):'';
+  plot.render({width,height,end,series,ticks,metric,values,labels,axis,top,bottom,yFor:y},followEnd);
+  lastEnd=scroll.scrollWidth-size;scrollEnd=false;
  }
  for(const control of [select,classes,bands,individual,guild,step])control.addEventListener(control===select?'input':'change',()=>{if(control===guild&&guild.checked){select.value='';updateClear();close();}scrollEnd=true;draw();});
  for(const control of [growthMetric,levelMetric,participationMetric])control.addEventListener('change',()=>{
   savedSteps[lastMetric]=step.value;lastMetric=metricKey();
-  step.replaceChildren(...(participationMetric.checked?[5,10,20,25]:levelMetric.checked?[1,2,5]:[100,500,1000,2500,5000]).map(value=>new Option(participationMetric.checked?value+'%':number.format(value),String(value))));step.value=savedSteps[lastMetric];scrollEnd=true;draw();
+  step.replaceChildren(...(growthMetric.checked?[new Option("자동","auto")]:[]),...(participationMetric.checked?[5,10,20,25]:levelMetric.checked?[1,2,5]:[100,500,1000,2500,5000]).map(value=>new Option(participationMetric.checked?value+'%':number.format(value),String(value))));step.value=savedSteps[lastMetric];scrollEnd=true;draw();
  });
- function showTooltip(event){if(!positions.length)return;const rect=canvas.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;highlightAt(x,y);const distance=p=>Math.hypot(p.x-x,p.y-y),candidates=hovered>=0?lines[hovered].points:positions;const closest=hovered>=0?nearestHistoryPoint(candidates,x):candidates.reduce((a,b)=>distance(a)<distance(b)?a:b);const overlaps=(levelMetric.checked||participationMetric.checked)&&individual.checked&&hovered>=0?overlappingHistoryLines(lines,x,y):[];
-  status.textContent=describe(closest.point)+(overlaps.length>1?' · 겹친 '+overlaps.length+'명':'');tooltip.textContent=describe(closest.point);
+ function showTooltip(event){
+  const lines=plot.lines;
+  if(!lines.length)return hideTooltip();
+  const rect=scroll.getBoundingClientRect(),x=event.clientX-rect.left+scroll.scrollLeft,y=event.clientY-rect.top;
+  const named=plot.labelAt(x,y);
+  const overlaps=named?[named]:overlappingHistoryLines(lines,x,y);
+  const line=overlaps[0];
+  if(!line)return hideTooltip();
+  plot.highlight(line);
+  const closest=nearestHistoryPoint(line.points,x);
+  status.textContent=describe(closest.point)+(overlaps.length>1?' · 겹친 '+overlaps.length+'명':'');
+  tooltip.textContent=describe(closest.point).replace(date(closest.point.date),closest.point.date);
   if(overlaps.length>1){const groups=new Map();for(const line of overlaps){const point=nearestHistoryPoint(line.points,x).point,key=date(point.date)+' · '+formatValue(point.value);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(displayName(point.name));}tooltip.textContent=[...groups].map(([label,names])=>label+'\n'+names.sort((a,b)=>a.localeCompare(b,'ko')).join(', ')).join('\n');}
-  tooltip.textContent+='\n기준일: '+closest.point.date;
   tooltip.hidden=false;canvas.setAttribute('aria-describedby',tooltip.id);const box=tooltip.getBoundingClientRect();tooltip.style.left=Math.max(8,Math.min(event.clientX+14,innerWidth-box.width-8))+'px';tooltip.style.top=Math.max(8,Math.min(innerHeight-box.height-8,event.clientY+14+box.height>innerHeight-8?event.clientY-box.height-14:event.clientY+14))+'px';}
- canvas.addEventListener('pointerenter',showTooltip);canvas.addEventListener('pointermove',showTooltip);canvas.addEventListener('pointerleave',hideTooltip);canvas.addEventListener('pointercancel',hideTooltip);scroll.addEventListener('scroll',hideTooltip);window.addEventListener('scroll',hideTooltip,{passive:true});document.addEventListener('keydown',event=>{if(event.key==='Escape')hideTooltip();});
+ canvas.addEventListener('pointerenter',showTooltip);canvas.addEventListener('pointermove',showTooltip);
+ canvas.addEventListener('pointerdown',event=>{if(event.pointerType==='touch')showTooltip(event)});
+ canvas.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch')hideTooltip()});
+ canvas.addEventListener('pointercancel',hideTooltip);
+ document.addEventListener('pointerdown',event=>{if(!tooltip.hidden&&event.target!==canvas)hideTooltip()});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')hideTooltip();});
  new IntersectionObserver(([entry])=>{
-  nearChart=entry.isIntersecting;
+  nearChart=entry.isIntersecting;plot.setActive(nearChart);
   if(nearChart)drawIfNeeded();
   else hideTooltip();
  },{rootMargin:'300px 0px'}).observe(frame);
