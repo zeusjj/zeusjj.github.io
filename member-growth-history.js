@@ -4,7 +4,9 @@ export function growthHistory(data,name=''){
  const nameIndex=data.headers.indexOf('닉네임'),rows=name?data.members.filter(row=>row[nameIndex]===name):data.members;
  return data.headers.flatMap((header,index)=>{const date=data.dates?.[index]?.start;if(header!=='성장도 기록'||!date)return [];const values=rows.map(row=>row[index]).filter(value=>typeof value==='number'&&Number.isFinite(value)&&value>=0);return values.length?[{date,value:values.reduce((n,v)=>n+v,0)/values.length,count:values.length}]:[];}).sort((a,b)=>a.date.localeCompare(b.date));
 }
-export function growthAxis(data,previousMaximum=0,step=500,protectedValues=[]){
+const growthSteps=[100,500,750,1000,2500,5000];
+const defaultGrowthStep=750;
+export function growthAxis(data,previousMaximum=0,step=defaultGrowthStep,protectedValues=[]){
  const columns=data.headers.flatMap((header,index)=>header==='성장도 기록'?[index]:[]),values=data.members.flatMap(row=>columns.map(index=>row[index])).filter(value=>typeof value==='number'&&Number.isFinite(value)&&value>=0),all=[...values,...protectedValues.filter(value=>Number.isFinite(value)&&value>=0)];
  const minimum=all.length?Math.floor((Math.min(...all)-1000)/100)*100:0,maximum=Math.max(previousMaximum,...all,minimum+step),roundedMaximum=Math.ceil(maximum/step)*step,unique=[...new Set(all)].sort((a,b)=>a-b),breaks=[];
  for(let index=1;index<unique.length;index++)if(unique[index]-unique[index-1]>=10000)breaks.push({from:unique[index-1],to:unique[index]});
@@ -54,11 +56,11 @@ if(typeof document!=='undefined'&&document.documentElement.dataset.memberGrowthH
  resetHistoryAxisDOM(document);
  const frame=document.createElement('div'),axisCanvas=document.createElement('canvas');frame.className='member-history-frame';axisCanvas.id='member-history-axis';axisCanvas.setAttribute('aria-hidden','true');axisCanvas.width=72;axisCanvas.height=300;scroll.before(frame);frame.append(axisCanvas,scroll);
  const guild=document.getElementById('member-history-guild'),tooltip=document.createElement('div');tooltip.id='member-history-tooltip';tooltip.className='member-history-tooltip';tooltip.setAttribute('role','tooltip');tooltip.hidden=true;document.body.append(tooltip);
- const footer=document.createElement('div'),stepLabel=document.createElement('label'),step=document.createElement('select');footer.className='member-history-footer';step.id='member-history-step';step.setAttribute('aria-label','눈금 간격');step.append(new Option("자동","auto"));for(const value of [100,500,1000,2500,5000])step.add(new Option(value.toLocaleString('ko-KR'),String(value)));step.value='auto';stepLabel.append('눈금 간격 ',step);status.before(footer);footer.append(status,stepLabel);
+ const footer=document.createElement('div'),stepLabel=document.createElement('label'),step=document.createElement('select');footer.className='member-history-footer';step.id='member-history-step';step.setAttribute('aria-label','눈금 간격');step.append(new Option("자동","auto"));for(const value of growthSteps)step.add(new Option(value.toLocaleString('ko-KR'),String(value)));step.value=String(defaultGrowthStep);stepLabel.append('눈금 간격 ',step);status.before(footer);footer.append(status,stepLabel);
  const participationBasis=document.createElement('small');participationBasis.className='member-history-basis';participationBasis.hidden=true;participationBasis.textContent='최근 28일 · 진행 콘텐츠 기준 (일요일 20% + 성물 5%). 길드 집계는 당시 O/X 기록 기준이며 탈퇴자를 포함합니다. 미기록(-)은 불참으로 간주하지 않습니다.';footer.after(participationBasis);
  function hideTooltip(){tooltip.hidden=true;canvas.removeAttribute('aria-describedby');plot.highlight(null);}
  const number=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});let source,points=[],scrollEnd=true,lastEnd=0,axis={minimum:0,maximum:500,step:500};
- const levelNumber=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1}),percent=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});let lastMetric='growth';const savedSteps={growth:'auto',level:'1',participation:'10'};
+ const levelNumber=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1}),percent=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});let lastMetric='growth';const savedSteps={growth:String(defaultGrowthStep),level:'1',participation:'10'};
  const metricKey=()=>participationMetric.checked?'participation':levelMetric.checked?'level':'growth';
  const history=data=>participationMetric.checked?(guild.checked?guildParticipationHistory(source,{klass:classes.value,band:bands.value}):personalParticipationHistory(data,source)):levelMetric.checked?levelHistory(data):growthHistory(data),formatValue=value=>participationMetric.checked?percent.format(value)+'%':levelMetric.checked?(guild.checked?'':'Lv. ')+levelNumber.format(value):number.format(value);
  const names=document.getElementById('member-history-names'),open=document.getElementById('member-history-open');let active=-1;
@@ -107,7 +109,7 @@ if(typeof document!=='undefined'&&document.documentElement.dataset.memberGrowthH
     const axisSource=auto&&guild.checked?{...selected,members:[]}:selected;
     const compute=n=>growthAxis(axisSource,0,n,points.map(point=>point.value));
     axis=compute(auto?500:Number(step.value));
-    if(auto)axis=compute([100,500,1000,2500,5000].find(n=>axis.visibleRange/n*19<=target)??5000);
+    if(auto)axis=compute(growthSteps.find(n=>axis.visibleRange/n*19<=target)??5000);
   }
   axis.breaks??=[];axis.breakSize??=0;axis.visibleRange??=axis.maximum-axis.minimum;
   const values=size>=600,top=43,left=32,right=individual.checked&&series.length?endLabelWidth(series)+(values?65:0):40;
@@ -139,7 +141,7 @@ if(typeof document!=='undefined'&&document.documentElement.dataset.memberGrowthH
  for(const control of [select,classes,bands,individual,guild,step])control.addEventListener(control===select?'input':'change',()=>{if(control===guild&&guild.checked){select.value='';updateClear();close();}scrollEnd=true;draw();});
  for(const control of [growthMetric,levelMetric,participationMetric])control.addEventListener('change',()=>{
   savedSteps[lastMetric]=step.value;lastMetric=metricKey();
-  step.replaceChildren(...(growthMetric.checked?[new Option("자동","auto")]:[]),...(participationMetric.checked?[5,10,20,25]:levelMetric.checked?[1,2,5]:[100,500,1000,2500,5000]).map(value=>new Option(participationMetric.checked?value+'%':number.format(value),String(value))));step.value=savedSteps[lastMetric];scrollEnd=true;draw();
+  step.replaceChildren(...(growthMetric.checked?[new Option("자동","auto")]:[]),...(participationMetric.checked?[5,10,20,25]:levelMetric.checked?[1,2,5]:growthSteps).map(value=>new Option(participationMetric.checked?value+'%':number.format(value),String(value))));step.value=savedSteps[lastMetric];scrollEnd=true;draw();
  });
  function showTooltip(event){
   const lines=plot.lines;
