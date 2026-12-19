@@ -4,15 +4,21 @@ const nf=n=>Number(n).toLocaleString('ko-KR');
 function trend(root,series,activity){
  const $=selector=>root.querySelector(selector);
  const canvas=$('canvas'),ctx=canvas.getContext('2d');
- let showEvents=0,records,selected,w,h,points;
+ let showEvents=false,records,selected,w,h,points;
+ const levels=series.filter(r=>r[3]!=null).map(([day,,,avg,count])=>[day,avg,count]);
+ const titles=['길드 평균 성장도','길드 평균 레벨','콘텐츠 참여율'];
+ const histories=[series,levels,activity.map(([name,date,yes,total])=>[date,Math.round(1000*yes/total)/10,name])];
  const buttons=[...root.querySelectorAll('.series button')];
  function choose(i){
-   showEvents=i;
-   records=i?activity.map(([name,date,yes,total])=>[date,Math.round(1000*yes/total)/10,name]):series;
+   const day=!showEvents&&records?.[selected]?.[0];
+   showEvents=i===2;
+   records=histories[i];
+   points=null;
    buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
-   selected=records.length-1;
-   canvas.setAttribute('aria-valuemax',Math.max(0,selected));
-   canvas.setAttribute('aria-label',i?'콘텐츠 참여율':'길드 평균 성장도');
+   selected=showEvents?-1:records.findIndex(r=>r[0]===day);
+   if(selected<0)selected=records.length-1;
+   canvas.setAttribute('aria-valuemax',Math.max(0,records.length-1));
+   canvas.setAttribute('aria-label',titles[i]);
    $('.plot').hidden=!records.length;
    if(!records.length){$('.metric').textContent='아직 기록이 없습니다.';return}
    draw();
@@ -58,13 +64,27 @@ function trend(root,series,activity){
    for(const [x,y] of points){ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle='#1b1a17';ctx.fill()}
    peek(selected)
  }
+ function metric(kind,index){
+   const rows=histories[kind],row=rows[index],prev=rows[index-1];
+   const box=el('div',null,'figure'),detail=el('p');
+   const format=n=>kind===1?n.toFixed(2):nf(n)+(kind===2?'%':'');
+   box.append(el('span',titles[kind]),el('div',row?format(row[1]):'—'),detail);
+   if(!row){detail.textContent='기록 없음';return box;}
+   if(prev){
+     const delta=+(row[1]-prev[1]).toFixed(kind===1?2:1);
+     const change=el('b',delta===0?'변동 없음':(delta>0?'↑ ':'↓ ')+(kind===1?Math.abs(delta).toFixed(2):nf(Math.abs(delta)))+(kind===2?'%p':''));
+     if(delta===0)change.className='flat';
+     detail.append(change);detail.title='직전 기록 대비 · '+prev[0];
+   }
+   detail.append(el('span',kind===2?row[2]:'기록 '+row[2]+'명'));
+   return box;
+ }
  function peek(i){
-   selected=i;const [day,n,count]=records[i],delta=n-(records[i-1]?.[1]??n),msg=showEvents?count:'성장도 기록 '+count+'명';
-   $('.metric').innerHTML=`<span>${showEvents?'콘텐츠 참여율':'길드 평균 성장도'}</span><div>${nf(n)}${showEvents?'%':''}</div><p>${i?'<b>'+(delta>=0?'↑ ':'↓ ')+nf(+Math.abs(delta).toFixed(1))+(showEvents?'%p':'')+'</b>':''}<span></span></p>`;
-   $('.metric p span').textContent=msg;
+   selected=i;const day=records[i][0],display=$('.metric');
+   if(showEvents)display.replaceChildren(metric(2,i));
+   else display.replaceChildren(...[0,1].map(kind=>metric(kind,histories[kind].findIndex(row=>row[0]===day))));
    canvas.setAttribute('aria-valuenow',i);
-   canvas.setAttribute('aria-valuetext',day+' '+msg+' '+nf(n)+(showEvents?'%':''));
-   $('.metric p').title=i?'직전 기록 대비 · '+records[i-1][0]:'첫 기록';
+   canvas.setAttribute('aria-valuetext',day+' '+display.innerText.replaceAll('\n',' '));
    let [x,y]=points[i],tip=$('.probe');tip.style.left=x+'px';tip.style.top=y+'px';
    tip.innerHTML=`<b>${day.slice(5).replace('-','.')}</b>`;tip.classList.toggle('right',x>w*.8);tip.classList.toggle('left',x<w*.2)
  }
@@ -78,11 +98,12 @@ function trend(root,series,activity){
  canvas.onpointerdown=canvas.onpointermove=inspect;
  canvas.onpointerleave=e=>{if(e.pointerType==='mouse'&&points?.length)peek(records.length-1)};
  canvas.onkeydown=e=>{
+   if(!points?.length)return;
    const index={ArrowLeft:selected-1,ArrowRight:selected+1,Home:0,End:records.length-1}[e.key];
    if(index!=null){e.preventDefault();peek(Math.min(records.length-1,Math.max(0,index)))}
  };
  buttons.forEach((button,i)=>button.onclick=()=>choose(i));
- choose(series.length?0:1);
+ choose(series.length?0:2);
  const observer=new ResizeObserver(draw);observer.observe(canvas);
  return ()=>observer.disconnect();
 }
@@ -98,13 +119,20 @@ function entries(source,until){
 export function renderReport(root,source){
  const today=koreaDay(),start=document.querySelector('#overview-week').value;
  const end=start?shiftDay(start,6):today,until=end<today?end:today;
- const series=guildGrowthSeries(source,until).slice(-16).map(r=>[r.date,Math.round(r.value),r.count]);
+ const nameIndex=source.headers.indexOf('닉네임');
+ const series=guildGrowthSeries(source,until).slice(-16).map(r=>{
+   const column=source.headers.findIndex((h,i)=>h==='성장도 기록'&&source.dates[i]?.start===r.date);
+   const recorded=source.levels?.[r.date];
+   const values=source.members.filter(row=>Number.isFinite(row[column])).map(row=>recorded?.[row[nameIndex]]).filter(v=>Number.isInteger(v)&&v>0);
+   const average=values.length?values.reduce((sum,v)=>sum+v,0)/values.length:null;
+   return [r.date,Math.round(r.value),r.count,average,values.length];
+ });
  const activity=entries(source,until);
  const counts=new Map(),c=source.headers.indexOf('클래스');
  for(const row of source.members){const name=row[c]||'미등록';counts.set(name,(counts.get(name)||0)+1)}
  const classes=[...counts].sort((a,b)=>b[1]-a[1]);
- root.innerHTML=`<section class="poster" aria-label="성장도와 참여율 추이">
- <div class="series"><button>성장도</button><button>참여율</button></div>
+ root.innerHTML=`<section class="poster" aria-label="성장도와 레벨, 참여율 추이">
+ <div class="series"><button>성장도</button><button>레벨</button><button>참여율</button></div>
  <div class="metric"></div>
  <div class="plot"><canvas tabindex="0" role="slider" aria-valuemin="0"></canvas><div class="axis"></div><div class="probe"></div></div></section>
  <div class="inkgrid"></div>`;

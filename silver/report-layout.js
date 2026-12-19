@@ -1,6 +1,6 @@
 import {installInteractions} from './interactions.js';
 import {el,icon} from './weekly.js';
-import {renderReport} from './report.js';
+import {renderReport} from './report.js?v=20261219-level';
 import {installAdmin} from './report-admin.js?v=20261219-records';
 import {koreaDay} from '../guild-overview-model.js?v=20261219-mon';
 
@@ -44,7 +44,7 @@ head.querySelectorAll('[data-icon]').forEach(node=>node.replaceWith(icon(node.da
 const menu=get('dialog'),dock=get('.dock'),report=el('div');
 dashboard.append(report);
 const css=(target,file)=>new Promise((resolve,reject)=>{
- const link=el('link');link.rel='stylesheet';link.href=new URL(file+'.css?v=20261219-only',import.meta.url);
+ const link=el('link');link.rel='stylesheet';link.href=new URL(file+'.css?v=20261219-level',import.meta.url);
  link.onload=resolve;link.onerror=reject;target.append(link);
 });
 export const ready=Promise.all([css(document.head,'responsive'),css(document.head,'report-site'),css(head,'report-nav'),css(dashboard,'report')]);
