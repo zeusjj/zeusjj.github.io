@@ -1,4 +1,10 @@
 /* Shared reading and interaction rules; the Epic game surface keeps its own palette. */
+/* Keep the table's column geometry and scroll offsets only after its first visit. */
+html.silver-on #members.roster-opened[hidden][inert]{
+ display:block!important;position:relative;height:0;contain:strict;overflow:clip;
+ visibility:hidden;pointer-events:none;margin:0;padding:0;
+}
+#members .member-growth-history{content-visibility:auto;contain-intrinsic-size:auto 480px}
 .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
 main{max-width:1680px;margin:0 auto;padding:30px 36px 48px}
 main>section>.page-heading{margin-bottom:24px}

@@ -63,6 +63,9 @@ function switchTab(route) {
     if(!distributionSignedIn())tab='login';
   }else if(tab==='distribution'&&!distributionSignedIn()){history.replaceState(null,'','#login/distribution');tab='login';}
   if(tab==='november-plan'&&!canViewNovemberPlan())tab='rules';
+  const members=document.getElementById('members');
+  if(tab==='members')members.classList.add('roster-opened');
+  members.inert=tab!=='members';
   for (const id of tabs) document.getElementById(id).hidden = id !== tab;
   for (const button of document.querySelectorAll('[data-tab]')) {
     const active = button.dataset.tab === tab || (tab==='admin' && button.dataset.tab==='notices');
@@ -542,17 +545,18 @@ function classIcon(name){
   return icon;
 }
 function centerMemberToday(){
-  if(memberCentered || !memberData || document.getElementById('members').hidden)return;
+  if(memberCentered || !memberData || document.getElementById('members').hidden||!document.getElementById('member-table').tHead)return;
   const scroll=document.querySelector('.member-grid .table-scroll');if(!scroll.clientWidth)return;
   const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const part=type=>parts.find(part=>part.type===type).value,today=`${part('year')}-${part('month')}-${part('day')}`,day=Date.parse(today+'T00:00:00Z');
+  const headers=document.getElementById('member-table').tHead.rows[0].cells;
   const candidates=(memberData.dates || []).flatMap((dates,index)=>{
-    if(!dates?.start || document.querySelectorAll('#member-table th')[index]?.hidden)return [];
+    if(!dates?.start || headers[index]?.hidden)return [];
     const start=Date.parse(dates.start+'T00:00:00Z'),end=Date.parse((dates.end || dates.start)+'T00:00:00Z');if(!Number.isFinite(start) || !Number.isFinite(end))return [];
     return [{index,distance:day<start?start-day:day>end?day-end:0,exact:dates.start===today && !dates.end}];
   }).sort((a,b)=>a.distance-b.distance || Number(b.exact)-Number(a.exact) || a.index-b.index);
   if(!candidates.length)return;
-  const target=document.querySelectorAll('#member-table th')[candidates[0].index],box=scroll.getBoundingClientRect();
+  const target=headers[candidates[0].index],box=scroll.getBoundingClientRect();
   const fixed=[...document.querySelectorAll('#member-table col')].filter(col=>!col.classList.contains('content-column')).reduce((sum,col)=>sum+col.getBoundingClientRect().width,0);
   const rect=target.getBoundingClientRect();scroll.scrollLeft+=rect.left+rect.width/2-(box.left+fixed+(scroll.clientWidth-fixed)/2);memberCentered=true;
 }
@@ -627,12 +631,16 @@ function renderSeasonBand(table,data,identityCount,isHidden){
 }
 function syncMemberSeasonBand(){
   const table=document.getElementById('member-table'),band=table.parentElement.querySelector('.member-season-band');
-  if(!band||!table.getBoundingClientRect().width)return;
-  const cells=[...table.querySelectorAll('thead th')],identityCount=Number(band.dataset.identityCount),width=cell=>cell.getBoundingClientRect().width;
-  band.style.setProperty('--season-identity',cells.slice(0,identityCount).filter(cell=>!cell.hidden).reduce((sum,cell)=>sum+width(cell),0)+'px');
-  band.style.width=table.getBoundingClientRect().width+'px';
-  const content=cells.slice(identityCount).filter(cell=>!cell.hidden);let index=0;
-  for(const segment of band.querySelectorAll('.member-season-segment')){const count=Number(segment.dataset.columns),size=content.slice(index,index+count).reduce((sum,cell)=>sum+width(cell),0);segment.style.flexBasis=size+'px';segment.style.width=size+'px';index+=count;}
+  if(!band||!table.tHead)return;
+  const tableWidth=table.getBoundingClientRect().width;
+  if(!tableWidth)return;
+  const widths=[...table.tHead.rows[0].cells].map(cell=>cell.hidden?null:cell.getBoundingClientRect().width);
+  const identityCount=Number(band.dataset.identityCount);
+  const content=widths.slice(identityCount).filter(w=>w!==null);
+  band.style.setProperty('--season-identity',widths.slice(0,identityCount).reduce((sum,w)=>sum+(w??0),0)+'px');
+  band.style.width=tableWidth+'px';
+  let index=0;
+  for(const segment of band.querySelectorAll('.member-season-segment')){const count=Number(segment.dataset.columns),size=content.slice(index,index+count).reduce((sum,w)=>sum+w,0);segment.style.flexBasis=size+'px';segment.style.width=size+'px';index+=count;}
 }
 new ResizeObserver(syncMemberSeasonBand).observe(document.getElementById('member-table'));
 window.addEventListener('resize',syncMemberSeasonBand);
@@ -673,7 +681,8 @@ function renderMembers(data, query='') {
     });
   }
   const table=document.getElementById('member-table');table.replaceChildren();
-  const hiddenColumn=index=>hiddenMemberColumn(data,index);
+  const hiddenColumns=data.headers.map((_,index)=>hiddenMemberColumn(data,index));
+  const hiddenColumn=index=>hiddenColumns[index];
   const showExtra=document.getElementById('member-extra-toggle').checked,groupBar=document.querySelector('#members .member-group-bar');
   groupBar.dataset.extraInfoVisible=String(showExtra);
   groupBar.querySelectorAll('[data-member-extra]').forEach(span=>span.hidden=!showExtra);
@@ -710,9 +719,9 @@ function renderMembers(data, query='') {
     titles.append(cell);
   });head.append(titles);table.append(head);
   const body=element('tbody');
-  for(const [line,row] of rows.entries()) {const tr=element('tr');row.forEach((value,index)=>{const td=element('td',undefined,index===nameIndex?'name member-name':identityClass(index));if(index===0)td.textContent=line+1;else if(index===classIndex)td.append(classIcon(value));else if(index===chatIndex || index>=identityCount){const level=data.headers[index]==='성장도 기록'?data.levels?.[data.dates?.[index]?.start]?.[row[nameIndex]]:null;const text=typeof value==='number'?value.toLocaleString('ko-KR')+(Number.isInteger(level)?` (${level})`:''):value??'-';const status=element('span',text,'status '+(value==='O'||value==='ㅇ'?'yes':value==='X'||value==='x'?'no':value==='-'||value===null?'pending':''));td.append(status);}else if(index===nameIndex){const name=String(value??''),characters=Array.from(name);td.append(element('span',name,'member-name-label'));td.dataset.shortName=characters.slice(0,3).join('')+(characters.length>3?'…':'');td.title=name;td.setAttribute('aria-label',name);}else td.textContent=value;tr.append(td);});body.append(tr);}
-  body.querySelectorAll('tr').forEach(row=>[...row.children].forEach((cell,index)=>{cell.hidden=hiddenColumn(index);const total=memberFestivalTotal(data,rows[row.sectionRowIndex],index);if(total){cell.querySelector('.status').append(total);cell.title='2차 제전 기여도 (1·2차 누적)';}if(index===participationIndex){cell.title='최근 4주 길드컨텐츠참여율';cell.textContent=typeof rows[row.sectionRowIndex][index]==='number'?new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2}).format(rows[row.sectionRowIndex][index]):'—';}}));
-  body.querySelectorAll('tr').forEach(row=>[...row.children].forEach(markWeek));
+  for(const [line,row] of rows.entries()) {const tr=element('tr');row.forEach((value,index)=>{const td=element('td',undefined,index===nameIndex?'name member-name':identityClass(index));if(index>=identityCount&&hiddenColumn(index)){td.hidden=true;tr.append(td);return;}if(index===0)td.textContent=line+1;else if(index===classIndex)td.append(classIcon(value));else if(index===chatIndex || index>=identityCount){const level=data.headers[index]==='성장도 기록'?data.levels?.[data.dates?.[index]?.start]?.[row[nameIndex]]:null;const text=typeof value==='number'?value.toLocaleString('ko-KR')+(Number.isInteger(level)?` (${level})`:''):value??'-';const status=element('span',text,'status '+(value==='O'||value==='ㅇ'?'yes':value==='X'||value==='x'?'no':value==='-'||value===null?'pending':''));td.append(status);}else if(index===nameIndex){const name=String(value??''),characters=Array.from(name);td.append(element('span',name,'member-name-label'));td.dataset.shortName=characters.slice(0,3).join('')+(characters.length>3?'…':'');td.title=name;td.setAttribute('aria-label',name);}else td.textContent=value;tr.append(td);});body.append(tr);}
+  body.querySelectorAll('tr').forEach(row=>[...row.children].forEach((cell,index)=>{if(cell.hidden)return;cell.hidden=hiddenColumn(index);const total=memberFestivalTotal(data,rows[row.sectionRowIndex],index);if(total){cell.querySelector('.status').append(total);cell.title='2차 제전 기여도 (1·2차 누적)';}if(index===participationIndex){cell.title='최근 4주 길드컨텐츠참여율';cell.textContent=typeof rows[row.sectionRowIndex][index]==='number'?new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2}).format(rows[row.sectionRowIndex][index]):'—';}}));
+  body.querySelectorAll('tr').forEach(row=>[...row.children].forEach((cell,index)=>{if(!cell.hidden)markWeek(cell,index);}));
   const memberCount=fullSource.members.length;
   table.append(body);document.getElementById('member-count').textContent=`${memberCount} / 60 명`;document.getElementById('member-count').title=`전체 길드원 ${memberCount}명 · 현재 표에 표시되는 길드원 ${source.members.length}명`;
   [...body.rows].forEach((tr,index)=>{
