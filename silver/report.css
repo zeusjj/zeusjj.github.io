@@ -16,7 +16,9 @@ h1,h2,p{margin:0}
 .probe{position:absolute;width:14px;height:14px;background:#181919;border:3px solid var(--paper);border-radius:50%;outline:1px solid black;translate:-50% -50%;pointer-events:none;z-index:2}
 .probe b{position:absolute;bottom:20px;left:50%;translate:-50%;font:600 14px 'Courier New',monospace;background:#171816;color:white;padding:6px 11px}
 .metric{position:absolute;top:30px;left:0;z-index:1;pointer-events:none;display:flex;--pad:clamp(20px,2.5vw,42px);gap:var(--pad)}
-.figure+.figure{border-left:1px solid #cbc9be;padding-left:var(--pad)}
+.readings{display:flex;gap:inherit}
+.figure+.figure,.headcount{border-left:1px solid #cbc9be;padding-left:var(--pad)}
+.headcount small{font:600 .46em Pretendard,sans-serif;margin-left:.18em}
 .figure>span{font-size:17px;font-weight:650}
 .figure>div{font-size:clamp(40px,4.3vw,60px);font-weight:650;line-height:1.22}
 .metric p{display:flex;align-items:center;gap:10px;font-size:14px;color:#5f5e58}
@@ -45,11 +47,13 @@ dialog h2{margin:4px 0 18px}
 dialog::backdrop{background:#17191877;backdrop-filter:blur(5px)}
 @media(max-width:1150px){.inkgrid section{padding-inline:5%}.inrow{gap:9px;font-size:14px}.inrow b,time{font-size:14px}.metric p{display:grid;gap:3px}}
 @media(max-width:970px){.inkgrid{grid-template-columns:1fr 1fr;gap:20px 0}.inkgrid section:first-child{grid-column:1/-1;border:0;border-bottom:1px solid;padding:0 0 15px}.inkgrid section:nth-child(2){padding-left:0}}
-@media(max-width:700px){
+@media(max-width:900px){
  .poster{padding-top:179px;min-height:190px}
  .series{top:18px;left:0}.series button{flex:1;font-size:14px;padding:7px 12px}
- .metric{top:79px;right:0;--pad:4vw}.figure{flex:1}.figure+.figure{flex:1.05}
- .figure>span{font-size:14px}.figure>div{font-size:clamp(30px,9vw,38px)}.metric p{display:flex;font-size:12px;gap:7px;flex-wrap:wrap}.metric b{font-size:14px}
+ .metric{top:79px;right:0;--pad:2.6vw}.readings{flex:1}.figure{flex:1}.headcount{flex:0 0 24%}
+ .figure>span{font-size:clamp(12px,3.6vw,14px)}.figure>div{font-size:clamp(23px,7vw,38px)}.metric p{font-size:12px;gap:2px}.metric b{font-size:14px}
+}
+@media(max-width:700px){
  .plot{height:clamp(203px,calc(100svh - 601px - env(safe-area-inset-bottom)),306px)}
  .probe b{font-size:12px}.probe.right b{left:auto;right:-12px;translate:0}.probe.left b{left:-10px;translate:0}.axis{font-size:11px}
  .inkgrid{display:block;padding:0;border-bottom:0}.inkgrid section,.inkgrid section:first-child,.inkgrid section:last-child{padding:14px 0 15px;border-right:none;border-bottom:1px solid}

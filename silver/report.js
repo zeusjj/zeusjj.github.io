@@ -20,7 +20,7 @@ function trend(root,series,activity){
    canvas.setAttribute('aria-valuemax',Math.max(0,records.length-1));
    canvas.setAttribute('aria-label',titles[i]);
    $('.plot').hidden=!records.length;
-   if(!records.length){$('.metric').textContent='아직 기록이 없습니다.';return}
+   if(!records.length){$('.readings').textContent='아직 기록이 없습니다.';return}
    draw();
  }
  function draw(){
@@ -80,7 +80,7 @@ function trend(root,series,activity){
    return box;
  }
  function peek(i){
-   selected=i;const day=records[i][0],display=$('.metric');
+   selected=i;const day=records[i][0],display=$('.readings');
    if(showEvents)display.replaceChildren(metric(2,i));
    else display.replaceChildren(...[0,1].map(kind=>metric(kind,histories[kind].findIndex(row=>row[0]===day))));
    canvas.setAttribute('aria-valuenow',i);
@@ -133,7 +133,10 @@ export function renderReport(root,source){
  const classes=[...counts].sort((a,b)=>b[1]-a[1]);
  root.innerHTML=`<section class="poster" aria-label="성장도와 레벨, 참여율 추이">
  <div class="series"><button>성장도</button><button>레벨</button><button>참여율</button></div>
- <div class="metric"></div>
+ <div class="metric">
+   <div class="readings"></div>
+   <div class="figure headcount"><span>현재 길드원</span><div>${nf(source.members.length)}<small>명</small></div></div>
+ </div>
  <div class="plot"><canvas tabindex="0" role="slider" aria-valuemin="0"></canvas><div class="axis"></div><div class="probe"></div></div></section>
  <div class="inkgrid"></div>`;
  const grid=root.querySelector('.inkgrid');
