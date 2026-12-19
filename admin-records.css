@@ -1,0 +1,68 @@
+.record-panel,.record-dialog{color:var(--ink);font-size:16px;line-height:1.5;min-width:0;--record-line:var(--line);font-variant-numeric:tabular-nums}
+#admin .record-panel,.record-dialog{max-width:100%;text-align:left}
+.rec-heading,.rec-tabs,.rec-controls,.rec-tools,.rec-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rec-heading,.rec-tools{justify-content:space-between}
+#admin .record-panel :is(h2,h3){margin:0}
+.record-panel :is(button,input,select,textarea),.record-dialog button{font:inherit;color:inherit;border:1px solid var(--record-line);background:var(--surface);min-height:42px;padding:8px 13px;border-radius:3px;box-sizing:border-box;max-width:100%}
+.record-panel select{padding-right:32px}
+.record-panel button,.record-dialog button{cursor:pointer;font-size:15px;font-weight:620}
+.record-panel button:hover,.record-dialog button:hover{background:var(--hover);border-color:var(--accent)}
+.record-panel .rec-primary,.record-dialog .rec-primary,.record-panel [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}
+.record-panel .rec-primary:hover,.record-dialog .rec-primary:hover,.record-panel [aria-pressed=true]:hover{background:var(--accent);color:white}
+.record-panel :disabled,.record-dialog :disabled{opacity:.54;cursor:not-allowed}
+.record-panel :focus-visible,.record-dialog :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.rec-tabs{margin:20px 0 16px;gap:0;border-bottom:1px solid var(--ink)}
+.rec-tabs button{border:0;background:none;border-radius:0}
+.rec-controls label,.rec-check{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600}
+.rec-controls label{font-size:15px}
+.rec-controls label select{max-width:100%}
+.rec-controls p,.record-panel small,.record-panel p,.record-dialog p{font-size:14px;color:var(--muted);margin:8px 0}
+.record-panel .rec-feedback:not(:empty),.record-panel .rec-status:not(:empty){font-weight:640;color:#176c5c}
+.record-panel .bad:not(:empty),.record-dialog .bad{color:var(--accent);font-weight:650}
+.record-panel .rec-upload{padding:16px 18px;margin:14px 0;background:var(--surface-subtle);border:1px dashed var(--line)}
+.rec-upload textarea{display:block;width:100%;margin:12px 0 6px;resize:vertical;font-size:15px}
+.record-panel .rec-tools{margin:16px 0 10px;font-size:15px}
+.rec-tools strong{margin-left:auto}
+.rec-scroll{overflow:auto;max-height:min(55vh,620px);border-block:1px solid var(--ink);margin-bottom:14px;overscroll-behavior:contain}
+.rec-scroll table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;table-layout:fixed}
+.rec-scroll :is(th,td){padding:8px 14px;text-align:left;border:0;border-bottom:1px solid var(--line);font-size:15px;overflow-wrap:anywhere;white-space:normal}
+.rec-scroll th{position:sticky;top:0;background:var(--surface-subtle);color:var(--muted);font-size:14px;z-index:1}
+.rec-scroll tr:last-child td{border-bottom:0}
+.rec-scroll tr:hover,.rec-scroll tr:focus-within{background:var(--hover)}
+.rec-scroll tr[data-status="ㅇ"] strong{color:#176c5c}
+.rec-scroll tr[data-status="ㅇ"] select{background-color:#e7f2e9;color:#125a47;border-color:#7ca598}
+.rec-scroll tr[data-status="X"] select{color:#973d21}
+.rec-scroll :is(input,select){width:100%;min-width:0;max-width:190px;font-size:16px;min-height:38px}
+.rec-scroll input:not(:placeholder-shown){border-color:var(--accent)}
+.rec-actions{justify-content:flex-end}
+.rec-actions .rec-check{margin-right:auto}
+.rec-upload .rec-actions{justify-content:flex-start}
+.rec-check{font-size:14px;flex-wrap:nowrap;cursor:pointer;margin-block:6px}
+.rec-check input[type=checkbox]{min-height:18px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.record-dialog{position:fixed;margin:auto;width:min(640px,94vw);max-height:90dvh;padding:24px;border:1px solid var(--line);background:var(--page);overflow:auto}
+.record-dialog h2{font-size:20px;margin:0 0 8px}
+.record-dialog::backdrop{background:#19191870}
+.record-dialog .rec-scroll{max-height:46dvh}
+@media(max-width:760px){
+ html.silver-on #admin .admin-index:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .record-panel .rec-tabs{display:grid;grid-template-columns:1fr 1fr 1.15fr}
+ .record-panel .rec-tabs button{padding:8px 2px;font-size:14px}
+ .record-panel .rec-upload,.record-dialog{padding:12px}
+ .rec-scroll :is(th,td){padding:7px 4px;font-size:14px}
+ .rec-scroll :is(input,select){padding:6px 3px;font-size:14px}
+ .rec-scroll select{padding-right:16px;background-position:right 2px center}
+ .rec-controls label{width:100%}
+ .rec-tools input{flex:1;min-width:110px}
+ .record-panel .rec-tools strong{font-size:14px}
+ .rec-scroll table:has(input){min-width:355px}
+ .rec-scroll table:has(th:nth-child(5)) :is(tr,tbody){display:block}
+ .rec-scroll table:has(th:nth-child(5)) thead{display:none}
+ .rec-scroll table:has(th:nth-child(5)) tbody tr{padding:10px 0;border-bottom:1px solid var(--line)}
+ .rec-scroll table:has(th:nth-child(5)) tbody td{display:inline-block;border:none;padding:2px 4px}
+ .rec-scroll table:has(th:nth-child(5)) tbody td:nth-child(3){display:block;font-weight:670}
+ .rec-scroll table:has(th:nth-child(5)) tbody td:nth-child(n+4){display:block;color:var(--muted)}
+ .rec-scroll table:has(th:nth-child(5)) tbody td:nth-child(4)::before{content:'성물 방어전　'}
+ .rec-scroll table:has(th:nth-child(5)) tbody td:nth-child(5)::before{content:'주간공헌도　'}
+ .rec-actions button{flex:auto}
+ .record-panel .rec-actions button{font-size:14px;padding:7px 10px}
+}

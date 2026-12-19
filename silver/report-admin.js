@@ -1,10 +1,13 @@
 import {el,icon} from './weekly.js';
+import {recordPanel} from '../admin-records.js?v=20261219';
 
 // Keep the original forms and permission-controlled hidden attributes intact.
 export function installAdmin(){
  const admin=document.getElementById('admin'),stats=document.getElementById('admin-statistics');
+ const records=recordPanel(admin);
  const groups=[
   ['members','회원 관리','UsersRound','#admin-member-management'],
+  ['records','기록 관리','CalendarDays','#admin-records'],
   ['accounts','계정 통계','UserRoundCheck','#admin-member-statistics'],
   ['traffic','방문 통계','ChartColumn','.admin-statistics-toolbar, #admin-statistics-status, #admin-statistics-content > :not(#header-announcements-admin)'],
   ['menus','메뉴 통계','MousePointerClick','.admin-menu-statistics'],
@@ -35,6 +38,7 @@ export function installAdmin(){
  }
  function select(id){
    selected=id;
+   records(id==='records');
    for(const [key,{b,sections}] of panels){
      b.setAttribute('aria-pressed',String(key===id));
      sections.forEach(section=>section.classList.toggle('report-inactive',key!==id));

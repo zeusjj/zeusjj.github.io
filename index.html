@@ -23,7 +23,7 @@
     #layout-error{margin:20vh auto;text-align:center;padding:20px}
     #layout-error button{cursor:pointer;padding:12px 20px}
   </style>
-  <link rel="modulepreload" href="silver/report-layout.js?v=20261219-only">
+  <link rel="modulepreload" href="silver/report-layout.js?v=20261219-records">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/guild-app-192.png">
   <link rel="stylesheet" href="shortcut-install.css?v=20261123-install">
@@ -118,10 +118,11 @@
   <link rel="stylesheet" href="territory.css?v=20261213-shortcuts">
   <script src="territory.js?v=20261215-capacity" defer></script>
   <link rel="stylesheet" href="guild-policy.css?v=20261219-contact">
+  <link rel="stylesheet" href="admin-records.css?v=20261219">
   <script type="module">
     const root=document.documentElement;
     try {
-      const layout=await import('./silver/report-layout.js?v=20261219-only');
+      const layout=await import('./silver/report-layout.js?v=20261219-records');
       await layout.ready;
       root.classList.add('silver-on');
       layout.show();

@@ -1,7 +1,7 @@
 import {installInteractions} from './interactions.js';
 import {el,icon} from './weekly.js';
 import {renderReport} from './report.js';
-import {installAdmin} from './report-admin.js';
+import {installAdmin} from './report-admin.js?v=20261219-records';
 import {koreaDay} from '../guild-overview-model.js?v=20261219-mon';
 
 const $=selector=>document.querySelector(selector);

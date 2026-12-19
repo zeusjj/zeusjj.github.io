@@ -1,0 +1,51 @@
+Guild OCR — self-hosted browser assets
+
+Unmodified files from the official npm tarballs below. Paths are relative to
+each package root. The single non-SIMD LSTM build includes its WASM binary.
+Only the LSTM 4.0.0_best_int language files are needed.
+
+tesseract.js@6.0.1 (Apache-2.0)
+https://registry.npmjs.org/tesseract.js/-/tesseract.js-6.0.1.tgz
+  dist/tesseract.esm.min.js
+  dist/tesseract.min.js.LICENSE.txt
+  dist/worker.min.js
+  dist/worker.min.js.LICENSE.txt
+  LICENSE.md -> Apache-2.0.txt
+
+tesseract.js-core@6.1.2 (Apache-2.0)
+https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-6.1.2.tgz
+  tesseract-core-lstm.wasm.js
+  LICENSE (same text as Apache-2.0.txt)
+
+@tesseract.js-data/kor@1.0.0
+https://registry.npmjs.org/@tesseract.js-data/kor/-/kor-1.0.0.tgz
+  4.0.0_best_int/kor.traineddata.gz
+
+@tesseract.js-data/eng@1.0.0
+https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz
+  4.0.0_best_int/eng.traineddata.gz
+
+The language packages (https://github.com/naptha/tessdata) declare MIT,
+author Balearica, contributors Balearica and jeromewu. Upstream Tesseract
+model data: https://github.com/tesseract-ocr/tessdata_best (Apache-2.0).
+See Apache-2.0.txt and the bundled *.LICENSE.txt notices.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
