@@ -47,7 +47,7 @@ export function homeSchedule(data,today){
   const order=header=>['침공','점령전','레이드','제전','성물 방어전','항아리 모임','주간공헌도'].findIndex(keyword=>header.includes(keyword));
   return events.sort((a,b)=>a.date.localeCompare(b.date)||(a.position??order(a.header))-(b.position??order(b.header)));
 }
-export function renderHome(host,{source,report,today}){
+export function renderHome(host,{source,report,today,renderActivity}){
   const schedule=node('section',undefined,'home-section home-schedule');schedule.append(node('h2','7일 이내 일정'));
   const list=node('div',undefined,'home-event-list');schedule.append(list);
   const events=[];
@@ -69,11 +69,9 @@ export function renderHome(host,{source,report,today}){
   const user=window.GuildAuth?.user,valid=user&&window.GuildAuth.expiresAt>Date.now();
   if(valid){
     const record=report.weighted.rows.find(row=>row.name===user.nickname);
-    personal.append(node('strong',user.nickname,'home-person-name'));
     const own=source.members.find(row=>row[report.nameIndex]===user.nickname);
-    if(own){const score=record?.score;personal.append(node('p','최근 4주 참여율','home-person-label'),node('strong',typeof score==='number'?new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2}).format(score)+'%':'산정 확인 필요','home-person-score'));}
-    else personal.append(node('p','현재 연결된 길드 기록이 없습니다.'));
-    personal.append(link('내 정보','#profile','home-command'));
+    if(own)renderActivity(personal,own,record);
+    else personal.append(node('strong',user.nickname,'home-person-name'),node('p','현재 연결된 길드 기록이 없습니다.'),link('내 정보','#profile','home-command'));
   }else{const mark=node('i');mark.dataset.lucide='lock-keyhole';personal.append(mark,node('p','로그인 후 내 기록을 확인하세요.'),link('로그인','#login','home-command'));}
   dashboard.append(personal,news);
   const tools=node('section',undefined,'home-section home-tools');tools.append(node('h2','자주 사용하는 도구'));

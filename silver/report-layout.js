@@ -14,7 +14,10 @@ const get=selector=>head.querySelector(selector);
 head.innerHTML=`
 <header>
  <a class="brand" href="#weekly"><b class="stamp"><i></i><i></i><i></i></b>절대중립</a>
- <nav class="routes" aria-label="길드 메뉴"></nav>
+ <nav class="routes" aria-label="주 메뉴">
+  <div role="group" aria-label="길드"><span aria-hidden="true">길드</span><div class="guild-links"></div></div>
+  <div role="group" aria-label="커뮤니티"><span aria-hidden="true">커뮤니티</span><div class="community-links"></div></div>
+ </nav>
  <div class="tools"><slot></slot>
  <button data-button="push-settings-open" aria-label="알림 설정" title="알림 설정"><i data-icon="Bell"></i></button>
  <a class="account"><i data-icon="UserRound"></i></a>
@@ -25,12 +28,14 @@ head.innerHTML=`
 <nav class="dock" aria-label="모바일 메뉴"></nav>
 <dialog aria-label="전체 메뉴"><div class="menu">
  <div class="title"><h2>전체 메뉴<span>.</span></h2><button class="dismiss" aria-label="닫기"><i data-icon="X"></i></button></div>
- <div class="group"><h3>길드</h3><div class="pages"></div></div>
- <div class="group"><h3>바로가기</h3>
+ <div class="group"><h3>길드</h3><div class="guild-links"></div></div>
+ <div class="group"><h3>커뮤니티</h3><div class="community-links"></div>
  <button data-button="guestbook-open"><i data-icon="NotebookPen"></i>방명록 <small></small></button>
+ <a href="#community"><i data-icon="MessagesSquare"></i>디시글 모아보기</a>
+ </div>
+ <div class="group"><h3>바로가기</h3>
  <button data-button="shortcut-install"><i data-icon="Download"></i>바로가기 등록</button>
  <button data-button="main-menu-share"><i data-icon="Link"></i>현재 메뉴 링크 복사</button>
- <a href="#community"><i data-icon="MessagesSquare"></i>디시글 모아보기</a>
  <a href="https://zeus.com2us.com/" target="_blank" rel="noopener"><i data-icon="ArrowUpRight"></i>제우스 공홈</a>
  </div>
  <div class="group"><h3>계정</h3><div class="session"></div></div>
@@ -39,7 +44,7 @@ head.querySelectorAll('[data-icon]').forEach(node=>node.replaceWith(icon(node.da
 const menu=get('dialog'),dock=get('.dock'),report=el('div');
 dashboard.append(report);
 const css=(target,file)=>new Promise((resolve,reject)=>{
- const link=el('link');link.rel='stylesheet';link.href=new URL(file+'.css?v=20261219',import.meta.url);
+ const link=el('link');link.rel='stylesheet';link.href=new URL(file+'.css?v=20261219-groups',import.meta.url);
  link.onload=resolve;link.onerror=reject;target.append(link);
 });
 export const ready=Promise.all([css(document.head,'responsive'),css(document.head,'report-site'),css(head,'report-nav'),css(dashboard,'report')]);
@@ -60,13 +65,18 @@ function mark(){
  }
 }
 const icons={weekly:'House',notices:'Megaphone',members:'UsersRound',distribution:'Coins',history:'History',rules:'BookOpen',tips:'MessagesSquare',tools:'LayoutGrid',territory:'Gamepad2'};
+const communityTabs=new Set(['tips','tools','territory']);
+const routeGroups=['guild','community'].map(name=>({
+ routes:get('.routes .'+name+'-links'),pages:get('.menu .'+name+'-links')
+}));
 function sync(){
- const routes=get('.routes'),pages=get('.pages'),day=koreaDay(),season=window.GuildArcadiaSeasons?.seasonFor(day);
+ const day=koreaDay(),season=window.GuildArcadiaSeasons?.seasonFor(day);
  get('.issue span').textContent='ATHENA Ⅱ　 /　 '+(season?'ARCADIA S.'+String(season.number).padStart(2,'0'):'PRESEASON');
  get('.issue time').textContent=day.replaceAll('-','.')+'　'+['SUN','MON','TUE','WED','THU','FRI','SAT'][new Date(day).getUTCDay()];
- const links=[],items=[];
+ const groups=routeGroups.map(group=>({...group,links:[],items:[]}));
  for(const b of document.querySelectorAll('#site-navigation nav [data-tab]:not([hidden])')){
    const id=b.dataset.tab,label=b.querySelector('span').firstChild.textContent.trim();
+   const {routes,pages,links,items}=groups[communityTabs.has(id)?1:0];
    const a=routes.querySelector('[href="#'+id+'"]')||el('a',({weekly:'홈',members:'길드원',history:'길드 히스토리'})[id]||label);
    a.href='#'+id;
    if(id==='weekly')a.textContent=signed()?'홈':'이번 주';
@@ -74,11 +84,14 @@ function sync(){
    const unread=!!b.querySelector('small:not([hidden])');
    a.classList.toggle('unread',unread);
    const row=pages.querySelector('[href="#'+id+'"]')||el('a',label);
-   if(!row.hasAttribute('href')){row.href=a.href;row.prepend(icon(icons[id]||'FileText'));row.append(icon('ArrowUpRight'))}
+   if(!row.hasAttribute('href')){row.href='#'+id;row.prepend(icon(icons[id]||'FileText'));row.append(icon('ArrowUpRight'))}
+   if(current()===id)row.setAttribute('aria-current','page');else row.removeAttribute('aria-current');
    row.classList.toggle('unread',unread);items.push(row);links.push(a);
    dock.querySelector('[data-tab="'+id+'"]')?.classList.toggle('unread',unread);
  }
- for(const [host,array] of [[routes,links],[pages,items]])if(host.children.length!==array.length||array.some((a,i)=>a!==host.children[i]))host.replaceChildren(...array);
+ for(const {routes,pages,links,items} of groups){
+   for(const [host,array] of [[routes,links],[pages,items]])if(host.children.length!==array.length||array.some((a,i)=>a!==host.children[i]))host.replaceChildren(...array);
+ }
  const count=$('#visitor-count').textContent;
  get('.menu small').textContent=count==='-'?'':'오늘 '+count+'명';
  mark();

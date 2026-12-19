@@ -23,9 +23,11 @@
 .policy-pair:last-child{border-bottom:1px solid var(--line)}
 .policy-text details{margin:16px 0;font-size:14px;color:var(--muted)}
 .policy-text summary{cursor:pointer;font-weight:650}
-.policy-text a.policy-contact{display:inline-flex;align-items:center;gap:16px;min-height:44px;padding:8px 16px;background:var(--ink);color:white;text-decoration:none;font-weight:650;font-size:15px}
-.policy-contact:after{content:'↗'}
-.policy-text a.policy-contact:hover{background:var(--accent)}
+.policy-text a.policy-contact{display:inline-flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;padding:8px 18px;border:1px solid #d6d5cc;border-radius:999px;background:#e9e8e0;color:#41413a;text-decoration:none;font-weight:600;font-size:15px}
+.policy-contact:after{content:'↗';color:#606058}
+@media(hover:hover){.policy-text a.policy-contact:hover{background:#dfded4;border-color:#bebdb2;color:#262620}}
+.policy-text a.policy-contact:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.policy-text a.policy-contact:active{background:#d6d5ca}
 .policy-manager{box-sizing:border-box;width:min(528px,94vw);padding:0;max-height:86dvh;background:var(--surface);color:var(--ink);border:1px solid var(--line);overscroll-behavior:contain}
 .policy-manager::backdrop{background:#15151477;backdrop-filter:blur(5px)}
 .policy-manager>div{padding:20px 24px}

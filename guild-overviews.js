@@ -2,7 +2,8 @@ import {overview,weeklyOverview,weeks,weekStart,shiftDay,growthSeries,guildGrowt
 import {weeklyGrowthGoal,rulesWithWeeklyGoal} from './weekly-growth-goals.js?v=20261219-mon';
 import {nicknamePicker} from './nickname-picker.js?v=20261020-195';
 import {mountMyTips} from './my-tips.js?v=20261103-ownership';
-import {renderHome} from './home-overview.js?v=20261219-policy';
+import {renderHome} from './home-overview.js?v=20261219-personal';
+import {mountGrowthChart} from './growth-chart.js?v=20261219-personal';
 
 const number=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0}),decimal=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
 const format=value=>Number.isFinite(value)?number.format(value):'—';
@@ -11,7 +12,7 @@ const signed=value=>Number.isFinite(value)?(value>0?'+':'')+format(value):'—';
 const el=(tag,text,className)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;};
 const link=(text,hash)=>{const node=el('a',text,'overview-link');node.href=hash;return node;};
 const icons=()=>window.lucide?.createIcons({attrs:{'aria-hidden':'true','stroke-width':1.7}});
-let source,report,chartSeries=[],guildSeries=[],neighborSeries=[],viewingName='',today=koreaDay();
+let source,report,viewingName='',today=koreaDay(),profileChart,activityChart;
 const profile=document.getElementById('profile-content'),weekly=document.getElementById('weekly-content'),week=document.getElementById('overview-week');
 const profileAnchor=document.createComment('profile-content'),profileDialog=el('dialog',undefined,'member-record-dialog'),dialogHeading=el('header'),dialogTitle=el('h2','개인기록'),dialogClose=el('button',undefined,'icon-button');
 profile.before(profileAnchor);profileDialog.id='member-record-dialog';dialogTitle.id='member-record-dialog-title';profileDialog.setAttribute('aria-labelledby',dialogTitle.id);dialogClose.type='button';dialogClose.setAttribute('aria-label','개인기록 닫기');dialogClose.title='닫기';const closeIcon=el('i');closeIcon.dataset.lucide='x';dialogClose.append(closeIcon);dialogHeading.append(dialogTitle,dialogClose);profileDialog.append(dialogHeading);document.body.append(profileDialog);
@@ -42,7 +43,7 @@ function rankingCell(row){return row?(row.joint?'공동 ':'')+row.rank+'위 / '+
 function renderProfile(){
   if(!source)return;
   const user=window.GuildAuth?.user,name=user?(viewingName||user.nickname):'',row=window.GuildMemberArchive.all(source).find(row=>row[report.nameIndex]===name);
-  document.getElementById('profile-login').hidden=!!user;profile.hidden=!user;profile.replaceChildren();chartSeries=[];guildSeries=[];neighborSeries=[];
+  document.getElementById('profile-login').hidden=!!user;profile.hidden=!user;profile.replaceChildren();profileChart?.disconnect();profileChart=null;
   document.getElementById('profile-viewer-controls').hidden=!user;
   document.getElementById('profile-viewer-reset').style.visibility=viewingName?'visible':'hidden';
   document.getElementById('profile-caption').textContent=row?name+' · '+row[report.classIndex]+(window.GuildMemberArchive.has(source,name)?' · 탈퇴':''):user?'현재 길드 기록이 없습니다.':'로그인 후 내 정보를 확인하세요.';
@@ -98,17 +99,10 @@ function renderProfile(){
   const trend=section(panels,'성장 추이');trend.classList.add('profile-trend');
   if(latest&&previous&&!crossesRejoin(source,name,previous.date,latest.date))note(trend,'직전 기록 대비 '+signed(latest.value-previous.value)+' · '+short(previous.date)+' → '+short(latest.date));
   if(history.length){
-    guildSeries=guildGrowthSeries(source,today).filter(point=>point.date>=history[0].date&&point.date<=latest.date);
-    const position=report.rankings.growth.findIndex(record=>record.name===name);
-    if(position>=0)for(const [offset,kind]of [[-1,'above'],[1,'below']]){
-      const neighbor=report.rankings.growth[position+offset];if(!neighbor)continue;
-      const member=source.members.find(record=>record[report.nameIndex]===neighbor.name);
-      neighborSeries.push({name:neighbor.name,kind,points:growthSeries(source,member,today).filter(point=>point.date>=history[0].date&&point.date<=latest.date)});
-    }
+    const {guildSeries,neighborSeries}=comparison(name,history);
     const ownLabel=name===user.nickname?'내 성장도':name+' 성장도';
-    const legend=el('div',undefined,'growth-chart-legend');legend.append(el('span',ownLabel,'growth-chart-personal'),el('span','길드평균','growth-chart-guild'));for(const neighbor of neighborSeries){const label=el('span',neighbor.name,'growth-chart-'+neighbor.kind);label.title='최신 성장도 순위 바로 '+(neighbor.kind==='above'?'위':'아래');legend.append(label);}trend.append(legend);
-    const canvas=el('canvas');canvas.id='profile-growth-chart';canvas.setAttribute('role','img');canvas.setAttribute('aria-label',ownLabel+' '+short(history[0].date)+' '+format(history[0].value)+'에서 '+short(latest.date)+' '+format(latest.value)+' · 길드평균 및 인접 순위 '+neighborSeries.map(record=>record.name).join(', ')+' 비교');trend.append(canvas);
-    const details=el('details',undefined,'overview-history');details.append(el('summary','날짜별 기록'));trend.append(details);table(details,['날짜',ownLabel,'길드평균',...neighborSeries.map(record=>record.name),'레벨'],[...history].reverse().map(point=>[short(point.date),format(point.value),format(guildSeries.find(record=>record.date===point.date)?.value),...neighborSeries.map(record=>format(record.points.find(item=>item.date===point.date)?.value)),Number.isInteger(source.levels?.[point.date]?.[name])?'Lv.'+source.levels[point.date][name]:'—']));chartSeries=history;
+    profileChart=mountGrowthChart(trend,{history,guildSeries,neighborSeries,ownLabel});
+    const details=el('details',undefined,'overview-history');details.append(el('summary','날짜별 기록'));trend.append(details);table(details,['날짜',ownLabel,'길드평균',...neighborSeries.map(record=>record.name),'레벨'],[...history].reverse().map(point=>[short(point.date),format(point.value),format(guildSeries.find(record=>record.date===point.date)?.value),...neighborSeries.map(record=>format(record.points.find(item=>item.date===point.date)?.value)),Number.isInteger(source.levels?.[point.date]?.[name])?'Lv.'+source.levels[point.date][name]:'—']));
     note(trend,'길드평균은 현재 길드원의 날짜별 기록 기준 · 비교 길드원은 최신 성장도 순위의 바로 위·아래 한 명입니다.');
   }else note(trend,'성장도 기록이 없습니다.');
   const participation=section(profile,'콘텐츠 참여 기록');
@@ -120,23 +114,42 @@ function renderProfile(){
   if(name===user.nickname)mountMyTips(profile);
   requestAnimationFrame(drawChart);icons();
 }
-function drawChart(){
-  const canvas=document.getElementById('profile-growth-chart');if(!canvas||!chartSeries.length||document.getElementById('profile').hidden&&!profileDialog.open)return;
-  const width=canvas.clientWidth;if(!width)return;const height=190,dpr=window.devicePixelRatio||1;canvas.width=Math.round(width*dpr);canvas.height=height*dpr;
-  const context=canvas.getContext('2d');context.scale(dpr,dpr);
-  const style=getComputedStyle(document.documentElement),color=key=>style.getPropertyValue(key).trim();
-  context.fillStyle=color('--page');context.fillRect(0,0,width,height);
-  const values=[...chartSeries,...guildSeries,...neighborSeries.flatMap(record=>record.points)].map(point=>point.value);
-  const min=Math.floor((Math.min(...values)-300)/100)*100,max=Math.max(min+100,Math.ceil((Math.max(...values)+300)/100)*100);
-  const first=Date.parse(chartSeries[0].date),span=Math.max(86400000,Date.parse(chartSeries.at(-1).date)-first),x=p=>58+(Date.parse(p.date)-first)/span*(width-76),y=value=>height-34-(value-min)/(max-min)*(height-55);
-  context.font='11px sans-serif';context.textAlign='right';
-  for(let i=0;i<3;i++){const value=min+(max-min)*i/2;context.strokeStyle=color('--line');context.beginPath();context.moveTo(54,y(value));context.lineTo(width-14,y(value));context.stroke();context.fillStyle=color('--muted');context.fillText(format(value),48,y(value)+4);}
-  context.strokeStyle=color('--growth-guild');context.lineWidth=2;context.beginPath();guildSeries.forEach((p,i)=>i?context.lineTo(x(p),y(p.value)):context.moveTo(x(p),y(p.value)));context.stroke();
-  if(guildSeries.length===1){context.beginPath();context.arc(x(guildSeries[0]),y(guildSeries[0].value),2,0,Math.PI*2);context.fillStyle=color('--growth-guild');context.fill();}
-  for(const neighbor of neighborSeries){context.strokeStyle=color('--growth-'+neighbor.kind);context.lineWidth=1;context.setLineDash(neighbor.kind==='below'?[7,3]:[]);context.beginPath();neighbor.points.forEach((point,index)=>index?context.lineTo(x(point),y(point.value)):context.moveTo(x(point),y(point.value)));context.stroke();context.setLineDash([]);if(neighbor.points.length===1){context.fillStyle=context.strokeStyle;context.beginPath();context.arc(x(neighbor.points[0]),y(neighbor.points[0].value),2,0,Math.PI*2);context.fill();}}
-  context.save();context.shadowColor=color('--accent');context.shadowBlur=8;context.strokeStyle=color('--accent');context.lineWidth=3.5;context.beginPath();chartSeries.forEach((p,i)=>i?context.lineTo(x(p),y(p.value)):context.moveTo(x(p),y(p.value)));context.stroke();context.restore();
-  context.fillStyle=color('--accent');for(const point of chartSeries){context.beginPath();context.arc(x(point),y(point.value),3,0,Math.PI*2);context.fill();}
-  context.fillStyle=color('--muted');context.textAlign='left';context.fillText(short(chartSeries[0].date),54,height-9);context.textAlign='right';context.fillText(short(chartSeries.at(-1).date),width-14,height-9);
+function drawChart(){profileChart?.draw();activityChart?.draw();}
+function comparison(name,history){
+  const inRange=point=>point.date>=history[0].date&&point.date<=history.at(-1).date;
+  const guildSeries=guildGrowthSeries(source,today).filter(inRange),neighborSeries=[];
+  const position=report.rankings.growth.findIndex(record=>record.name===name);
+  if(position>=0)for(const [offset,kind]of [[-1,'above'],[1,'below']]){
+    const neighbor=report.rankings.growth[position+offset];if(!neighbor)continue;
+    const member=source.members.find(record=>record[report.nameIndex]===neighbor.name);
+    if(member)neighborSeries.push({name:neighbor.name,kind,points:growthSeries(source,member,today).filter(inRange)});
+  }
+  return {guildSeries,neighborSeries};
+}
+function renderActivity(host,member,record){
+  const name=member[report.nameIndex],history=growthSeries(source,member,today);
+  const latest=history.at(-1),previous=history.at(-2),rank=report.rankings.growth.find(row=>row.name===name);
+  host.classList.add('has-activity');
+  const more=link('내 정보 ↗','#profile');more.className='activity-link';
+  host.querySelector('h2').append(more);
+  const identity=el('div',undefined,'activity-identity'),level=source.levels?.[latest?.date]?.[name];
+  identity.append(el('strong',name));
+  if(Number.isInteger(level))identity.append(el('span','Lv.'+level));
+  if(previous&&!crossesRejoin(source,name,previous.date,latest.date)){
+    const delta=el('span','직전 대비 '+signed(latest.value-previous.value),'activity-delta');
+    delta.title=short(previous.date)+' → '+short(latest.date);identity.append(delta);
+  }
+  const metrics=el('dl',undefined,'activity-metrics');
+  for(const [title,value] of [
+    ['성장도',format(latest?.value)],
+    ['길드 순위',rank?(rank.joint?'공동 ':'')+rank.rank+'위':'—'],
+    ['최근 4주 참여율',Number.isFinite(record?.score)?decimal.format(record.score)+'%':'—']
+  ]){
+    const group=el('div');group.append(el('dt',title),el('dd',value));metrics.append(group);
+  }
+  host.append(identity,metrics);
+  if(history.length)activityChart=mountGrowthChart(host,{history,...comparison(name,history),ownLabel:'내 성장도',compact:true});
+  else note(host,'성장도 기록이 없습니다.');
 }
 function topList(host,title,records,formatter){
   const area=section(host,title);area.classList.add('overview-top-list');
@@ -196,7 +209,8 @@ function renderWeekly(){
   renderWeeklyStats();
   document.getElementById('weekly-heading').textContent=week.value===weekStart(today)?'이번 주':'선택한 주';
   const statistics=[...weekly.childNodes];
-  weekly.replaceChildren();renderHome(weekly,{source,report,today});
+  activityChart?.disconnect();activityChart=null;
+  weekly.replaceChildren();renderHome(weekly,{source,report,today,renderActivity});
   weekly.append(...statistics);
   const updates=document.getElementById('home-updates');if(updates)document.getElementById('weekly').append(updates);
   icons();
@@ -218,7 +232,6 @@ window.addEventListener('hashchange',()=>{if(profileDialog.open)profileDialog.cl
 window.addEventListener('guild-section-content-change',()=>{if(source)renderWeekly();});
 window.addEventListener('hashchange',()=>{viewerPicker.hide();if(location.hash==='#weekly')renderWeekly();if(location.hash==='#profile')requestAnimationFrame(drawChart);});
 window.addEventListener('guild-theme-change',()=>requestAnimationFrame(drawChart));
-new ResizeObserver(()=>requestAnimationFrame(drawChart)).observe(profile);
 let dayTimer;
 function syncCalendarDay(){
   clearTimeout(dayTimer);const day=koreaDay(),wasCurrent=week.value===weekStart(today);
