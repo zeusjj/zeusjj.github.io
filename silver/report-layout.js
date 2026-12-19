@@ -44,7 +44,7 @@ head.querySelectorAll('[data-icon]').forEach(node=>node.replaceWith(icon(node.da
 const menu=get('dialog'),dock=get('.dock'),report=el('div');
 dashboard.append(report);
 const css=(target,file)=>new Promise((resolve,reject)=>{
- const link=el('link');link.rel='stylesheet';link.href=new URL(file+'.css?v=20261219-level',import.meta.url);
+ const link=el('link');link.rel='stylesheet';link.href=new URL(file+'.css?v=20261219-focus',import.meta.url);
  link.onload=resolve;link.onerror=reject;target.append(link);
 });
 export const ready=Promise.all([css(document.head,'responsive'),css(document.head,'report-site'),css(head,'report-nav'),css(dashboard,'report')]);

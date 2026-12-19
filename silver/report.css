@@ -9,6 +9,8 @@ h1,h2,p{margin:0}
 .series [aria-pressed=true]{background:#191918;color:white}
 .plot{height:clamp(302px,23vw,386px);position:relative;touch-action:pan-y;cursor:crosshair}
 .plot canvas{width:100%;height:calc(100% - 44px);position:absolute;inset:0}
+.poster:has(canvas:focus-visible){outline:2px solid #c43511;outline-offset:4px}
+.poster:has(canvas:focus-visible) canvas{outline:none}
 .axis{position:absolute;inset:auto 0 16px;height:18px;border-top:1px solid;font:600 13px 'Courier New',monospace}
 .axis span{position:absolute;translate:-50% 9px}
 .probe{position:absolute;width:14px;height:14px;background:#181919;border:3px solid var(--paper);border-radius:50%;outline:1px solid black;translate:-50% -50%;pointer-events:none;z-index:2}
