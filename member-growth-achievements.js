@@ -1,5 +1,5 @@
 import {growthHistory,levelHistory} from './member-growth-history.js?v=20261105-single-init';
-import {ranked,weekStart,koreaDay,crossesRejoin} from './guild-overview-model.js?v=20261122-rejoin-v2';
+import {ranked,weekStart,koreaDay,crossesRejoin} from './guild-overview-model.js?v=20261219-mon';
 
 export function growthAchievementSummary(data,today=koreaDay()){
  const start=weekStart(today),nameIndex=data.headers.indexOf('닉네임');

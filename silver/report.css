@@ -1,0 +1,53 @@
+:host{display:block;--red:#ef4012;color:#191918;--paper:#f5f4ed;font:16px/1.45 Pretendard,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:0}
+button:hover{color:#c0330d}
+h1,h2,p{margin:0}
+.poster{position:relative;isolation:isolate;padding:94px 0 0;border-bottom:2px solid;min-height:196px}
+.series{position:absolute;right:0;top:30px;display:flex;border:1px solid;z-index:3}
+.series button{padding:10px 24px;font-size:15px;font-weight:600;min-height:42px}
+.series [aria-pressed=true]{background:#191918;color:white}
+.plot{height:clamp(302px,23vw,386px);position:relative;touch-action:pan-y;cursor:crosshair}
+.plot canvas{width:100%;height:calc(100% - 44px);position:absolute;inset:0}
+.axis{position:absolute;inset:auto 0 16px;height:18px;border-top:1px solid;font:600 13px 'Courier New',monospace}
+.axis span{position:absolute;translate:-50% 9px}
+.probe{position:absolute;width:14px;height:14px;background:#181919;border:3px solid var(--paper);border-radius:50%;outline:1px solid black;translate:-50% -50%;pointer-events:none;z-index:2}
+.probe b{position:absolute;bottom:20px;left:50%;translate:-50%;font:600 14px 'Courier New',monospace;background:#171816;color:white;padding:6px 11px}
+.metric{position:absolute;top:30px;left:0;z-index:1;pointer-events:none}
+.metric>span{font-size:17px;font-weight:650}
+.metric>div{font-size:clamp(40px,4.3vw,60px);font-weight:650;line-height:1.22}
+.metric p{display:flex;align-items:center;gap:10px;font-size:14px;color:#5f5e58}
+.metric b{font-size:16px;color:#c43511}
+.inkgrid{display:grid;grid-template-columns:1.15fr 1fr 1fr;padding:30px 0;border-bottom:1px solid;scroll-margin-top:12px}
+.inkgrid section{padding-inline:8%;min-width:0;border-right:1px solid #1a19196b}
+.inkgrid section:first-child{padding-left:0}
+.inkgrid section:last-child{padding-right:0;border:0}
+h2{font-size:22px}
+h2 button{display:flex;align-items:center;gap:13px;width:100%;min-height:44px;margin-bottom:12px;font-weight:760}
+em{font:italic 700 18px Georgia;color:var(--red)}
+svg{width:20px;height:20px;stroke-width:1.6;margin-left:auto}
+.inrow{display:flex;align-items:center;gap:14px;font-size:16px;font-weight:610;min-height:51px;border-top:1px solid #c5c4be}
+.inrow b{margin-left:auto;font-size:15px;white-space:nowrap}
+time{font:600 15px 'Courier New',monospace;white-space:nowrap}
+small{font:500 13px Pretendard,sans-serif;margin-left:6px}
+.roster>div{display:grid;grid-template-columns:68px 1fr 28px;align-items:center;gap:9px;font-size:15px;font-weight:560;min-height:38px}
+.roster i{height:12px;background:linear-gradient(to right,var(--red) var(--w),#deded6 var(--w))}
+.roster b{text-align:right}
+.inkgrid .roster>div:nth-child(n+5),.inkgrid .recent>div:nth-child(n+4),.inkgrid .recent small{display:none}
+dialog{background:var(--paper);border:1px solid;color:inherit;padding:0;width:min(460px,94vw)}
+dialog>div{padding:22px}
+dialog button{float:right;width:38px;height:38px}
+dialog h2{margin:4px 0 18px}
+dialog::backdrop{background:#17191877;backdrop-filter:blur(5px)}
+@media(max-width:1150px){.inkgrid section{padding-inline:5%}.inrow{gap:9px;font-size:14px}.inrow b,time{font-size:14px}.metric p{display:grid;gap:3px}}
+@media(max-width:970px){.inkgrid{grid-template-columns:1fr 1fr;gap:20px 0}.inkgrid section:first-child{grid-column:1/-1;border:0;border-bottom:1px solid;padding:0 0 15px}.inkgrid section:nth-child(2){padding-left:0}}
+@media(max-width:700px){
+ .poster{padding-top:136px}
+ .series{top:27px}.series button{font-size:13px;padding:7px 12px}
+ .metric{top:27px}.metric>span{font-size:14px}.metric>div{font-size:39px}.metric p{display:flex;font-size:12px;gap:8px}.metric b{font-size:14px}
+ .plot{height:clamp(203px,calc(100svh - 601px - env(safe-area-inset-bottom)),306px)}
+ .probe b{font-size:12px}.probe.right b{left:auto;right:-12px;translate:0}.probe.left b{left:-10px;translate:0}.axis{font-size:11px}
+ .inkgrid{display:block;padding:0;border-bottom:0}.inkgrid section,.inkgrid section:first-child,.inkgrid section:last-child{padding:14px 0 15px;border-right:none;border-bottom:1px solid}
+ h2{font-size:21px}h2 button{margin-bottom:6px}.inrow{font-size:15px;min-height:47px;gap:14px}dialog .inrow{gap:6px;font-size:14px}
+}
+@media(max-width:360px){.series button{padding:6px 9px}.inrow{gap:8px;font-size:14px}.metric>div{font-size:34px}dialog small{display:none}}

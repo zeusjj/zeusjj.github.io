@@ -1,8 +1,8 @@
-import {overview,weeklyOverview,weeks,weekStart,shiftDay,growthSeries,guildGrowthSeries,koreaDay,growthTopPercent,crossesRejoin} from './guild-overview-model.js?v=20261122-rejoin-v2';
-import {weeklyGrowthGoal,rulesWithWeeklyGoal} from './weekly-growth-goals.js?v=20261122-week-target';
+import {overview,weeklyOverview,weeks,weekStart,shiftDay,growthSeries,guildGrowthSeries,koreaDay,growthTopPercent,crossesRejoin} from './guild-overview-model.js?v=20261219-mon';
+import {weeklyGrowthGoal,rulesWithWeeklyGoal} from './weekly-growth-goals.js?v=20261219-mon';
 import {nicknamePicker} from './nickname-picker.js?v=20261020-195';
 import {mountMyTips} from './my-tips.js?v=20261103-ownership';
-import {renderHome} from './home-overview.js?v=20261128-upcoming-seven-days';
+import {renderHome} from './home-overview.js?v=20261219-policy';
 
 const number=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0}),decimal=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
 const format=value=>Number.isFinite(value)?number.format(value):'—';
@@ -194,6 +194,7 @@ function renderWeeklyStats(){
 function renderWeekly(){
   if(!source)return;
   renderWeeklyStats();
+  document.getElementById('weekly-heading').textContent=week.value===weekStart(today)?'이번 주':'선택한 주';
   const statistics=[...weekly.childNodes];
   weekly.replaceChildren();renderHome(weekly,{source,report,today});
   weekly.append(...statistics);
@@ -203,7 +204,7 @@ function renderWeekly(){
 function accept(data){
   if(source===data)return;source=data;report=overview(source,today);
   viewerPicker.refresh();
-  const previous=week.value;week.replaceChildren(...weeks(source,today).map(start=>new Option(short(start)+' ~ '+short(shiftDay(start,6)),start)));
+  const previous=week.value;week.replaceChildren(...weeks(source,today).map(start=>new Option(short(start)+' (월) ~ '+short(shiftDay(start,6))+' (일)',start)));
   if([...week.options].some(option=>option.value===previous))week.value=previous;
   renderProfile();renderWeekly();syncWeekButtons();icons();
 }

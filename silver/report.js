@@ -1,0 +1,156 @@
+import {koreaDay,guildGrowthSeries,events,shiftDay} from '../guild-overview-model.js?v=20261219-mon';
+import {el,icon} from './weekly.js';
+const nf=n=>Number(n).toLocaleString('ko-KR');
+function trend(root,series,activity){
+ const $=selector=>root.querySelector(selector);
+ const canvas=$('canvas'),ctx=canvas.getContext('2d');
+ let showEvents=0,records,selected,w,h,points;
+ const buttons=[...root.querySelectorAll('.series button')];
+ function choose(i){
+   showEvents=i;
+   records=i?activity.map(([name,date,yes,total])=>[date,Math.round(1000*yes/total)/10,name]):series;
+   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+   selected=records.length-1;
+   canvas.setAttribute('aria-valuemax',Math.max(0,selected));
+   canvas.setAttribute('aria-label',i?'콘텐츠 참여율':'길드 평균 성장도');
+   $('.plot').hidden=!records.length;
+   if(!records.length){$('.metric').textContent='아직 기록이 없습니다.';return}
+   draw();
+ }
+ function draw(){
+   w=canvas.clientWidth;h=canvas.clientHeight;
+   if(!w||!h||!records.length)return;
+   const dpi=Math.min(devicePixelRatio*1.5,2.5);canvas.width=w*dpi;canvas.height=h*dpi;ctx.setTransform(dpi,0,0,dpi,0,0);
+   const nums=records.map(a=>a[1]), min=Math.min(...nums),max=Math.max(...nums);
+   const start=w<640?.065:showEvents?Math.max(.16,208/w):.032,end=w<640?.93:.966;
+   const yScale=w<640?.61:.72;
+   points=records.map((r,i)=>[w*(start+(end-start)*(records.length===1?.5:i/(records.length-1))),h*(.87-yScale*(r[1]-min)/(max-min||1))]);
+   const text=(d)=>d.slice(5).replace('-','.');
+   $('.axis').innerHTML=points.map(([x],i)=>i===points.length-1||i%Math.ceil(60*(points.length-1)/(w*(end-start)))===0&&x+55<points.at(-1)[0]?`<span style="left:${x}px">${text(records[i][0])}</span>`:'').join('');
+   ctx.lineWidth=.7;ctx.strokeStyle='#d3d2ca';ctx.setLineDash([3,5]);
+   points.forEach(([x],i)=>{if(i%2)return;ctx.beginPath();ctx.moveTo(x,h*(x<w*.45?.72:.18));ctx.lineTo(x,h);ctx.stroke()});ctx.setLineDash([]);
+   const red='#fa461c';
+   function value(t){
+    const k=Math.max(0,Math.min(t,1))*(points.length-1),i=Math.floor(k),u=k-i;
+    const get=j=>points[Math.max(0,Math.min(j,points.length-1))][1];
+    let a=get(i-1),b=get(i),c=get(i+1),d=get(i+2);
+    return b+.5*u*((c-a)+u*((2*a-5*b+4*c-d)+u*(3*(b-c)+d-a)))
+   }
+   function xy(t,z){
+     const x=w*(start+t*(end-start));
+     const s=Math.sin(z*Math.PI),v=value(t);
+     const fold=(Math.sin(t*12.5+z*3.6)+Math.sin(t*17.2-z*3)*.48+Math.cos(t*6+z*4)*.46);
+     const y=v+(h-v)*(z+.22*s*fold);
+     return [x+(1-t)*s*w*.025-z*w*.024, y];
+   }
+   function path(z){
+     ctx.beginPath();for(let i=0;i<=240;i++){const [x,y]=xy(i/240,z);ctx.lineTo(x,y)}
+   }
+   for(let j=0;j<=84;j++){
+     const z=j/84;path(z);ctx.lineWidth=j===0?2.3:1.05;
+     ctx.strokeStyle=j===0?'#252420':red;ctx.stroke();
+     if(!j){ctx.lineTo(points.at(-1)[0]-w*.024,h);ctx.lineTo(points[0][0]-w*.024,h);ctx.fillStyle='#ff4b2214';ctx.fill()}
+   }
+   ctx.lineWidth=.62;ctx.strokeStyle='#ff502cb0';
+   for(let j=0;j<=156;j++){
+      ctx.beginPath();for(let k=0;k<=48;k++)ctx.lineTo(...xy(j/156,k/48));ctx.stroke();
+   }
+   for(const [x,y] of points){ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle='#1b1a17';ctx.fill()}
+   peek(selected)
+ }
+ function peek(i){
+   selected=i;const [day,n,count]=records[i],delta=n-(records[i-1]?.[1]??n),msg=showEvents?count:'성장도 기록 '+count+'명';
+   $('.metric').innerHTML=`<span>${showEvents?'콘텐츠 참여율':'길드 평균 성장도'}</span><div>${nf(n)}${showEvents?'%':''}</div><p>${i?'<b>'+(delta>=0?'↑ ':'↓ ')+nf(+Math.abs(delta).toFixed(1))+(showEvents?'%p':'')+'</b>':''}<span></span></p>`;
+   $('.metric p span').textContent=msg;
+   canvas.setAttribute('aria-valuenow',i);
+   canvas.setAttribute('aria-valuetext',day+' '+msg+' '+nf(n)+(showEvents?'%':''));
+   $('.metric p').title=i?'직전 기록 대비 · '+records[i-1][0]:'첫 기록';
+   let [x,y]=points[i],tip=$('.probe');tip.style.left=x+'px';tip.style.top=y+'px';
+   tip.innerHTML=`<b>${day.slice(5).replace('-','.')}</b>`;tip.classList.toggle('right',x>w*.8);tip.classList.toggle('left',x<w*.2)
+ }
+
+ function inspect(e){
+   if(!points?.length)return;
+   const x=e.clientX-canvas.getBoundingClientRect().left;
+   const i=points.reduce((best,[px],index)=>Math.abs(px-x)<Math.abs(points[best][0]-x)?index:best,0);
+   if(i!==selected)peek(i);
+ }
+ canvas.onpointerdown=canvas.onpointermove=inspect;
+ canvas.onpointerleave=e=>{if(e.pointerType==='mouse'&&points?.length)peek(records.length-1)};
+ canvas.onkeydown=e=>{
+   const index={ArrowLeft:selected-1,ArrowRight:selected+1,Home:0,End:records.length-1}[e.key];
+   if(index!=null){e.preventDefault();peek(Math.min(records.length-1,Math.max(0,index)))}
+ };
+ buttons.forEach((button,i)=>button.onclick=()=>choose(i));
+ choose(series.length?0:1);
+ const observer=new ResizeObserver(draw);observer.observe(canvas);
+ return ()=>observer.disconnect();
+}
+
+function entries(source,until){
+ const historical=source.guildParticipation?.filter(e=>e.start<=until).map(e=>[
+   e.header,e.start,...['attended','eligible'].map(field=>e.groups.reduce((sum,g)=>sum+g[field],0))
+ ]).filter(a=>a[3]>0);
+ if(historical?.length)return historical.sort((a,b)=>a[1].localeCompare(b[1])).slice(-12);
+ return events(source,until).slice(0,12).reverse().map(e=>[e.header,e.date,e.attended,e.eligible.length]);
+}
+
+export function renderReport(root,source){
+ const today=koreaDay(),start=document.querySelector('#overview-week').value;
+ const end=start?shiftDay(start,6):today,until=end<today?end:today;
+ const series=guildGrowthSeries(source,until).slice(-16).map(r=>[r.date,Math.round(r.value),r.count]);
+ const activity=entries(source,until);
+ const counts=new Map(),c=source.headers.indexOf('클래스');
+ for(const row of source.members){const name=row[c]||'미등록';counts.set(name,(counts.get(name)||0)+1)}
+ const classes=[...counts].sort((a,b)=>b[1]-a[1]);
+ root.innerHTML=`<section class="poster" aria-label="성장도와 참여율 추이">
+ <div class="series"><button>성장도</button><button>참여율</button></div>
+ <div class="metric"></div>
+ <div class="plot"><canvas tabindex="0" role="slider" aria-valuemin="0"></canvas><div class="axis"></div><div class="probe"></div></div></section>
+ <div class="inkgrid"></div>`;
+ const grid=root.querySelector('.inkgrid');
+ function column(n,title){
+   const section=el('section'),heading=el('h2'),button=el('button');
+   button.append(el('em','0'+n),title,icon('ArrowUpRight'));
+   heading.append(button);section.append(heading);grid.append(section);
+   return [section,button];
+ }
+ const [schedule,open]=column(1,'다음 일정');
+ const agenda=el('div',null,'agenda');
+ for(const event of document.querySelectorAll('.home-schedule .home-event')){
+   const day=event.querySelector('time'),row=el('div',null,'inrow');
+   const date=el('time',day.dateTime.slice(5).replace('-','.'));
+   date.append(el('small',day.querySelector('small').textContent));
+   row.append(date,el('span',event.querySelector('strong').firstChild.textContent),el('b',event.querySelector('.home-event-time').textContent));
+   row.title=event.querySelector('.home-event-status').textContent;agenda.append(row);
+ }
+ if(!agenda.childElementCount)agenda.append(el('p','7일 이내에 등록된 일정이 없습니다.'));
+ schedule.append(agenda);
+ const dialog=el('dialog'),close=el('button');
+ dialog.setAttribute('aria-labelledby','detail-title');
+ close.append(icon('X'));close.setAttribute('aria-label','닫기');close.onclick=()=>dialog.close();
+ dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+ root.append(dialog);
+ function detail(title,body){
+   const wrap=el('div'),name=el('h2',title);name.id='detail-title';
+   wrap.append(close,name,body);dialog.replaceChildren(wrap);dialog.showModal();
+ }
+ open.onclick=()=>detail('7일 이내 일정',agenda.cloneNode(true));
+ const [composition,more]=column(2,'클래스 구성');
+ const bars=el('div',null,'roster');
+ for(const [name,count] of classes){
+   const row=el('div'),bar=el('i');bar.style.setProperty('--w',100*count/classes[0][1]+'%');
+   row.append(name,bar,el('b',count));bars.append(row);
+ }
+ composition.append(bars);more.onclick=()=>detail('클래스 구성 · '+source.members.length+'명',bars.cloneNode(true));
+ const [recent,all]=column(3,'최근 참여율');
+ const list=el('div',null,'recent');
+ for(const [name,day,yes,total] of activity.slice().reverse()){
+   const row=el('div',null,'inrow');
+   row.append(el('time',day.slice(5).replace('-','.')),el('span',name),el('small',yes+' / '+total),el('b',nf(Math.round(1000*yes/total)/10)+'%'));
+   list.append(row);
+ }
+ if(!list.childElementCount)list.append(el('p','집계된 참여 기록이 없습니다.'));
+ recent.append(list);all.onclick=()=>detail('최근 참여율',list.cloneNode(true));
+ return trend(root,series,activity);
+}

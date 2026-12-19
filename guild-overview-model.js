@@ -1,7 +1,9 @@
 const dayMs=86400000;
 export const koreaDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 export const shiftDay=(day,offset)=>new Date(Date.parse(day+'T00:00:00Z')+offset*dayMs).toISOString().slice(0,10);
-export function weekStart(day){const date=new Date(day+'T00:00:00Z');return shiftDay(day,-date.getUTCDay());}
+export function weekStart(day){return shiftDay(day,-((new Date(day+'T00:00:00Z').getUTCDay()+6)%7));}
+// Raid scoring retains its original Sunday cycle, independent of the report calendar.
+function raidWeekStart(day){const date=new Date(day+'T00:00:00Z');return shiftDay(day,-date.getUTCDay());}
 const numeric=value=>typeof value==='number'&&Number.isFinite(value);
 const status=value=>{const text=String(value??'').toUpperCase();return ['O','ㅇ'].includes(text)?'yes':text==='X'?'no':null;};
 export const isGuildActivity=header=>/레이드|제전$|점령전|공성전|성물 방어전/.test(header)&&!/기여/.test(header);
@@ -36,7 +38,7 @@ export function guildGrowthSeries(data,through=koreaDay()){
 }
 export function participationPeriods(data,through=koreaDay(),activities=events(data,through)){
   if(!activities.length)return [];
-  const from=shiftDay(through,-27),anchor=weekStart(from),count=Math.round((Date.parse(weekStart(through))-Date.parse(anchor))/dayMs/7)+1;
+  const from=shiftDay(through,-27),anchor=raidWeekStart(from),count=Math.round((Date.parse(raidWeekStart(through))-Date.parse(anchor))/dayMs/7)+1;
   return Array.from({length:count},(_,i)=>{
     const week=shiftDay(anchor,i*7),weekEnd=shiftDay(week,6),start=week<from?from:week,end=weekEnd>through?through:weekEnd;
     const held=activities.filter(event=>event.date>=start&&event.date<=end);

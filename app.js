@@ -2,24 +2,12 @@ function normalizeProbabilityRoute(){if(/^#probabilities(?:\/|$)/.test(location.
 normalizeProbabilityRoute();
 const tabs = ['rules', 'november-plan', 'notices', 'members', 'distribution', 'siege-distribution', 'tips', 'tools', 'history', 'territory', 'admin', 'profile', 'weekly', 'community', 'login'];
 const novemberPlanPublic=true;
-const octoberArchiveDeadline=Date.parse('2026-10-29T00:00:00+09:00');
-let octoberArchiveTimer;
 function canViewNovemberPlan(){const auth=window.GuildAuth;return novemberPlanPublic||(auth?.user?.username==='케이론'&&auth.user.isAdmin&&auth.expiresAt>Date.now());}
-function syncOctoberArchive(){
-  clearTimeout(octoberArchiveTimer);
-  const archive=document.getElementById('allocation-october');if(!archive)return;
-  const remaining=octoberArchiveDeadline-Date.now();archive.hidden=remaining<=0;
-  if(archive.hidden)archive.open=false;
-  if(remaining>0)octoberArchiveTimer=setTimeout(syncOctoberArchive,Math.min(2147483647,remaining+1));
-  updateChapterNavigation();
-}
 function syncNovemberPlanAccess(){
   document.getElementById('november-plan-menu').hidden=true;
   if(location.hash.split('/')[0]==='#november-plan')switchTab(canViewNovemberPlan()?'november-plan':'rules');
 }
 window.addEventListener('guild-auth-change',syncNovemberPlanAccess);
-window.addEventListener('pageshow',syncOctoberArchive);
-document.addEventListener('visibilitychange',syncOctoberArchive);
 let tipsLoaded=false;
 let tipsRequest=null,pendingTips=null;
 let noticesLoaded=false;
@@ -58,12 +46,6 @@ let memberDateTimer;
 let calculateParticipation;
 const participationModel=import('./guild-overview-model.js?v=20261115-siege').then(model=>{calculateParticipation=model.weightedParticipation;}).catch(error=>{console.error('Participation model unavailable:',error);});
 const refreshIcons=()=>window.lucide?.createIcons({attrs:{'aria-hidden':'true','stroke-width':1.7}});
-function updateChapterNavigation(){
-  let current='guild-operations';
-  for(const id of ['guild-operations','guild-allocation']){const section=document.getElementById(id);if(!section||section.closest('[hidden]'))continue;const rect=section.getBoundingClientRect();if(rect.top<170)current=id;}
-  document.querySelectorAll('[data-scroll]').forEach(button=>{const active=button.dataset.scroll===current;button.classList.toggle('active',active);button.setAttribute('aria-current',active?'location':'false');});
-}
-window.addEventListener('scroll',updateChapterNavigation,{passive:true});
 function switchTab(route) {
   let tab=route.split('/')[0];
   if (!tabs.includes(tab) || tab === 'alarms') tab = distributionSignedIn()?'weekly':'rules';
@@ -91,7 +73,6 @@ function switchTab(route) {
   document.getElementById('current-view').textContent=label;
   document.title=`${label} | 절대중립`;
   window.scrollTo({top:0,behavior:'instant'});
-  updateChapterNavigation();
   if(tab==='tips' && !tipsLoaded) loadTips();
   else if(tab==='tips')openSharedTip();
   if(tab==='notices' && !noticesLoaded) loadNotices();
@@ -106,7 +87,6 @@ function switchTab(route) {
 }
 document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => {location.hash = button.dataset.tab;}));
 document.querySelector('.skip-link').addEventListener('click',event=>{event.preventDefault();document.getElementById('main-content').focus();});
-document.querySelectorAll('[data-scroll]').forEach(button=>button.addEventListener('click',()=>{const target=document.getElementById(button.dataset.scroll),archive=target?.closest('details');if(target?.closest('[hidden]'))return;if(archive)archive.open=true;target?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}));
 window.addEventListener('hashchange', () => {normalizeProbabilityRoute();switchTab(location.hash.slice(1));});
 function distributionSignedIn(){return !!window.GuildAuth?.user&&window.GuildAuth.expiresAt>Date.now();}
 function syncDistributionMenu(){document.querySelector('[data-tab="distribution"]').hidden=!distributionSignedIn();}
@@ -119,163 +99,7 @@ window.addEventListener('guild-auth-change',()=>{
   if(['#distribution','#siege-distribution'].includes(location.hash.split('/')[0])||/^#login\/(distribution|siege-distribution(?:\/(?:second|third))?|history|territory)$/.test(location.hash))switchTab(location.hash.slice(1));
 });
 const element = (tag, text, className) => {const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;};
-function renderRules(text) {
-  const target=document.getElementById('rule-content');
-  const modified=document.getElementById('rules-modified-date'),lastModified=text.match(/마지막 수정일:\s*(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/);
-  modified.hidden=!lastModified;
-  if(lastModified){modified.textContent=lastModified[2].padStart(2,'0')+'.'+lastModified[3].padStart(2,'0')+' 수정';modified.title=lastModified[1]+'년 '+lastModified[2]+'월 '+lastModified[3]+'일 마지막 수정';}
-  target.replaceChildren();
-  const sections=new Map();
-  function bodyContent(text, parent) {
-    const lines=text.replace(/\r/g,'').split('\n');
-    let list=null,lastItem=null,nestedList=null;
-    for(let i=0;i<lines.length;i++) {
-      const indented=/^\s+-/.test(lines[i]);
-      let line=lines[i].trim();
-      if(!line) {list=null;lastItem=null;nestedList=null;continue;}
-      while(i+1<lines.length && lines[i+1].trim() && !/^\s*(?:[-▶※]|[ABC]\.\s)/.test(lines[i+1])) line+=' '+lines[++i].trim();
-      if(line.startsWith('-')) {
-        if(!list){list=element('ul');parent.append(list);}
-        const item=element('li',line.replace(/^-\s*/,''));
-        if(indented && lastItem){if(!nestedList){nestedList=element('ul');lastItem.append(nestedList);}nestedList.append(item);}
-        else {list.append(item);lastItem=item;nestedList=null;}
-      } else {
-        list=null;lastItem=null;nestedList=null;
-        parent.append(element(line.startsWith('▶')?'h3':'p',line.replace(/^▶\s*/,''),line.startsWith('※')?'policy-note':undefined));
-      }
-    }
-  }
-  const layouts={'길드 운영 방향성':'direction','시간':'schedule','인터':'relations','길드원 활동 기준':'growth','분배 기조':'principles','분배 시스템':'system','1. 분배 아이템 유형':'types','2. 공통 분배 및 입찰 조건':'conditions','3. 최소 입찰가':'prices','4. 클래스 전용 아이템 분배':'class-items','5. 방어구,장신구 분배':'armor','6. 방어구,장신구 분배 로테이션':'rotation','입찰 규칙':'bidding','분배 시간':'timing','경매 시작가':'auction-start','분배 관련 안내':'updates'};
-  for(const section of text.split(/\r?\n(?=\[)/)) {
-    const match=section.match(/^\[([^\]]+)\]\s*([\s\S]*)$/);
-    if(!match) continue;
-    const kind=match[1]==='성장 목표'?'target':match[1]==='단톡방'?'chat':layouts[match[1]] || 'updates';
-    if(kind==='system')continue;
-    const wrapper=element('section',undefined,'policy-section policy-'+kind);
-    wrapper.append(element('h2',match[1].replace(/^\d+\.\s*/,'')));
-    const body=element('div',undefined,'policy-body');
-    const content=match[2].trim();
-    if(kind==='chat') {
-      for(const text of content.split(/\r?\n/).filter(line=>line.trim())){
-        const linkMatch=text.match(/^(.*?)\s*(https:\/\/open\.kakao\.com\/o\/[A-Za-z0-9]+)\s*$/);
-        if(linkMatch){const line=element('p'),link=element('a',linkMatch[2]);link.href=linkMatch[2];link.target='_blank';link.rel='noopener noreferrer';line.append(document.createTextNode(linkMatch[1]+' '),link);body.append(line);}
-        else bodyContent(text,body);
-      }
-    } else if(kind==='target') {
-      const match=content.match(/^(.*?)\s*(\([^)]*\))$/);
-      if(match){const line=element('p');line.append(document.createTextNode(match[1]+' '),element('small',match[2]));body.append(line);}
-      else bodyContent(content,body);
-    } else if(kind==='schedule') {
-      wrapper.firstElementChild.textContent='콘텐츠 시간';
-      const blocks=content.split(/\r?\n(?=성물 방어전\s*$|항아리\s*$|[월화수목금토일]요일\s*$)/m);
-      const weekend=element('div',undefined,'content-schedule-group');
-      weekend.append(element('h3','주말 콘텐츠'));
-      const schedule=blocks[0].match(/^-\s*(\S+)\s+(\d+:\d+)/m);
-      if(schedule){const time=element('div',undefined,'content-schedule-time');time.append(element('span',schedule[1]),element('strong',schedule[2]));weekend.append(time);}
-      bodyContent(blocks[0].replace(/^-\s*\S+\s+\d+:\d+\s*$/m,''),weekend);
-      body.append(weekend);
-      if(blocks.length>1){
-        const weekday=element('div',undefined,'content-schedule-group');weekday.append(element('h3','평일 콘텐츠'));
-        for(const block of blocks.slice(1)){
-          const [title,...lines]=block.trim().split(/\r?\n/),activity=element('div',undefined,'content-schedule-activity'),times=element('dl',undefined,'content-schedule-times');
-          activity.append(element('h4',title));
-          if (/^[월화수목금토일]요일$/.test(title)) {
-            bodyContent(lines.join('\n'), activity);
-            weekday.append(activity);
-            continue;
-          }
-          for(const line of lines){
-            if(!line.trim())continue;
-            const match=line.match(/^-\s*(메인|서브):\s*(\S+)\s+(\d+:\d+(?:\s*~\s*\d+:\d+)?)(.*)$/);
-            if(match){
-              if(title==='성물 방어전'&&match[1]==='서브')continue;
-              const row=element('div'),value=element('dd'),time=element('div',undefined,'content-schedule-time');
-              time.append(element('span',match[2]),element('strong',match[3]));value.append(time);
-              const detail=match[4].replace(/^[\s,]+/,'');if(detail)value.append(element('p',detail,'content-schedule-note'));
-              row.append(value);times.append(row);
-            }else activity.append(element('p',line.replace(/^-\s*/,''),'content-schedule-note'));
-          }
-          activity.insertBefore(times,activity.children[1]??null);weekday.append(activity);
-        }
-        body.append(weekday);
-      }
-    } else if(kind==='types') {
-      for(const group of content.split('▶').filter(part=>part.trim())) {
-        const parts=group.trim().split(/\s+-\s+/);body.append(element('h3',parts.shift()));
-        const chips=element('ul',undefined,'item-chips');for(const part of parts)chips.append(element('li',part));body.append(chips);
-      }
-    } else if(kind==='armor') {
-      const chunks=content.split(/\n(?=[ABC]\. )/);
-      bodyContent(chunks.shift(),body);
-      const steps=element('div',undefined,'armor-steps');
-      for(const chunk of chunks){
-        const split=chunk.indexOf('\n');const step=element('section',undefined,'armor-step');
-        const heading=chunk.slice(0,split);step.append(element('span',heading[0],'allocation-letter'),element('h3',heading.slice(3)));
-        const facts=element('dl',undefined,'allocation-facts');
-        for(const fact of chunk.slice(split+1).split('▶').filter(value=>value.trim())){
-          const divider=fact.indexOf(' - ');if(divider<0)continue;
-          const row=element('div');row.append(element('dt',fact.slice(0,divider).trim()),element('dd',fact.slice(divider+3).replace(/\s+/g,' ').trim()));facts.append(row);
-        }
-        step.append(facts);steps.append(step);
-      }
-      body.append(steps);
-    } else if(kind==='prices') {
-      const explanation=element('div',undefined,'price-explanation');
-      const rates=element('dl',undefined,'price-rates');
-      const remaining=[];
-      for(const line of content.split(/\r?\n/)) {
-        const rate=line.match(/^\s*-\s*(스킬북|T5):\s*([\d,]+)\s*$/);
-        if(rate){const item=element('div');item.append(element('dt',rate[1]),element('dd',rate[2]));rates.append(item);}
-        else remaining.push(line);
-      }
-      bodyContent(remaining.join('\n'),explanation);
-      body.append(explanation,rates);
-    } else if(kind==='conditions') {
-      const chunks=content.split(/(?=▶)/);
-      const columns=element('div',undefined,'condition-columns');
-      for(const chunk of chunks){if(!chunk.trim())continue;const column=element('div');bodyContent(chunk,column);columns.append(column);}
-      body.append(columns);
-    } else if(kind==='class-items') {
-      const chunks=content.split(/\n/).map(line=>line.trim()).filter(Boolean);
-      const priorities=element('ol',undefined,'priority-list');
-      let method='';
-      for(const line of chunks){if(/^\d순위/.test(line))priorities.append(element('li',line.replace(/^\d순위\s*-\s*/,'')));else if(line.startsWith('▶ 입찰 방식'))method=line;else bodyContent(line,body);}
-      body.append(priorities);bodyContent(method,body);
-    } else bodyContent(content,body);
-    wrapper.append(body);
-    window.GuildSectionEditor?.decorate(wrapper,match[1]);
-    sections.set(kind,wrapper);
-  }
-  const group=(className,kinds)=>{const node=element('div',undefined,className);for(const kind of kinds){const section=sections.get(kind);if(section){node.append(section);sections.delete(kind);}}return node;};
-  const overview=element('div',undefined,'operations-layout');overview.id='guild-operations';
-  const operationCopy=group('operation-copy',['direction','growth','relations','chat']);
-  const additional=window.GuildSectionEditor?.getAdditionalSections?.()??{visible:[],nextIndex:1};
-  const renderAdditional=(entry,reserve=false)=>{
-    const section=element('section',undefined,'policy-section policy-extra-section');section.dataset.extraSection='true';
-    section.append(element('h2',reserve?'예비 섹션':entry.title));const body=element('div',undefined,'policy-body');
-    if(!reserve)bodyContent(entry.body,body);section.append(body);
-    window.GuildSectionEditor?.decorateStandalone(section,entry.key,entry.body,entry.title);
-    if(reserve&&!section.querySelector('.section-edit-trigger'))section.hidden=true;
-    operationCopy.append(section);
-  };
-  for(const entry of additional.visible)renderAdditional(entry);
-  if(additional.nextIndex<=50)renderAdditional({key:`운영 추가 섹션 ${additional.nextIndex}`,title:'예비 섹션',body:''},true);
-  overview.append(operationCopy,group('schedule-rail',['target','schedule','timing','auction-start']));target.append(overview);
-  const chapter=(id,title,icon)=>{const node=element('section',undefined,'policy-chapter');node.id=id;const heading=element('div',undefined,'chapter-heading');const symbol=element('i');symbol.dataset.lucide=icon;heading.append(symbol,element('h2',title));node.append(heading);return node;};
-  const distribution=chapter('guild-distribution','분배 기준','scale');
-  distribution.append(group('distribution-intro',['principles']),group('eligibility-layout',['types','conditions']),group('price-band',['prices']));
-  const allocation=chapter('guild-allocation','길드레이드 아이템 분배','swords');
-  const archive=element('details',undefined,'allocation-archive');archive.id='allocation-october';
-  const archiveTitle=element('summary'),archiveIcon=element('i');archiveIcon.dataset.lucide='chevron-right';
-  archiveTitle.append(archiveIcon,element('span','10월 분배규칙 보기'));
-  archive.append(archiveTitle,distribution,group('allocation-layout',['class-items','armor']),group('allocation-notes',['rotation','bidding','updates']));
-  const cards=element('div');cards.id='raid-distribution-cards';
-  allocation.append(cards,archive);target.append(allocation);
-  syncOctoberArchive();window.GuildDistributionCards.mount(cards);
-  for(const section of sections.values())target.append(section);
-  updateChapterNavigation();
-  refreshIcons();
-}
+function renderRules(text){window.GuildPolicy.render(text);refreshIcons();}
 const noticesApi='https://zeusjj-guild-tips.e049eed7-30f4-430d-991a-7eef07fecebb.chatgpt.site/api/notices';
 const noticeLogin=document.getElementById('notice-login'),noticeForm=document.getElementById('notice-form');
 const noticeVisibility=document.createElement('label'),noticeVisibilityToggle=document.createElement('input');noticeVisibility.className='full-field notice-visibility-toggle';noticeVisibilityToggle.type='checkbox';noticeVisibilityToggle.name='members_only';noticeVisibilityToggle.setAttribute('role','switch');noticeVisibility.append(noticeVisibilityToggle,document.createTextNode('로그인한 사람만 공개'));noticeForm.querySelector('.form-fields').prepend(noticeVisibility);
@@ -764,7 +588,7 @@ function memberWeekGroups(data,identityCount,hiddenColumn){
     const eventIndex=window.GuildArcadiaSeasons.festivalEventIndex(data,index);
     const day=data.dates?.[eventIndex>=0?eventIndex:index]?.start;
     if(!/^\d{4}-\d{2}-\d{2}$/.test(day||''))return null;
-    const date=new Date(day+'T00:00:00Z');date.setUTCDate(date.getUTCDate()-date.getUTCDay());
+    const date=new Date(day+'T00:00:00Z');date.setUTCDate(date.getUTCDate()-(date.getUTCDay()+6)%7);
     return date.toISOString().slice(0,10);
   });
   const ordered=[...new Set(weeks.filter(Boolean))].sort();let previous=null;

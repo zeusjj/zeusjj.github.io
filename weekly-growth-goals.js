@@ -1,4 +1,4 @@
-import {weekStart,shiftDay} from './guild-overview-model.js?v=20261115-siege';
+import {weekStart,shiftDay} from './guild-overview-model.js?v=20261219-mon';
 
 function goals(rules,today){
   const block=rules?.match(/\[성장 목표\]([\s\S]*?)(?:\n\[|$)/)?.[1]??'';

@@ -17,9 +17,9 @@
  const actions=node('div',undefined,'form-actions'),reload=iconButton('최신 내용 불러오기','refresh-cw',()=>reloadDraft()),source=iconButton('기본 원문 불러오기','file-text',()=>useSource()),cancelButton=node('button','취소','secondary-button'),save=node('button',undefined,'primary-button'),saveIcon=node('i');saveIcon.dataset.lucide='save';save.append(saveIcon,node('span','저장'));save.type='submit';cancelButton.type='button';cancelButton.addEventListener('click',cancel);actions.append(source,reload,cancelButton,save);
  form.append(tabs,fields,previewPane,historyPane,status,actions);dialog.append(heading,form);document.body.append(dialog);
  let revisions=[];const descriptions=new Map();
- function setBusy(value){busy=value;for(const button of dialog.querySelectorAll('button'))button.disabled=value;title.disabled=value;body.disabled=value;historySelect.disabled=value;}
- function setOpening(value){for(const button of dialog.querySelectorAll('button'))if(button!==close)button.disabled=value;title.disabled=value;body.disabled=value;historySelect.disabled=value;}
- function mode(value){fields.hidden=value!=='edit';previewPane.hidden=value!=='preview';historyPane.hidden=value!=='history';for(const [button,name]of [[edit,'edit'],[preview,'preview'],[history,'history']])button.setAttribute('aria-pressed',String(value===name));if(value==='preview'){previewPane.replaceChildren(node('h3',title.value),node('p',body.value));}}
+ function setBusy(value){busy=value;for(const button of dialog.querySelectorAll('button'))button.disabled=value;const pane=fields.querySelector('fieldset');if(pane)pane.disabled=value;title.disabled=value;body.disabled=value;historySelect.disabled=value;}
+ function setOpening(value){for(const button of dialog.querySelectorAll('button'))if(button!==close)button.disabled=value;const pane=fields.querySelector('fieldset');if(pane)pane.disabled=value;title.disabled=value;body.disabled=value;historySelect.disabled=value;}
+ function mode(value){if(value==='edit')window.GuildPolicy?.editFields(active.key,body);else fields.querySelector('.policy-fields')?.remove();fields.hidden=value!=='edit';previewPane.hidden=value!=='preview';historyPane.hidden=value!=='history';for(const [button,name]of [[edit,'edit'],[preview,'preview'],[history,'history']])button.setAttribute('aria-pressed',String(value===name));if(value==='preview'){previewPane.replaceChildren(node('h3',title.value));if(!window.GuildPolicy?.preview(active.key,body.value,previewPane))previewPane.append(node('p',body.value));}}
  async function request(suffix='',options={}){
   const response=await fetch(api+suffix,{...options,headers:{...(options.method?{'Content-Type':'application/json'}:{}),...(options.auth?window.GuildAuth?.headers():{}),...options.headers},cache:'no-store',signal:AbortSignal.timeout(options.auth?10000:3000)});
   const value=await response.json();if(!response.ok){const error=new Error(value.error||'요청을 처리하지 못했습니다.');error.status=response.status;throw error;}return value;
@@ -35,7 +35,7 @@
  function getAdditionalSections(){
   const entries=Object.entries(overrides).map(([key,record])=>{const match=key.match(/^운영 추가 섹션 (\d{1,2})$/);return match?{key,index:Number(match[1]),title:record.title||`추가 안내 ${match[1]}`,body:record.body||''}:null;}).filter(Boolean).sort((a,b)=>a.index-b.index);
   const visible=entries.filter(entry=>entry.body.trim());
-  return {visible,nextIndex:Math.max(0,...entries.map(entry=>entry.index))+1};
+  return {visible,all:entries,nextIndex:Math.max(0,...entries.map(entry=>entry.index))+1};
  }
  function getBody(key,fallback=''){return typeof overrides[key]?.body==='string'?overrides[key].body:fallback;}
  function splitLegacyAuction(value){const match=String(value??'').match(/(?:^|\n)\s*경매 시작가\s*\n([\s\S]*)$/);return match?{distribution:value.slice(0,match.index).trimEnd(),auction:match[1].trim()}:null;}
@@ -58,7 +58,7 @@
   else status.textContent='저장된 안내를 불러오지 못했습니다. 연결을 확인하고 다시 시도해주세요.';
   setOpening(false);title.focus();
  }
- function fill(){const saved=overrides[active.key],fallback=original.get(active.key),legacy=splitLegacyAuction(overrides['분배 시간']?.body);titleLabel.hidden=descriptions.has(active.key);title.value=saved?.title??fallback.title;body.value=saved?.body??(active.key==='분배 시간'&&legacy?legacy.distribution:active.key==='경매 시작가'&&legacy?legacy.auction:fallback.body);restoredFrom=null;reset=false;dirty=false;status.textContent='';mode('edit');icons();}
+ function fill(){headingText.textContent=window.GuildPolicy?.editLabel(active.key)||'섹션 편집';const saved=overrides[active.key],fallback=original.get(active.key),legacy=splitLegacyAuction(overrides['분배 시간']?.body);titleLabel.hidden=descriptions.has(active.key);title.value=saved?.title??fallback.title;body.value=saved?.body??(active.key==='분배 시간'&&legacy?legacy.distribution:active.key==='경매 시작가'&&legacy?legacy.auction:fallback.body);restoredFrom=null;reset=false;dirty=false;status.textContent='';mode('edit');icons();}
  function cancel(){if(busy)return;if(dirty&&!confirm('수정한 내용을 저장하지 않고 닫을까요?'))return;dialog.close();}
  dialog.addEventListener('cancel',event=>{event.preventDefault();cancel();});dialog.addEventListener('close',()=>{setOpening(false);active=null;dirty=false;body.value='';title.value='';revisions=[];historySelect.replaceChildren();});
  for(const input of [title,body])input.addEventListener('input',()=>{dirty=true;reset=false;restoredFrom=null;});
@@ -80,6 +80,6 @@
  });
  window.addEventListener('guild-auth-change',()=>{if(!admin()&&dialog.open)dialog.close();sync();});
  window.addEventListener('pageshow',()=>{if(base)load();});
- window.GuildSectionEditor={ready:load(),setSource,rules,getBody,getSourceBody:key=>original.get(key)?.body,getVersion:key=>overrides[key]?.version??0,getAdditionalSections,refresh:load,decorateStandalone,decorateDescription,decorate:(section,key)=>{decorate(section,key);section.querySelector(':scope>h2 button,:scope>h3 button')?.classList.add('section-edit-trigger');},get loaded(){return loaded;}};
+ window.GuildSectionEditor={open,registerPolicy(key,title,body){original.set(key,{title,body})},ready:load(),setSource,rules,getBody,getSourceBody:key=>original.get(key)?.body,getVersion:key=>overrides[key]?.version??0,getAdditionalSections,refresh:load,decorateStandalone,decorateDescription,decorate:(section,key)=>{decorate(section,key);section.querySelector(':scope>h2 button,:scope>h3 button')?.classList.add('section-edit-trigger');},get loaded(){return loaded;}};
  setInterval(()=>{if(!document.hidden&&base)load();},60000);
 })();

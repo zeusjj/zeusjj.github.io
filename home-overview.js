@@ -10,7 +10,8 @@ const short=day=>day.slice(5).split('-').map(Number).join('/');
 export function homeSchedule(data,today){
   const start=today,end=shiftDay(today,6),rules=window.GuildSectionEditor?.rules(data.rules)??data.rules;
   const timing=rules.match(/\[시간\]([\s\S]*?)(?=\n\[|$)/)?.[1]??'';
-  const sundayTime=timing.match(/일요일\s*(\d{1,2}:\d{2})/)?.[1]??null;
+  const planned=window.GuildPolicy?.weeklySchedule()??[];
+  const sundayTime=planned.find(row=>row.day==='일')?.time??timing.match(/일요일\s*(\d{1,2}:\d{2})/)?.[1]??null;
   const events=data.headers.flatMap((header,index)=>{
     const period=data.dates?.[index];
     if(!period?.start||period.start<start||period.start>end||!isGuildActivity(header))return [];
@@ -21,6 +22,21 @@ export function homeSchedule(data,today){
   // Recurring events come from the saved weekday notice, never from a sample mockup.
   for(let offset=0;offset<7;offset++){
     const date=shiftDay(today,offset),weekday=new Date(date+'T00:00:00Z').getUTCDay();
+    const scheduled=planned.filter(r=>r.day==='일월화수목금토'[weekday]);
+    if(scheduled.length){
+      let position=0;
+      for(const row of scheduled){
+        // Sunday events are season-specific and only appear on dates in the workbook.
+        if(weekday===0)continue;
+        for(const title of row.name.split(/\s*→\s*/)){
+          const existing=events.find(e=>e.date===date&&e.header.replaceAll(' ','').includes(title.replaceAll(' ','')));
+          if(existing){existing.time=row.time;existing.position=position++;}
+          else if(title)events.push({date,header:title,time:row.time,position:position++,status:'예정',recorded:false});
+        }
+      }
+      continue;
+    }
+    if(planned.length)continue;
     const label=weekday===1?'월요일':weekday===4?'목요일':null;
     if(!label)continue;
     const block=timing.match(new RegExp(label+'\\s*\\n([\\s\\S]*?)(?=\\n[월화수목금토일]요일|$)'))?.[1];
@@ -29,7 +45,7 @@ export function homeSchedule(data,today){
     for(const title of ['침공','성물 방어전','항아리 모임'])if(block.includes(title)&&!events.some(event=>event.date===date&&event.header.includes(title)))events.push({date,header:title,time:title==='침공'?'21:00':time,status:date>=today?'예정':'기록 없음',recorded:false});
   }
   const order=header=>['침공','점령전','레이드','제전','성물 방어전','항아리 모임','주간공헌도'].findIndex(keyword=>header.includes(keyword));
-  return events.sort((a,b)=>a.date.localeCompare(b.date)||order(a.header)-order(b.header));
+  return events.sort((a,b)=>a.date.localeCompare(b.date)||(a.position??order(a.header))-(b.position??order(b.header)));
 }
 export function renderHome(host,{source,report,today}){
   const schedule=node('section',undefined,'home-section home-schedule');schedule.append(node('h2','7일 이내 일정'));

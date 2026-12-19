@@ -1,0 +1,114 @@
+html.silver-on{
+ --page:#f5f4ed;--surface:#fffefa;--surface-subtle:#edece4;--ink:#191918;--muted:#605f57;--line:#cfcec5;
+ --accent:#bb340e;--on-accent:#fff;--accent-soft:#ffebe2;--accent-line:#e9b5a2;--hover:#f3e4db;
+ --week-a:#fffefa;--week-b:#f1efe7;--week-head-a:#efeee7;--week-head-b:#e5e4da;--week-hover-a:#ffede6;--week-hover-b:#fae2d7;
+ --ticker-bg:#eeede5;--ticker-text:var(--ink);--ticker-accent:var(--accent);--sidebar-width:0px;
+ scroll-padding-bottom:80px;
+}
+html.silver-on body,html.silver-on body .workspace{background:var(--page);color:var(--ink);margin:0;padding:0;min-width:0;width:100%;display:block}
+html.silver-on body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.silver-on .sidebar,.silver-on .mobile-navigation,.silver-on .workspace-crumb,.silver-on #header-nickname,guild-mast[hidden],guild-home[hidden],html.silver-on body .workspace .workspace-bar:has(#site-announcement[hidden]){display:none!important}
+.silver-on guild-mast:not([hidden]),.silver-on guild-home:not([hidden]){display:block}
+html.silver-on body:has(#weekly:not([hidden])) .workspace,html.silver-on body:has(#history:not([hidden])) .workspace{background:var(--page)}
+.silver-on #weekly-content>.weekly-dashboard{grid-template-areas:'news personal' 'news tools'}
+.silver-on #admin .count-label{justify-self:start}
+.silver-on #admin .count-label:empty{display:none}
+.silver-on #admin .admin-statistics-table thead th{white-space:nowrap}
+html.silver-on .workspace .workspace-bar{display:flex!important;justify-content:center;position:static;min-height:0;height:auto;padding:0;background:transparent;border:0}
+html.silver-on .workspace .workspace-bar #site-announcement:not([hidden]){display:flex;align-items:center;flex:0 1 auto;max-width:none;width:min(1480px,91%);min-height:42px;padding:0 10px;border:0;margin:14px 0 0;gap:10px;background:var(--ticker-bg);border-left:3px solid #ee4114}
+.silver-on #site-announcement #site-announcement-message{color:var(--ink);font-size:14px;font-weight:540}
+.silver-on #site-announcement-pause{background:transparent;color:var(--ink);border:none}
+.silver-on #site-announcement-pause:hover{background:var(--hover)}
+.silver-on #layout-switch{background:transparent;border:1px solid var(--ink);border-radius:0;padding:0;gap:0;margin-right:10px}
+.silver-on #layout-switch button{color:var(--ink);background:transparent;border-radius:0;min-height:32px}
+.silver-on #layout-switch button:hover{color:var(--accent);background:var(--accent-soft)}
+.silver-on #layout-switch [aria-pressed=true],.silver-on #layout-switch [aria-pressed=true]:hover{background:var(--ink);color:var(--page)}
+html.silver-on .workspace #main-content{width:min(91%,1480px);max-width:none;margin:auto;padding:32px 0 64px}
+html.silver-on #main-content:has(>#weekly:not([hidden])){padding-top:0}
+.silver-on #main-content>section>.page-heading h1{font-size:clamp(30px,3.3vw,50px);font-weight:850;letter-spacing:-.04em;line-height:1.18}
+.silver-on #main-content>section>.page-heading h1:after{content:'.';color:#ef4012}
+.silver-on #main-content :is(.primary-button,.secondary-button,.icon-button,select,input,textarea,.home-command){border-radius:2px}
+.silver-on #main-content .primary-button{background:var(--ink);border-color:var(--ink);color:white}
+.silver-on #main-content .primary-button:hover:not(:disabled){background:#b7330f;border-color:#b7330f}
+.silver-on #weekly{--ink:#191918;--muted:#605f57;--line:#cfcec5;display:flex;flex-direction:column}
+.silver-on #weekly[hidden]{display:none}
+.silver-on #weekly:has(guild-home:not([hidden])) .home-schedule{display:none}
+.silver-on #weekly #site-updates{order:5;margin-top:26px}
+.silver-on #weekly .site-updates-scroll{background:var(--surface-subtle);border-left-color:var(--accent)}
+.silver-on #weekly .page-heading{padding-top:28px}
+.silver-on #weekly #overview-week{min-width:242px}
+.silver-on #weekly .weekly-growth-goal{background:var(--surface-subtle);border-color:var(--accent);color:var(--ink)}
+.silver-on #weekly .weekly-growth-goal *{color:inherit}
+.silver-on #weekly .home-news-list a:hover,.silver-on #weekly .overview-week-navigation .icon-button:hover:not(:disabled){background:var(--hover);color:var(--accent)}
+.silver-on #weekly .home-command{background:var(--ink);color:white}
+.silver-on #members #member-table .lens-row td,.silver-on #members #member-table tr .lens-col{background:var(--hover)}
+.silver-on #members #member-table tr .lens-cell{background:var(--accent-soft)}
+.silver-on .silver-lens:not([hidden]){background:var(--surface);border-color:var(--line);border-radius:2px;box-shadow:0 6px 25px #18161120;z-index:140}
+.silver-on .silver-lens button{background:var(--surface-subtle)}
+.silver-on .silver-lens button:hover{background:var(--hover)}
+.silver-on #members .member-view-tabs:before{background:var(--ink)}
+.silver-on #members .member-view-tabs button[aria-selected=true]{color:var(--paper,#fff)}
+.silver-on #admin .report-inactive,.silver-on #admin-statistics-subtitle,.admin-index,.admin-hint{display:none!important}
+.silver-on #admin .admin-index:not([hidden]){display:flex!important;gap:0;flex-wrap:wrap;border-block:2px solid var(--ink);margin:0 0 22px}
+.silver-on #admin .admin-hint:not([hidden]){display:block!important}
+.silver-on #admin .admin-index button{flex:auto;min-height:54px;background:transparent;border:0;cursor:pointer;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px;font:650 16px Pretendard,sans-serif;white-space:nowrap;padding:0 16px}
+.silver-on #admin .admin-index button svg{width:19px;height:19px}
+.silver-on #admin .admin-index button:hover{color:var(--accent);background:var(--hover)}
+.silver-on #admin .admin-index button[aria-pressed=true]{background:var(--ink);color:white}
+.silver-on #admin .admin-index button[aria-pressed=true] svg{color:#ff643c}
+.silver-on #admin :is(.admin-members,#admin-member-statistics,#admin-epic-practice,.admin-guestbook,.admin-suggestions,.header-announcements-admin){border-top:0;margin-top:0;padding-top:6px}
+.silver-on #admin :is(.admin-period-heading,.admin-members-heading){align-items:center;flex-wrap:wrap;gap:12px}
+.silver-on #admin h2{font-size:22px;font-weight:770}
+.silver-on #admin .admin-metrics>div{background:var(--surface-subtle);border-radius:0;border:0;border-top:2px solid var(--ink);padding:14px;overflow-wrap:anywhere}
+.silver-on #admin .admin-metrics strong{font-size:30px;color:var(--ink)}
+.silver-on #admin .admin-statistics-table{border-radius:0;border:1px solid var(--line);max-width:100%;overflow:auto}
+.silver-on #admin .admin-statistics-table thead th{background:var(--surface-subtle);color:var(--ink);font-weight:700}
+.silver-on #admin .admin-statistics-table tbody tr:hover>*{background:var(--hover)}
+.silver-on #admin .admin-statistics-table :is(th,td){border-color:var(--line);font-size:14px}
+.silver-on #admin .admin-members-table :is(th,td):first-child{position:sticky;left:0;background:var(--surface);box-shadow:1px 0 var(--line);z-index:1}
+.silver-on #admin .admin-members-table thead th:first-child{z-index:2;background:var(--surface-subtle)}
+@media(max-width:1020px){
+ .silver-on #admin .admin-index:not([hidden]){display:grid!important;grid-template-columns:repeat(4,1fr)}
+ .silver-on #admin .admin-index button{font-size:14px;min-height:46px;gap:6px;padding:0 5px}
+}
+@media(max-width:900px){
+ .silver-on #weekly-content>.weekly-dashboard{grid-template-columns:1fr;grid-template-areas:'personal' 'news' 'tools'}
+}
+@media(max-width:760px){
+ html.silver-on .workspace #main-content{padding-block:22px calc(98px + env(safe-area-inset-bottom))}
+ html.silver-on .workspace #main-content:has(>#weekly:not([hidden])){padding-top:0}
+ .silver-on #layout-switch{margin-right:2px}
+ .silver-on #layout-switch button{min-width:31px;font-size:10px}
+ .silver-on #weekly #overview-week{width:100%;min-width:0;font-size:14px;padding-inline:8px 23px}
+ .silver-on #weekly .overview-week-navigation{width:100%;gap:5px}
+ .silver-on #weekly .overview-week-control{min-width:0;flex:1}
+ .silver-on #admin .admin-index button{flex-direction:column;font-size:12px;gap:4px;padding:8px 0}
+ .silver-on #admin .admin-index:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .silver-on #admin .admin-members-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .silver-on #admin .admin-members-toolbar .search-field{min-width:0}
+ .silver-on #admin .admin-metrics{gap:10px}
+ .silver-on #admin .admin-metrics>div{padding:10px 8px}
+ .silver-on #admin .admin-metrics>div small{font-size:11px}
+ .silver-on #admin .admin-members .admin-statistics-table{overflow:visible;border:0;max-height:none}
+ .silver-on #admin #admin-member-management .admin-members-table,
+ .silver-on #admin .admin-members-table tbody{display:block;width:100%;min-width:0}
+ .silver-on #admin .admin-members-table thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+ .silver-on #admin .admin-members-table tbody tr{display:grid;grid-template-columns:1.1fr 1fr 1fr;align-items:center;gap:6px 8px;border-top:1px solid var(--ink);padding:14px 0}
+ .silver-on #admin #admin-member-management .admin-members-table tbody tr td{display:block;position:static;min-height:0;height:auto;min-width:0;width:auto;box-shadow:none;padding:0;border:0;text-align:left;background:none;color:var(--ink);font-size:14px}
+ .silver-on #admin #admin-member-management .admin-members-table tbody tr td:first-child{grid-column:span 2;font-weight:760;font-size:18px}
+ .silver-on #admin .admin-members-table td:nth-child(7){grid-area:1/3;justify-self:end}
+ .silver-on #admin .admin-members-table td:nth-child(3):before{content:'Lv. '}
+ .silver-on #admin .admin-members-table td:nth-child(4){justify-self:end}
+ .silver-on #admin .admin-members-table td:nth-child(4):before{content:'성장도 ';font-size:11px;color:var(--muted)}
+ .silver-on #admin .admin-members-table td:nth-child(5){grid-area:3/1/4/3}
+ .silver-on #admin .admin-members-table td:nth-child(5):before{content:'가입일 ';color:var(--muted)}
+ .silver-on #admin .admin-members-table td:nth-child(6){justify-self:end}
+ .silver-on #admin .admin-members-table td:nth-child(6):before{content:'ID ';color:var(--muted)}
+ .silver-on #admin .admin-members-table td:nth-child(8){grid-column:span 2}
+ .silver-on #admin .admin-members-table td:nth-child(8):has(select):before{content:'단톡 ';color:var(--muted)}
+ .silver-on #admin .admin-members-table td:nth-child(9){justify-self:end}
+ .silver-on #admin .admin-members-table td[colspan]{grid-column:1/-1!important}
+ .silver-on #admin .page-heading{align-items:flex-start;flex-wrap:wrap;gap:12px}
+ .silver-on #admin h2{font-size:19px}
+ .silver-on #admin .admin-statistics-columns{display:block}
+}

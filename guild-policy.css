@@ -1,0 +1,72 @@
+#rules .page-heading{margin-bottom:24px}
+#rule-content{display:block;max-width:none;margin:0;padding:0}
+.policy-tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);margin-bottom:28px}
+.policy-tabs button{background:transparent;color:var(--muted);font:650 17px Pretendard,sans-serif;border:0;padding:15px 28px;min-height:48px;cursor:pointer}
+.policy-tabs button:hover{color:var(--accent);background:var(--hover)}
+.policy-tabs [aria-pressed=true],.policy-tabs [aria-pressed=true]:hover{background:var(--ink);color:white}
+.policy-page:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px 6%;align-items:start}
+.policy-page.policy-allocation{grid-template-columns:minmax(0,1fr)}
+.policy-block{min-width:0;border-top:1px solid var(--ink);padding-top:16px}
+.policy-block>h2{display:flex;gap:10px;align-items:center;font-size:23px;line-height:1.35;letter-spacing:-.025em;font-weight:760;margin:0 0 16px}
+.policy-block>h2 button{margin-left:auto}
+.policy-text{font-size:16px;line-height:1.7;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.policy-text p{margin:8px 0}
+.policy-text .bullet{padding-left:16px;position:relative}
+.policy-text .bullet:before{content:"";background:var(--accent);position:absolute;left:0;top:.7em;width:5px;height:5px}
+.policy-day,.policy-pair{display:grid;align-items:baseline;gap:16px;padding:14px 0;border-top:1px solid var(--line);grid-template-columns:58px 60px minmax(0,1fr)}
+.policy-day time{font-weight:730;font-variant-numeric:tabular-nums;color:var(--accent)}
+.policy-day b,.policy-pair b{font-weight:660}
+.policy-text .policy-note-line{font-size:14px;color:var(--muted);margin:18px 0 4px}
+.secondary-day{font-size:15px;color:var(--muted)}
+.secondary-day time{color:inherit}
+.policy-pair{grid-template-columns:minmax(160px,22%) minmax(0,1fr)}
+.policy-pair:last-child{border-bottom:1px solid var(--line)}
+.policy-text details{margin:16px 0;font-size:14px;color:var(--muted)}
+.policy-text summary{cursor:pointer;font-weight:650}
+.policy-text a.policy-contact{display:inline-flex;align-items:center;gap:16px;min-height:44px;padding:8px 16px;background:var(--ink);color:white;text-decoration:none;font-weight:650;font-size:15px}
+.policy-contact:after{content:'↗'}
+.policy-text a.policy-contact:hover{background:var(--accent)}
+.policy-manager{box-sizing:border-box;width:min(528px,94vw);padding:0;max-height:86dvh;background:var(--surface);color:var(--ink);border:1px solid var(--line);overscroll-behavior:contain}
+.policy-manager::backdrop{background:#15151477;backdrop-filter:blur(5px)}
+.policy-manager>div{padding:20px 24px}
+.policy-manager h2,.policy-edit-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.policy-manager h2{font-size:22px;margin:0 0 16px}
+.policy-edit-row{width:100%;min-height:48px;cursor:pointer;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;font:600 16px Pretendard,sans-serif;color:var(--ink)}
+.policy-edit-row span,.policy-manager p{font-size:14px;color:var(--muted);line-height:1.6}
+.policy-edit-row:hover,.policy-edit-row:hover span{color:var(--accent);background:var(--hover)}
+#section-editor-dialog .policy-text p{white-space:normal}
+#section-editor-dialog .section-editor-fields [hidden]{display:none}
+#section-editor-dialog .policy-fields{min-width:0;border:none;margin:0;padding:0;display:grid;gap:12px}
+.policy-fields legend{font-weight:650;font-size:14px;margin-bottom:10px}
+.policy-field-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;margin-bottom:8px}
+.policy-field-row.schedule-row{grid-template-columns:86px 130px minmax(0,1fr) 44px}
+.policy-field-row.goal-row{grid-template-columns:1fr 1.5fr 1.5fr 44px}
+#section-editor-dialog:has(.policy-fields) .form-actions{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-block:10px;z-index:1}
+.policy-field-row.allocation-row{grid-template-columns:30% minmax(0,1fr) 44px}
+#section-editor-dialog .policy-fields :is(input,textarea,select){min-height:44px;font-size:15px;border:1px solid var(--line);border-radius:2px;padding:8px;width:100%;min-width:0}
+.policy-fields-actions{display:flex;justify-content:space-between}
+.policy-field-row button{height:44px;min-width:0;font-size:20px}
+@media(max-width:580px){
+ .policy-field-row.schedule-row{grid-template-columns:84px minmax(0,1fr) 44px}
+ .policy-field-row.allocation-row{grid-template-columns:minmax(0,1fr) 44px}
+ .policy-field-row :is(input[aria-label="콘텐츠"],textarea){grid-column:1/-1;grid-row:2}
+ .policy-field-row{border-bottom:1px solid var(--line);padding:6px 0 12px}
+}
+#admin .notice-actions{flex-wrap:wrap}
+@media(max-width:970px){
+ .policy-page:not([hidden]){grid-template-columns:1fr;gap:28px}
+ .policy-intro [data-section-key="운영 추가 섹션 1"]{order:-2}
+ .policy-intro [data-section-key="운영 추가 섹션 3"]{order:-1}
+ .policy-block>h2{font-size:21px;margin-bottom:12px}
+ .policy-tabs{margin-bottom:22px}
+ .policy-tabs button{flex:1;font-size:15px;padding:10px 5px}
+}
+@media(max-width:580px){
+ .policy-day,.policy-pair{gap:4px 10px;padding:12px 0}
+ .policy-day{grid-template-columns:46px 47px 1fr}
+ .policy-text{font-size:15px}
+ .policy-pair{grid-template-columns:1fr}
+ .policy-pair span{color:var(--muted)}
+ .policy-tabs button{font-size:14px}
+ .policy-manager>div{padding:16px}
+}

@@ -36,16 +36,6 @@
     select.addEventListener('change',()=>groups.forEach((group,i)=>group.hidden=select.value!=='all'&&select.value!==String(i)));label.append(select);host.prepend(label);
   }
   window.addEventListener('guild-distribution-rendered',distributionSelector);distributionSelector();
-  const ruleHost=document.getElementById('rule-content'),toc=make('details',undefined,'policy-quick-navigation');toc.append(make('summary','항목 바로가기'));ruleHost.before(toc);
-  function ruleNavigation(){
-    const summary=toc.firstElementChild;toc.replaceChildren(summary);const links=make('div');
-    for(const [index,section]of [...ruleHost.querySelectorAll('.policy-section:not([hidden])')].entries()){
-      const heading=section.querySelector(':scope>h2');if(!heading)continue;const copy=heading.cloneNode(true);copy.querySelectorAll('button').forEach(button=>button.remove());
-      section.id='policy-item-'+index;const button=make('button',copy.textContent.trim());button.type='button';button.addEventListener('click',()=>section.scrollIntoView({block:'start',behavior:'instant'}));links.append(button);
-    }
-    toc.append(links);
-  }
-  for(const event of ['guild-members-data','guild-section-content-change','guild-auth-change'])window.addEventListener(event,ruleNavigation);ruleNavigation();
   const historyHost=document.getElementById('guild-history-weeks'),jump=make('select');jump.setAttribute('aria-label','Guild History 주차 이동');jump.className='history-week-jump';document.querySelector('#history .page-heading').append(jump);
   function historyOptions(){const sections=[...historyHost.querySelectorAll('.guild-history-week')];jump.replaceChildren(...sections.map((section,index)=>{section.id='history-week-'+index;return new Option(section.querySelector('h2').textContent+' · '+section.querySelector('header time').textContent,section.id);}));jump.hidden=!sections.length;}
   new MutationObserver(historyOptions).observe(historyHost,{childList:true});jump.addEventListener('change',()=>document.getElementById(jump.value)?.scrollIntoView({block:'start',behavior:'instant'}));historyOptions();
