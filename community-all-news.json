@@ -1,9 +1,597 @@
 {
-  "collectedAt": "2026-12-19T21:40:12.382232+00:00",
+  "collectedAt": "2026-12-20T01:23:48.627339+00:00",
   "days": 14,
   "coverageStart": "2026-12-19",
   "source": "https://gall.dcinside.com/mgallery/board/lists/?id=zeusthegodofpride",
   "items": [
+    {
+      "id": "122744",
+      "title": "님들 미다스컷 65까지 올라왔는데",
+      "publishedAt": "2026-12-20T10:14:20+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122744",
+      "recommended": false,
+      "contentText": "그럼 휘페 같은 신섭은 미다스 랭커 아니면 못해요?",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368923",
+          "text": "휘페는 43임",
+          "reply": false
+        },
+        {
+          "id": "368925",
+          "text": "아",
+          "reply": true
+        },
+        {
+          "id": "368924",
+          "text": "점점 올라가는거라 그거에 맞게 성장하면됨",
+          "reply": false
+        },
+        {
+          "id": "368926",
+          "text": "생각을 좀 해라.. 구섭하고 같이 가면 누가 랭커 극소수 말고 누가 미다스 하노..",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122743",
+      "title": "산타주화는 계정공유가 아니넹",
+      "publishedAt": "2026-12-20T10:13:22+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122743",
+      "recommended": false,
+      "contentText": "당연히 공유되는 줄 알고\n\n리세하다가 지령인지 뭔지\n\n두번 받았는데 캐릭터 공유네;\n\n32개 아깝누ㅠㅠ",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122742",
+      "title": "8만",
+      "publishedAt": "2026-12-20T10:08:34+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122742",
+      "recommended": false,
+      "contentText": "",
+      "contentStatus": "no-text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368917",
+          "text": "커여운 뿡댕이",
+          "reply": false
+        },
+        {
+          "id": "368918",
+          "text": "자랑 고만해라",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122741",
+      "title": "오리 200개 있으면 뭐함?",
+      "publishedAt": "2026-12-20T10:04:54+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122741",
+      "recommended": false,
+      "contentText": "신과 올리는게 나을까\n\n아니면 스피저 2퍼 컬렉 박는게 나을까\n\n스피증 2퍼는 예전에 180인가 올랐던거 같은데",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368912",
+          "text": "오늘 오리신과 6번 깨진 사람이 조언해준다\n확정부터 박아라",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122740",
+      "title": "93000투 근접인데 50리세 원거리로 가능?",
+      "publishedAt": "2026-12-20T10:04:42+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122740",
+      "recommended": false,
+      "contentText": "근접 ㅈㄴ 답답한데",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368909",
+          "text": "렌저가 어쎄보다 쬐금빠름",
+          "reply": false
+        },
+        {
+          "id": "368911",
+          "text": "그럼 그냥 어쌔해야하나 걸어다니는거 답답한디",
+          "reply": true
+        },
+        {
+          "id": "368915",
+          "text": "@글쓴 제수스(122.128) 난 신과바꾸기 귀찮아서 그냥 근접하는편",
+          "reply": true
+        },
+        {
+          "id": "368914",
+          "text": "9.3이면 암거나 해도 50리세 빠르지 않냐",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122739",
+      "title": "헤라1서버 짬뽕",
+      "publishedAt": "2026-12-20T09:56:31+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122739",
+      "recommended": false,
+      "contentText": "7만도안되는데 뭐가 무섭다는거야?\n\n막피가 되긴해?ㅋㅋ",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368893",
+          "text": "안됨 ㅅㅂ ㅋㅋㅋ 저색히 맨날 테살이랑 자하브 조깅하고있음 통발만 ㅈㄴ 잡는 전형적인 여경 막피임",
+          "reply": false
+        },
+        {
+          "id": "368899",
+          "text": "여경 오토k막핔ㅋㅋㅋㅋㅋㅋㅋㅋㅋ랰ㅋ",
+          "reply": true
+        },
+        {
+          "id": "368895",
+          "text": "애 제우스섭에서 인터에서 개쳐맞다가 도망간 레기온길드? 거기에 입터는애 아닌가? 본거같은데",
+          "reply": false
+        },
+        {
+          "id": "368902",
+          "text": "쓰 레기온 마스코트인가",
+          "reply": true
+        },
+        {
+          "id": "368897",
+          "text": "레기온 길드 막피하다가 반대로 막피당해서 반성문썼었자나",
+          "reply": false
+        },
+        {
+          "id": "368901",
+          "text": "근데 저길드는 왜 입털지 ㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "0",
+          "text": "\"안전까지 완벽하게 챙겼네\"... 유로 NCAP서 별 5개로 인정 받은 더 뉴 BMW X5에 '환호'\n\n1/20",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122738",
+      "title": "공짜 영웅 불만가지는 거지들은 뭐임?",
+      "publishedAt": "2026-12-20T09:52:08+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122738",
+      "recommended": false,
+      "contentText": "희변따리들 좀 더 열심히 하라고 보상주는건데\n\n뭐 영웅 1티어정도 줘야 불만 안낼거임?\n\n그럼 누가 현질해?",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368892",
+          "text": "거지들이 거지한거지. 거지들 처음 겪어봄?",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122737",
+      "title": "상위 사냥 순수 유지력 순위 나눠보자",
+      "publishedAt": "2026-12-20T09:51:50+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122737",
+      "recommended": false,
+      "contentText": "6렙 이상 상위 사냥터 에서 사냥한다는 기준 유지력 순위는?\n\n1위 나이트 2위 버서커 3위 블레 4위 오라클 ???",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368913",
+          "text": "1. 뮨배운 오라클 - dc App",
+          "reply": false
+        },
+        {
+          "id": "368920",
+          "text": "1. 쌀 안파는 아티산",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122736",
+      "title": "아 6잡이 됐다",
+      "publishedAt": "2026-12-20T09:49:31+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122736",
+      "recommended": false,
+      "contentText": "저한테 왜 그러세요...",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368898",
+          "text": "7지르고 안뜨면 접어 그냥\n5만원짜리 계정으로 매일뭐하냐 ㅋㅋ",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122735",
+      "title": "유튜브 김핑푸의 실체",
+      "publishedAt": "2026-12-20T09:30:20+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122735",
+      "recommended": false,
+      "contentText": "아무리 그래도 방송하는데 하꼬라해도 방송하는 사람이 패드립은 좀 그렇지 않나요?\n\n[수정] 모자이크 처리로 인해 재미나이 사용했는데 지적해서 원본 수정",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368876",
+          "text": "하꼬는 하꼬인 이유가있지 ㅋㅋㅋㅋㅋㅋㅋㅋ",
+          "reply": false
+        },
+        {
+          "id": "368878",
+          "text": "ㅋㅋㅋㅋㅋㅋ보스쟁중에 사념챙기러 왔다갔다 하는거 개웃기던데 어이없음",
+          "reply": false
+        },
+        {
+          "id": "368880",
+          "text": "좃하꼬스럽네ㅋㅋㅋ",
+          "reply": false
+        },
+        {
+          "id": "368881",
+          "text": "하꼬새끼 방송홍보좀하러다니지마셈 글리치 ?",
+          "reply": false
+        },
+        {
+          "id": "368888",
+          "text": "근데 느그억이 뭐임 ? - dc App",
+          "reply": false
+        },
+        {
+          "id": "0",
+          "text": "322% 오르고 12% 내리면 폭락?...램값 폭락설의 실체\n\n1/20",
+          "reply": false
+        },
+        {
+          "id": "368890",
+          "text": "김핑푸 보스대리로 돈쓸어서 캐릭에 투자해가지고 14만 성장도된거에요?",
+          "reply": false
+        },
+        {
+          "id": "368922",
+          "text": "캐릭산거임 원래 8만따리였음 ㅋㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368905",
+          "text": "우측하단 제미나이아님?",
+          "reply": false
+        },
+        {
+          "id": "368906",
+          "text": "모자이크 처리 해달라 했습니다 직접 모자이크해서 원본으로 올려드릴까요?",
+          "reply": true
+        },
+        {
+          "id": "368916",
+          "text": "@글쓴 제수스(124.216) 그래서 느그억이 뭐냐구요 - dc App",
+          "reply": true
+        },
+        {
+          "id": "368919",
+          "text": "@글쓴 제수스(124.216) 야이 씨발년아 느그억이 뭐냐구요 3번 물었어요 - dc App",
+          "reply": true
+        },
+        {
+          "id": "368921",
+          "text": "난 저방송 클릭도안함 글베이방송",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122734",
+      "title": "오늘은 이거 붙겟지?",
+      "publishedAt": "2026-12-20T09:25:56+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122734",
+      "recommended": false,
+      "contentText": "9일동안 나가리엿는데....",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368873",
+          "text": "되겠냐 하나에 집착하면 오히려 안댐",
+          "reply": false
+        },
+        {
+          "id": "368891",
+          "text": "개추",
+          "reply": false
+        },
+        {
+          "id": "368910",
+          "text": "붙엇다!",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122733",
+      "title": "데메 아미 아프 길드성장도 올려줄사람",
+      "publishedAt": "2026-12-20T09:14:45+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122733",
+      "recommended": false,
+      "contentText": "제발 ㅠㅠ",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122732",
+      "title": "헤르 1 멸공이랑 어디랑 전쟁 났냐",
+      "publishedAt": "2026-12-20T08:26:06+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122732",
+      "recommended": false,
+      "contentText": "대츠케 대살자가 지키고있는데 누가 공격들어왔냐\n\n난 풀오토저렙존 수집품만캐는중이다",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368869",
+          "text": "대츠게 대살자",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122731",
+      "title": "공짜영웅 투력 천은오르냐?",
+      "publishedAt": "2026-12-20T08:16:01+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122731",
+      "recommended": false,
+      "contentText": "ㅋㅋㅋㅋ",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368863",
+          "text": "통발 아무거도없는거에받으니까 천오르던데 - dc App",
+          "reply": false
+        },
+        {
+          "id": "368864",
+          "text": "일반영웅이 1700~1800오르니깐 반타작이네 하긴 스킬도 안붙었으니",
+          "reply": true
+        },
+        {
+          "id": "368885",
+          "text": "장판도 개병신이라 거의 안오른다 보면 됨\n희귀장판이랑 비슷하게 오름",
+          "reply": false
+        },
+        {
+          "id": "368928",
+          "text": "83오름",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122730",
+      "title": "사해",
+      "publishedAt": "2026-12-20T08:09:10+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122730",
+      "recommended": false,
+      "contentText": "역시 쟁에 밀리니\n\n중립 자사로 킬 채웠넼ㅋㅋㅋㅋㅋㅋㅋ\n\n그 와중에 중립들한테도 죽는 애들도 있네",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368850",
+          "text": "하오야 분하긴 한가봐? 그래그래 이해해준다 형이",
+          "reply": false
+        },
+        {
+          "id": "368872",
+          "text": "구슬만 먹는 너넨 안분하냐?ㅋㅋㅋㅋㅋㅋ 형은 이해 못하겠다",
+          "reply": true
+        },
+        {
+          "id": "368889",
+          "text": "@제수스2(106.101) 구슬도 못 먹게 좀 3시간 내내 지켜봐봐 - dc App",
+          "reply": true
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122728",
+      "title": "어으 드디어 리세 끝",
+      "publishedAt": "2026-12-20T07:33:56+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122728",
+      "recommended": false,
+      "contentText": "가능한 투력이 와도\n\n65리세는 진짜 할짓이 못되는구나\n\n그래도 우짭니까 해야지.....",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368819",
+          "text": "고생했어^^ 전설뜨자",
+          "reply": false
+        },
+        {
+          "id": "368833",
+          "text": "에픽 어디까지밀어야함?",
+          "reply": false
+        },
+        {
+          "id": "368836",
+          "text": "145",
+          "reply": true
+        },
+        {
+          "id": "368883",
+          "text": "응 1주뒤에또해야돼",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122727",
+      "title": "이벤트 공짜영웅의상 쓰레기네ㅋㅋㅋㅋ 처음뿌리는 영웅의상임?",
+      "publishedAt": "2026-12-20T07:27:04+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122727",
+      "recommended": false,
+      "contentText": "ㅇㅇ",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368814",
+          "text": "거지임?컬렉용이지 저걸누가끼니",
+          "reply": false
+        },
+        {
+          "id": "368816",
+          "text": "이 븅신새기는 아직도 안 쳐 접었냐?",
+          "reply": false
+        },
+        {
+          "id": "368827",
+          "text": "줘도 ㅈㄹ..안줘도 ㅈㄹ..",
+          "reply": false
+        },
+        {
+          "id": "368862",
+          "text": "스킬도 없는 거적대기 말만영웅ㅋㅋ",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122726",
+      "title": "1티 의상 피흡... 이거 좋음?",
+      "publishedAt": "2026-12-20T07:13:33+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122726",
+      "recommended": false,
+      "contentText": "뭔가 뭔가네\n\n발동이 체감이되나?",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368766",
+          "text": "걍1티는확정해라 글고별체감없음..",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
+    {
+      "id": "122725",
+      "title": "성장도 5.9만이면 50리세가 정배지?",
+      "publishedAt": "2026-12-20T07:06:58+09:00",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122725",
+      "recommended": false,
+      "contentText": "45가 정배인가",
+      "contentStatus": "text",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
+      "comments": [
+        {
+          "id": "368761",
+          "text": "50도 좀 귀찮을걸 45까지ㄱ",
+          "reply": false
+        },
+        {
+          "id": "368768",
+          "text": "귀찮긴하네 50은 그러면 몇부터 하면 될까",
+          "reply": true
+        },
+        {
+          "id": "368829",
+          "text": "7",
+          "reply": false
+        },
+        {
+          "id": "368859",
+          "text": "그걸로 50리세 못함 7만은 찍고와라",
+          "reply": false
+        },
+        {
+          "id": "368884",
+          "text": "난 5만후반부터 50리세 자동으로 잘돌아갔음",
+          "reply": false
+        },
+        {
+          "id": "0",
+          "text": "\"믿고 써보세요\" 연극 배우 엄마가 영화 제작사 직접 찾아갔다는 배우\n\n1/20",
+          "reply": false
+        }
+      ],
+      "commentsStatus": "ok",
+      "commentsTruncated": false,
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
+    },
     {
       "id": "122724",
       "title": "패용매크로 정황 증거 수집했고요 게임사 신고넣었습니다",
@@ -13,10 +601,46 @@
       "contentText": "투력7.1중립인데 패용이 길드 학살자 걸려있을따 12~13만 투력인 애들이 계속 날 보자마자 베르타는게 이상해서 리세캐릭으로 접근해봤음.\n\n그랬더니 그때는 또 베르안탐 ㅋㅋㅋㅋ 아마 내 본캐가 상위중립길드 속해있어서 경계걸어놓은걸로 추정중이고 경계대상근처에 있다는 알람뜰때 자동베르하는 프로그램인듯\n\n일단 제목처럼 증거모아서 신고때렸고 조치없으면 뒷감당 겜사가 해야될것임. 이렇게 증거까지 다 떠먹여줘서 신고하는데 조치안한다? 그건 진짜 겜사에서 합법이라고 인정하는거임",
       "contentStatus": "text",
       "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [],
+      "comments": [
+        {
+          "id": "368777",
+          "text": "꿀꿀이 길드도 씀 ㅋㅋㅋㅋ",
+          "reply": false
+        },
+        {
+          "id": "368778",
+          "text": "쟁안해봄?경계소리가 님 나타나기 전부터 들림 베르하는게 어렵나?그것도 아님 걍 버튼하나임 근데 무슨 증거가 있음",
+          "reply": false
+        },
+        {
+          "id": "368781",
+          "text": "나보다 쎄고 썰자 많이도는 인간들 경계해노면 어렵지도 않음",
+          "reply": true
+        },
+        {
+          "id": "368798",
+          "text": "@제수스(220.90) 동일현상이 기계적으로 나타나면 정황증거로서 효력있습니다. 내가 한두번 간줄 알어? 니말대로 다 그런 핑계로 빠져나갈수 있을거면 진짜 매크로 잡을방법없으니 아싸리 합법으로 풀던가 ㅋ",
+          "reply": true
+        },
+        {
+          "id": "368800",
+          "text": "너네덕분에 게임사는 매크로 합법으로 전환 or 매크로 사용유저 조치 양자택일 해야겠구나~",
+          "reply": true
+        },
+        {
+          "id": "0",
+          "text": "이준호, 가족법인 통해 강남 건물 175억원 매입\n\n1/20",
+          "reply": false
+        },
+        {
+          "id": "368787",
+          "text": "경계알람은 폰으로도 옴 폰으로도 귀환탈수 있고",
+          "reply": false
+        }
+      ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122723",
@@ -47,11 +671,21 @@
           "id": "368745",
           "text": "도망간다에 제 왼쪽부x걸겠습니다",
           "reply": false
+        },
+        {
+          "id": "368903",
+          "text": "부랄 지키세요 ㅋㅋ 아직 달려계셔야 할텐데 - dc App",
+          "reply": true
+        },
+        {
+          "id": "0",
+          "text": "322% 오르고 12% 내리면 폭락?...램값 폭락설의 실체\n\n1/20",
+          "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122722",
@@ -65,7 +699,7 @@
       "comments": [],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122721",
@@ -76,10 +710,21 @@
       "contentText": "5명한테 쳐맞고 짖으면서 사과한길드가 쎈척 하고있누ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ준라인이래ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ쟤네 1명한테도 쫄아서 굽신대는애들인데 막상쟁 이틀시작하면 길드터진다ㅋㅋㅋ",
       "contentStatus": "text",
       "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [],
+      "comments": [
+        {
+          "id": "368860",
+          "text": "살상 먼일잇음?",
+          "reply": false
+        },
+        {
+          "id": "368875",
+          "text": "과거에 살지마라 현재에 살아라 딱하구나 나때는~~ 틀딱냄새나노",
+          "reply": false
+        }
+      ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122720",
@@ -110,11 +755,41 @@
           "id": "368740",
           "text": "에라이 유튜브 방송도 30명밖에 안보더만 차라리 디코방송을 켜라 뭔 지랄났다고 방송이냐 혼자 후원 1000원 넣고 소리들리시나요? 이지랄하던데 누가 돈 쏴주긴 하냐? - dc App",
           "reply": false
+        },
+        {
+          "id": "368851",
+          "text": "에라이 씨발년아 폰으로 자꾸 배 긁으면서 글 쓰지 말라니까",
+          "reply": false
+        },
+        {
+          "id": "0",
+          "text": "이서진·한지민, 열애설마저 잠재운 20년 '현실 남매' 케미… \"나에게 이산은 이준호\" 폭탄 농담부터 11살 차 뛰어넘은 티격태격 총정리\n\n1/20",
+          "reply": false
+        },
+        {
+          "id": "368852",
+          "text": "여기서도 30명 언급이나 논하고 있고 ㅋㅋ 에라이 개찌끄레기녀",
+          "reply": false
+        },
+        {
+          "id": "368853",
+          "text": "내가 또 여기로 오니까 새롭지? 댓글 달아봐~~~~~~~~~~~~~나 24시간 내내 놀아줄라니까!",
+          "reply": false
+        },
+        {
+          "id": "368861",
+          "text": "Ssss통수칠땐 좋앗지?ㅋㅋㅋㄱㄱㄱ",
+          "reply": false
+        },
+        {
+          "id": "368927",
+          "text": "방송보면 인성이 쓰레기임 ㅋㅋㅋㅋㅋ재미도엄고 하꼬인이유가 잇음",
+          "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122719",
@@ -139,7 +814,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122718",
@@ -150,10 +825,16 @@
       "contentText": "서약 어디감?",
       "contentStatus": "text",
       "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [],
+      "comments": [
+        {
+          "id": "368763",
+          "text": "도망감 - dc App",
+          "reply": false
+        }
+      ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122717",
@@ -164,10 +845,31 @@
       "contentText": "현재 여행 느와르 판도라가 1섭에 다 모여있고\n\n기존 테이크는 데메2섭가서 싸우고있는데\n\n서버이전상태와 같은 방향으로 노리고있다\n\n혹시나해서 여행은 1서버에 임시상주 혹은 1섭 뿌리내리려\n\n하고있고 느와르는 11시 58~59분사이 다시2섭 이전\n\n판도라는 3섭이전\n\n혹시나 1서버 침공대비해서 여행은 계속 추이를 보고있으며\n\n55~59분사이 3섭 혹은 2섭 침공온다면\n\n여행이 그쪽으로 진입해서 막는걸로 타협이 되었고\n\n침공온 대상을 말려죽이기위해 느와르와 판도라는\n\n수동적으로 1>2 1>3섭으로 유기적으로\n\n이동하기로 오더가 내려온상태\n\n2섭침공온다면 여행이 2섭이동 1섭 판도라 3섭 느와르\n\n이동후 3개의 서버연합으로 말려죽이기 오더내려옴\n\n즉 어딜 오더라도 방어 하겠다는 강한 의지인데\n\n타섭 데메나 아프에 있는 라인 혹은 라인을\n\n하려는 길드는 11시59분에 2 3섭 침공온다면\n\n높은 확률로 라인을 잡을수가 있을것이다\n\n내부정보니 확실하다\n\n행운을 빈다",
       "contentStatus": "text",
       "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [],
+      "comments": [
+        {
+          "id": "368849",
+          "text": "뭔 개 ㅄ같은소리야 그냥 1섭가서 여행패도 개처맞을애들인데 여행 용캐한명빼면 개쌀숭이들이라 가서패면 걍맞아야댐",
+          "reply": false
+        },
+        {
+          "id": "368865",
+          "text": "내부정보알려줘도 염병을떠노",
+          "reply": true
+        },
+        {
+          "id": "368870",
+          "text": "@제수스(106.101) 아무튼 일단 고맙다 앵간한 용캐있는라인은 사실 아무생각없이 아르투력보고 걍찍어도 되긴해서",
+          "reply": true
+        },
+        {
+          "id": "368882",
+          "text": "형 아르로 섭이전 하려는데 중립가기 좋은곳 어딜까 스팩업좀 하고싶어서",
+          "reply": false
+        }
+      ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122716",
@@ -188,11 +890,31 @@
           "id": "368726",
           "text": "그거야 뭐 남자라면 다 아는 사실이고 느그 쥬여는 헤르 뜨면 캐릭 삭제 해야지 ㅋㅋㅋㅋㅋ 남자가 한입 가지고 두말 안할라면 ㅋㅋㅋㅋㅋㅋ",
           "reply": false
+        },
+        {
+          "id": "368749",
+          "text": "ㅋㅋ결혼할 여자도 있는데 다른 여자한테 아이디 넘겨줘~버리깅",
+          "reply": false
+        },
+        {
+          "id": "368762",
+          "text": "니네한테 안줘서 섭섭했어? ;;;;; 니네 빅샷 용캐도 안따준다메 ㅋㅋㅋㅋㅋㅋㅋㅋ 얼마나 개쌀먹들밖에 없으면 ㅋㅋㅋ 못믿어서 안주겠냐 니네 자신을 돌아봐라 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ - dc App",
+          "reply": true
+        },
+        {
+          "id": "368769",
+          "text": "@제수스3(118.34) ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "0",
+          "text": "“스포티지 사려다 눈 돌아갔다”…2천만 원대까지 떨어진 수입 SUV에 ‘난리’\n\n1/20",
+          "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122715",
@@ -231,7 +953,7 @@
         },
         {
           "id": "0",
-          "text": "“전 세계 합쳐도 한국 못 이겼다”…미국 땅서 벌어진 역대급 순위표에 ‘뿌듯’\n\n1/20",
+          "text": "322% 오르고 12% 내리면 폭락?...램값 폭락설의 실체\n\n1/20",
           "reply": false
         },
         {
@@ -268,11 +990,16 @@
           "id": "368722",
           "text": "[제우스 매크로] 매크로가 멈췄습니다.",
           "reply": false
+        },
+        {
+          "id": "368930",
+          "text": "하꼬가하꼬햇네 쿠이한테도 따이고 ㅋㅋㅋㅋ꼴좋다 스레기야",
+          "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122714",
@@ -288,11 +1015,16 @@
           "id": "368711",
           "text": "할케오스 야무지게 구경하노 ㅋㅋ",
           "reply": false
+        },
+        {
+          "id": "368848",
+          "text": "강강술래 하던데 ㅋㅋㅋㅋ",
+          "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122713",
@@ -303,10 +1035,16 @@
       "contentText": "왼쪽벽 막힌것같은데\n\n벽에들어가면 보스초기화되는데?",
       "contentStatus": "text",
       "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [],
+      "comments": [
+        {
+          "id": "368929",
+          "text": "벽에 다들어가면 초기화야.원래 ㅋㅋㅋㅋ\n들가면 좀 나와야지",
+          "reply": false
+        }
+      ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122712",
@@ -327,11 +1065,31 @@
           "id": "368709",
           "text": "맛있게 먹었습니다",
           "reply": false
+        },
+        {
+          "id": "368750",
+          "text": "맛있게 잘 먹었어 ? 고맙습니다 해봐",
+          "reply": false
+        },
+        {
+          "id": "368764",
+          "text": "ㅋㅋㅋㅋ 이제 존심까지 버리고 철판 깔아버리긔? 있긔없긔? 4개연합? 풉 어디가서 라인이라고 하지말어라 내가 다 얼굴이 화끈거린다 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ 인원수 2배차이로 풉 ㅋㅋㅋㅋ - dc App",
+          "reply": true
+        },
+        {
+          "id": "368767",
+          "text": "@제수스3(118.34) 아 죄다 왜 폰으로 댓글 달아 ? ㅋㅋ 전기세 많이 나와서 컴퓨터 꺼놨나 ;;;;;",
+          "reply": true
+        },
+        {
+          "id": "0",
+          "text": "\"믿고 써보세요\" 연극 배우 엄마가 영화 제작사 직접 찾아갔다는 배우\n\n1/20",
+          "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122711",
@@ -345,7 +1103,7 @@
       "comments": [],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122709",
@@ -373,6 +1131,396 @@
           "reply": true
         },
         {
+          "id": "368748",
+          "text": "@제수스1(118.34) 난 핑푸가 아닌데 병신새끼야 ㅋㅋ 눈 좀 제대로 뜨고 댓글 쓰자 ;;",
+          "reply": true
+        },
+        {
+          "id": "368751",
+          "text": "@제수스3(211.118) 니말고 핑푸 보라고 댓글남긴건데 니가 왜 쳐남겨가지고 시비냐 지나가라 병신아 ㅋㅋㅋ - dc App",
+          "reply": true
+        },
+        {
+          "id": "368752",
+          "text": "@제수스1(118.34) ㅋㅋ그럼 나한테 대댓글을 달지 말고 새로 댓글 달아 븅신 호로년아 착각하게 만든 건 정작 본인인데 뷰르릇 떠노 좆장애년",
+          "reply": true
+        },
+        {
+          "id": "368753",
+          "text": "@제수스1(118.34) 제우스 오만의 신 디시갤 댓글 달렸다고 폰 화면 키고 댓글 달러 온 모습 개 추하네 씨발년 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368754",
+          "text": "@제수스3(211.118) 니는 투력이 몇이고? 씨발련아 ? ㅋㅋㅋㅋㅋ 이시간에 댓글로 싸울생각말고 겜해 미친년아 개호로썅년이 아침부터 지랄이네 존만한년이 - dc App",
+          "reply": true
+        },
+        {
+          "id": "368756",
+          "text": "@제수스1(118.34) ㅋㅋ이야 이야 화났다 내 투력이 몇이면 니가 뭐 어쩔건데ㅠ병신아 너보단 높을 거 같은데?",
+          "reply": true
+        },
+        {
+          "id": "368757",
+          "text": "@제수스1(118.34) 개멧돼지년이 말을 합니다 '니는 투력이 몇이고?' ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ 폰으로 댓글 작성하기 전에 제우스 접속해서 투력이나 좀 올려라 .. 말하는것부터 제일 좆만해보이니까~!",
+          "reply": true
+        },
+        {
+          "id": "368758",
+          "text": "@제수스3(211.118) 부들부들 ? 장애인비하발언이나 하는 못배운쳐먹은년아 ㅂㄷㅂㄷ 핑푸 감싸냐? ㅋㅋㅋ 그유튜버에 그시청자다 30명따리 방송 많이 보세요 ^^ 100만유튜버도 아니고 꼴에 구독자 500명 짜리 방송 을 다 감싸네 ㅋㅋㅋㅋㅋㅋㅋㅋ - dc App",
+          "reply": true
+        },
+        {
+          "id": "368765",
+          "text": "@제수스1(118.34) 넌 가족 언급이나 했는데 뭐 병신새끼야 ㅋㅋ 븅신 지가 한 말은 눈 딱 감고 아무말도 못하는 뷰르지같은년 ~",
+          "reply": true
+        },
+        {
+          "id": "368770",
+          "text": "@제수스3(211.118) 가족이 니 피를 나눈 가족이라고 생각하냐? 니네 연합 식구 씨발년아 문해력 존나 부족하네 에라이 덜떨어진년아 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ - dc App",
+          "reply": true
+        },
+        {
+          "id": "368771",
+          "text": "@제수스1(118.34) 어우 이 씨발년은 말하는 것 족족마다 문해력은 지가 제일 딸려보이는데 자기만 모르는 거 봐 디씨갤을 하면서 배운 게 뭐가 있을까 ?",
+          "reply": true
+        },
+        {
+          "id": "368772",
+          "text": "@제수스1(118.34) 폰으로 타자 치면서 댓글 다는 기분은 좀 어때?ㅋㅋ 침대에 처 누워가지고 배때지 긁으면서 개투턱돼지년이 칠거라고 생각하니까 진짜 개좆같네",
+          "reply": true
+        },
+        {
+          "id": "368773",
+          "text": "@제수스1(118.34) 아침인데 좀 처 일어나서 운동 좀 하고 해라 .. 짠해죽겠네",
+          "reply": true
+        },
+        {
+          "id": "368774",
+          "text": "@제수스3(211.118) 맨위로 올려봐 병신년아 내가 가족 언급했다며 넌 장애인비하발언한거고 나는 가족 건든적이없다고 덜떨어진년아 아침부터 덜떨어진년이랑 대화할라니까 암걸리겠네 문해력 키워놔라잉 나올때까지 - dc App",
+          "reply": true
+        },
+        {
+          "id": "368775",
+          "text": "@제수스1(118.34) ㅋㅋ'가족'이란 단어를 어떻게 '연합 식구' 라고 지칭을 하냔 말이야 이 븅신 호로년아 좀 ;;",
+          "reply": true
+        },
+        {
+          "id": "368776",
+          "text": "@제수스1(118.34) 단어를 좀 똑바로 선택을 하자 국어를 못 배웠나 씨밸럼 ㅋㅋ 너가 좀 배워라 ;; ㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368779",
+          "text": "@제수스1(118.34) 니네 핑푸한테 15시간 방송하면서 이는 닦고 겜하라해라 좀씻고 병신년아 ㅋㅋㅋㅋㅋ 전달 해라 15시간방송해서 오늘 얼마벌었다냐? 최소한 인간답게 살자 죶돼지년은 느그 핑푸 웃을때보니 가래죶나낀개씹돼지 같드라 - dc App",
+          "reply": true
+        },
+        {
+          "id": "368780",
+          "text": "@제수스3(211.118) 가족 이란 단어만 보지말고 문해력 을 키우라고 병신아 니네가족은 100명인가봐? 그럼? - dc App",
+          "reply": true
+        },
+        {
+          "id": "368782",
+          "text": "@제수스1(118.34) 문맥을 읽을줄 전혀 모르네 ㅋㅋ 에휴 학교 다시 다녀라 초딩도 안다 병신년아 ㅋㅋㅋ - dc App",
+          "reply": true
+        },
+        {
+          "id": "368783",
+          "text": "@제수스1(118.34) ㅋㅋ뭔 문해력을 자꾸 키우래 씨발년아 니가 단어 선택을 애초부터 좆같이 해놓고 쪼다년이 말 자꾸 이해 못할래?",
+          "reply": true
+        },
+        {
+          "id": "368784",
+          "text": "@제수스1(118.34) ㅋㅋ핑푸 걱정할 시간에 너나 좀 일찍 기상했으면 디씨갤 댓글 달며 배 긁고 있는 게 아니라 씻고 운동 좀 하던가 일상생활을 하겠다ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368785",
+          "text": "@제수스1(118.34) 남 걱정 할 시간에 자기 관리나 좀 하겠다 .. 자꾸 폰으로 댓글 다는 거까지 너무 리스펙해서 칭찬해줘야 하나",
+          "reply": true
+        },
+        {
+          "id": "368786",
+          "text": "@제수스3(211.118) ㅋㅋㅋㅋ 그래 문맥이해도 낮은 너한테 다시 정정할께 니네 연합 ^^ 이제 됬냐? ㅋㅋㅋㅋ 보스한마리도 못쳐먹는 니네 연합 ㅋㅋㅋ 니네 연합애들 100명이상인데 핑푸 방송좀 봐줘라 30명 보더라 ㅋㅋㅋㅋㅋㅋ - dc App",
+          "reply": true
+        },
+        {
+          "id": "368788",
+          "text": "@제수스1(118.34) 됬 아니고 됐 븅신년아 ㅋㅋ 방송을 보는 건 좀 알아할게 ; ; 남 걱정 할 시간에 니 외모나 가꿔라",
+          "reply": true
+        },
+        {
+          "id": "368789",
+          "text": "@제수스3(211.118) 알아하는데 30명 보냐? 앞으로 좀 신경써라 ^^ 연합에 방송봐달라고 부탁도 좀하고 홍보도 좀 하고 진짜 짠해서 그렇다 ㅋㅋㅋ - dc App",
+          "reply": true
+        },
+        {
+          "id": "368790",
+          "text": "@제수스1(118.34) ㅋㅋ아니 뭐 덜 보면 어때 ;; 시청자 수가 밥 먹여주는 것도 아니고 왜 이렇게 시청자 수에 관심이 많음?",
+          "reply": true
+        },
+        {
+          "id": "368791",
+          "text": "@제수스1(118.34) 너가 방송하면 30명은 봐주긴 해? 시작도 못해본 찐따년이 말은 존나 많네..............................",
+          "reply": true
+        },
+        {
+          "id": "368792",
+          "text": "@제수스3(211.118) 내맘이지 ^^ 관심가지면 안되냐? - dc App",
+          "reply": true
+        },
+        {
+          "id": "368793",
+          "text": "@제수스1(118.34) 관심을 가질거면 너도 방송을 하고 말해ㅋㅋ~~~~~~넌 방송 안하는데 뭐 이렇게 유튜버한테 말 많냐 이거지;;",
+          "reply": true
+        },
+        {
+          "id": "368795",
+          "text": "@제수스1(118.34) 시작하면 30명도 안 봐줄 거 같은데 뭐 이렇게 남 걱정이 많지;;;;;ㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368797",
+          "text": "@제수스1(118.34) 500명에다가 시청자 수 30명 이상 넘기고 말해보자 핑푸만도 못한 주먹밥년아 ~ 라고 하면 또 뷰르릇 떨면서 욕 존나 쳐 박겠지?ㄷㄷ",
+          "reply": true
+        },
+        {
+          "id": "368799",
+          "text": "@제수스3(211.118) 관심을 가질거면 방송을 하라고? 왜 그래야 하는데? 이유를 말해봐 - dc App",
+          "reply": true
+        },
+        {
+          "id": "368801",
+          "text": "@제수스1(118.34) 너는 그러지도 못할 거 같아서? 30명도 못 찍고 방접하게 생겨서ㄷㄷㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368802",
+          "text": "@제수스1(118.34) 뭐 하루종일 댓글 달 자신 있는거지? 어디 토끼지 말고 여기서 계속 수다나 떨자 ㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368803",
+          "text": "@제수스1(118.34) 너의 근성을 함 보여줘 ~",
+          "reply": true
+        },
+        {
+          "id": "368804",
+          "text": "@제수스3(211.118) 30명이 자랑이냐? ㅋㅋㅋ 디코방송을 켜라 하꼬새끼야 ㅋㅋㅋ - dc App",
+          "reply": true
+        },
+        {
+          "id": "368805",
+          "text": "@제수스1(118.34) 넌 30명'도' 안 봐줄 거 같다니까 .. 내가 언제 자랑이라고 했어 .........",
+          "reply": true
+        },
+        {
+          "id": "368806",
+          "text": "@제수스1(118.34) 디스코드 방송이랑 유튜브 방송이랑 같냐 .......................................... 진짜 좀 뷰릉신아 .........",
+          "reply": true
+        },
+        {
+          "id": "368807",
+          "text": "@제수스3(211.118) 너 핑푸지? - dc App",
+          "reply": true
+        },
+        {
+          "id": "368808",
+          "text": "@제수스1(118.34) 하여간 30명도 못 찍고 방송 키기도 전에 세팅도 못해서 어버버 거리다가 시작도 못할 좆장애년이 ㅋㅋ~",
+          "reply": true
+        },
+        {
+          "id": "368809",
+          "text": "@제수스1(118.34) 핑푸일까도 싶은데 글 쓴 작성자가 아니네? 아쉽다~",
+          "reply": true
+        },
+        {
+          "id": "368810",
+          "text": "@제수스1(118.34) 내가 핑푸 아니여서 서운해? 화나?",
+          "reply": true
+        },
+        {
+          "id": "368811",
+          "text": "@제수스3(211.118) 아 아~글쓴이가 핑푸네 ? 그럼 ? ㅋㅋㅋㅋㅋ 방송하랴 디시글올리랴 바쁘네 바뻐 ㅋㅋㅋㅋ - dc App",
+          "reply": true
+        },
+        {
+          "id": "368812",
+          "text": "@제수스1(118.34) 븅신아 사진 안 봐 ? ㅋㅋ 유튜브김핑푸 흰색 글자가 본인인데 좀 정신 차리자 씨밸럼아",
+          "reply": true
+        },
+        {
+          "id": "368815",
+          "text": "@제수스1(118.34) 직접 자기가 글 올렸다고 말을 했는데 이해를 이제 하네 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368817",
+          "text": "@제수스1(118.34) 사진도 안 보고 뷰르릇 떨며 댓글부터 다는 이 허접년은 대체 뭐지 ?",
+          "reply": true
+        },
+        {
+          "id": "368818",
+          "text": "@제수스3(211.118) 그래 일단 핑푸의 친구야 진정하고 이따 보스먹을때 또 와라 오늘 2차전 또 하자? 어차피 보스도 못처먹을꺼지만 - dc App",
+          "reply": true
+        },
+        {
+          "id": "368820",
+          "text": "@제수스1(118.34) ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368821",
+          "text": "@제수스1(118.34) 너 핑푸지? ㅇㅈㄹ 하다가 글쓴이가 핑푸네 그럼?ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368822",
+          "text": "@제수스1(118.34) 안 창피하냐 개좆장애년아ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368823",
+          "text": "@제수스3(211.118) 왜 내가 창피해야하는거지? 병신년아 - dc App",
+          "reply": true
+        },
+        {
+          "id": "368824",
+          "text": "@제수스1(118.34) ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368825",
+          "text": "@제수스1(118.34) 그래 내가 다 쪽팔려 ;; 사진도 제대로 안 보고 '글쓴이가 핑푸네?' 하는데",
+          "reply": true
+        },
+        {
+          "id": "368826",
+          "text": "@제수스1(118.34) 좀 인정할 건 좀 하자 ................ 개씹하남자마냥 그러지 말고",
+          "reply": true
+        },
+        {
+          "id": "368828",
+          "text": "@제수스3(211.118) 야 사해길드년아 한개만 물어보자 니네오늘 도망가냐? 방송채팅보니 간다는 말이있던데 ? - dc App",
+          "reply": true
+        },
+        {
+          "id": "368830",
+          "text": "@제수스1(118.34) 너가 30명 중에 1명이네?\nㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ아 씨발 이것마저도 킬포네",
+          "reply": true
+        },
+        {
+          "id": "368831",
+          "text": "@제수스1(118.34) 그건 사해한테 물어봐 개씹년아 왜 나테 물어 ㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368832",
+          "text": "@제수스3(211.118) 그럼 니네도 인정을해 4연합으로 2연합한테 졌다고 라인이 보스 못먹으면 진거지 인정을 좀 해줄래? - dc App",
+          "reply": true
+        },
+        {
+          "id": "368834",
+          "text": "@제수스1(118.34) 그리고 방송 채팅을 보고 있었으면 너가 채팅으로 물어보지 그랬냐 ;; 왜 굳이 디시갤 댓글로 물어보는거야",
+          "reply": true
+        },
+        {
+          "id": "368835",
+          "text": "@제수스3(211.118) 너도 연합중에 한명이잖아 아닌척? 누가봐도 그쪽인데 ㅋㅋ 아닌척 발뺌하냐? 창피하긴 한가보네 보스 못쳐먹는게 ㅋㅋㅋㅋ - dc App",
+          "reply": true
+        },
+        {
+          "id": "368837",
+          "text": "@제수스1(118.34) 조빠러라 ~ 뭔 인정 같은 소릴 해 ㄷㄷ;; 사해한테 물어보랬더니 잠이 덜 깼나",
+          "reply": true
+        },
+        {
+          "id": "368838",
+          "text": "@제수스1(118.34) ㅋㅋ그건 너의 추측이고 빙구년아 ^ㅠ^ 오로지 추측밖에 못하는 뷰르지년",
+          "reply": true
+        },
+        {
+          "id": "368839",
+          "text": "@제수스1(118.34) 방송 채팅을 보고 직접 물어보지도 못해서 디시갤 댓글로 물어보는 한남ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368840",
+          "text": "@제수스3(211.118) 진짜 찌질하네 찌질해 당당하면 말을 하겠지 ㅋㅋㅋ 쪽팔린건 아나보네 ㅋㅋㅋ 야 꺼져라 병신아 - dc App",
+          "reply": true
+        },
+        {
+          "id": "368841",
+          "text": "@제수스1(118.34) 당당하면 말을 해야지 그래 유튜브 방송 채팅을 보고 왜 그 당시에 물어보질 못한거야 ㅋㅋ 자기도 질문밖에 못하는 뷰르지년이 뭐 이렇게 꺼져라 꺼져라 거리는거임 ?",
+          "reply": true
+        },
+        {
+          "id": "368842",
+          "text": "@제수스1(118.34) ㅋㅋ글쓴이가 김핑푸인것도 이제 아는 개좆장애년이 뭘 자꾸 대답을 하라고 질문하는거야 ㄷㄷ",
+          "reply": true
+        },
+        {
+          "id": "368844",
+          "text": "@제수스3(211.118) 니가 그쪽 연합이란걸 숨기고 싶어하니 내가 봐주겠다는거 아니냐 그냥 끄지라고 좆병신년아 또 말귀를 못알아쳐먹네 소새끼가 따로없다 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ - dc App",
+          "reply": true
+        },
+        {
+          "id": "368845",
+          "text": "@제수스1(118.34) 븅신 .. 지가 한 말은 딱 눈 감고 이야기 하는데 .. 안쓰럽다 ........",
+          "reply": true
+        },
+        {
+          "id": "368846",
+          "text": "@제수스1(118.34) 난 자꾸 댓글 달건데 너가 꺼져볼래 ? 슈웃 ~!@",
+          "reply": true
+        },
+        {
+          "id": "368847",
+          "text": "@제수스1(118.34) 일어나서 심연의 틈이나 하지 ................. 아직도 배 긁고 있는게 참 ..",
+          "reply": true
+        },
+        {
+          "id": "368857",
+          "text": "@제수스1(118.34) 줫돼지년 ㅋㅋ 폰 끄고 쳐 자러 갔냐 ? ㄷㄷ ㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368858",
+          "text": "@제수스1(118.34) 상대 해준다는데 그걸 또 굳건하게 자러가네 ...................",
+          "reply": true
+        },
+        {
+          "id": "368877",
+          "text": "@제수스3(211.118) 병신인가? 30명 넘지 않겠냐 ? 연합 인원들한테 합쳐서70명인데 계산 못하냐?ㅋㅋㅋㅋ 너넨 115명 정도라매 근데 왜 50명도 안되는거야? 진심 개 궁금하네 ㅋㅋㅋㅋㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368879",
+          "text": "@제수스2(106.101) 방송을 얼마나 ㅈㄴ 재미 없게 하면 연합원들이 방송을 안봐주냐?ㅋㅋㅋㅋㅋㅋ 개 씹 하꼬련ㅋㅋㅋㅋㅋ",
+          "reply": true
+        },
+        {
+          "id": "368894",
+          "text": "@제수스2(106.101) 야구빠따로 대가리 한 대 쳐맞고 오셨수 ? - dc App",
+          "reply": true
+        },
+        {
+          "id": "368896",
+          "text": "@제수스2(106.101) 유튜버가 방송 키면 115명이 다 봐줘야 하는 이유는 대체 뭘까 ㅋㅋ 연합이라는 이유로 ? - dc App",
+          "reply": true
+        },
+        {
+          "id": "368900",
+          "text": "@제수스2(106.101) 븅신년 .. 니 논리대로라면 너 방송 키면 70명 중에 10명도 안 봐줄거니까 아가미 좀 쳐 닫자 ㅠ - dc App",
+          "reply": true
+        },
+        {
+          "id": "0",
+          "text": "7년간 해온 매니저 일 그만두고 갑자기 배우로 전향했다는 남자\n\n1/20",
+          "reply": false
+        },
+        {
           "id": "368701",
           "text": "ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ아 맛있어",
           "reply": false
@@ -381,16 +1529,11 @@
           "id": "368707",
           "text": "핑푸 1대 맞자마자 베르 타더니 여 있었누 ㅋㅋㅋㅋ\n이것 또한 지네 연합 조금 있을때까지 기다렸다 캡처 해놓고 추하다 ㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
           "reply": false
-        },
-        {
-          "id": "0",
-          "text": "\"코스트코가서 이 빵 무조건 사오세요\" 먹어본 사람들 후기 폭발한 '이 빵'\n\n1/20",
-          "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122708",
@@ -406,11 +1549,36 @@
           "id": "368690",
           "text": "둘다 봤는디 이중인격자임?",
           "reply": false
+        },
+        {
+          "id": "368843",
+          "text": "중립따리는 원래 협조만 해주면 됨..ㅇㅇ",
+          "reply": false
+        },
+        {
+          "id": "368866",
+          "text": "ㅇㅈ 근데 먹튀는 좀그래",
+          "reply": false
+        },
+        {
+          "id": "368904",
+          "text": "애네 포세이돈 애들인데 쌀먹마인드임",
+          "reply": false
+        },
+        {
+          "id": "368907",
+          "text": "인터68부터 통제하는거보면 개10 쌀먹이지 얘네 ㅋㅋㅋ",
+          "reply": false
+        },
+        {
+          "id": "0",
+          "text": "“스포티지 사려다 눈 돌아갔다”…2천만 원대까지 떨어진 수입 SUV에 ‘난리’\n\n1/20",
+          "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122707",
@@ -520,7 +1688,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122704",
@@ -545,7 +1713,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122702",
@@ -584,13 +1752,13 @@
         },
         {
           "id": "0",
-          "text": "생선 손질할 때 치약을 꺼내보세요… 비린내가 감쪽같이 사라지네요\n\n1/20",
+          "text": "이게 바로 K-오픈월드, 펄어비스 '도깨비' 영상 분석\n\n1/20",
           "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122701",
@@ -629,7 +1797,7 @@
         },
         {
           "id": "0",
-          "text": "7년간 해온 매니저 일 그만두고 갑자기 배우로 전향했다는 남자\n\n1/20",
+          "text": "2027년 산후조리비, 최대 300만 원까지 지원 된다고?\n\n1/20",
           "reply": false
         },
         {
@@ -726,11 +1894,16 @@
           "id": "368741",
           "text": "@제수스8(178.93) 죠앙이 엊그제 계정 안팔렸음ㅋ 판척한거임 100프로임",
           "reply": true
+        },
+        {
+          "id": "368886",
+          "text": "헤라1서버는 레기온도 못먹는다 ㅋㅋㅋㅋㅋ 헤라가 개죠스로아나",
+          "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122700",
@@ -740,7 +1913,7 @@
       "recommended": false,
       "contentText": "",
       "contentStatus": "no-text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368596",
@@ -750,7 +1923,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122699",
@@ -760,7 +1933,7 @@
       "recommended": false,
       "contentText": "로나처럼 스테미너시스템 없는게 어디임",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368568",
@@ -789,7 +1962,7 @@
         },
         {
           "id": "0",
-          "text": "대학가 번지는 조희대 탄핵소추 규탄 움직임…연세대도 학생총회 [초유의\n\n1/20",
+          "text": "\"믿고 써보세요\" 연극 배우 엄마가 영화 제작사 직접 찾아갔다는 배우\n\n1/20",
           "reply": false
         },
         {
@@ -805,7 +1978,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122698",
@@ -815,7 +1988,7 @@
       "recommended": false,
       "contentText": "ㄱ각이 개짜치는게 무슨 해외연수 발령드립치고 계정쌀먹 꺼억 하고 개추하게 ㄹ산이 부주하는인생 수준하곤 ㅋㅋ\n\n연합애들 템하나 안내려주고 연합깨고 지들끼리한다 선언 ㅋㅋ ㄹㅇ 원숭이들 모여잇는데임",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368559",
@@ -830,7 +2003,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122697",
@@ -840,7 +2013,7 @@
       "recommended": false,
       "contentText": "ㅇㅒ임 그리고\n\n막피척살명단알려드림\n\n레기온 = 막피하고 개인신상알아내서 외창하던놈들임",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368505",
@@ -869,7 +2042,7 @@
         },
         {
           "id": "0",
-          "text": "\"코스트코가서 이 빵 무조건 사오세요\" 먹어본 사람들 후기 폭발한 '이 빵'\n\n1/20",
+          "text": "트럼프 “무역적자 해결 못하면 주한미군 철수”\n\n1/20",
           "reply": false
         },
         {
@@ -1050,7 +2223,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122696",
@@ -1060,7 +2233,7 @@
       "recommended": false,
       "contentText": "맘에 든단 말야",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368495",
@@ -1070,7 +2243,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122695",
@@ -1080,7 +2253,7 @@
       "recommended": false,
       "contentText": "레기온길드 전국오대짬뽕이 부캐로 막피하는중임 부캐닉이 정필훈이고 안걸릴줄알았냐 가만히 있는척 하지마라",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368732",
@@ -1090,7 +2263,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122694",
@@ -1100,7 +2273,7 @@
       "recommended": false,
       "contentText": "포세이돈 2섭 쌧신 글 올립니다.\n\n형님들 안녕하세요.\n\n저는 아폴론섭 출신 봉순이오빠 입니다\n\n현재는 포세2섭에 검무옥으로 게임을 하고있습니다\n\n제가 아폴론 서버에서 포세이돈 1 서버로 이전오게 된건\n\n아폴론 서버에서 같이 투지를 상대로 쟁하던 사랑이 길드 형들과 함께하다가\n\n같이 이전을 가게 되었습니다. 핑뚝 연합원으로써 적대를 상대로 보스타임때 상대 부캐인 캐릭들 캐선창 확인을 요구하고 찾아내고 하는게\n\n당시 성장도가 낮았던 저는 할수있는 일이 그것뿐이라 생각했습니다. 해서 보스타임때 부캐로 의심되는 캐릭에 위 사항을 요구하던 찰나\n\n당시 사랑이에 길드장이었던 동양식이 저에게 말했습니다 시키는거 말고는 하지마시죠 <\n\n제가 했던 행동이 시켜야 하고 안시켜야 안하고 해야될 문젠가요? 기분이 확 나빳습니다\n\n그자리에서 연합채팅및 길드채팅에 욕처박을수도 있었지만 홧김에 길드탈퇴하고 연합탈퇴하고 디코고 카톡이고 싹다 정리하고\n\n그나마 잘 알고지냈다 생각한 당시 려늬(세로롱) 누나에게 하소연 했습니다 길드챗으로 디코로 욕할수있었던거 참고 얘기한다고\n\n동양식 욕 엄청하고 했습니다. 그렇게 사랑이쪽 형 누나들과는 멀어졌고\n\n그때부터 저는 핑뚝 아스가르드 천제 길드에 길드경계에 등록되어 게임을했습니다. 이일 외에도 다른걸 하나 말씀드리자면\n\n핑뚝 점령전날 제단 사각 테투리안에 점령만 안하면 구경하는것 상관없다 얘기하여 단순히 구경하고 있던와중 참교육쪽 점령지 근방에 구경갔다가\n\n그당시 길드명 크로우 길드한테 아무짓도 안했는데 죽어서 아스가르드 제단 점령중인 곳에 놀러갔었습니다. 그당시 주발 이라는 분과 귓말로 잘지내고 인사하고 하던 사이어서\n\n주발님이 먼저 말로 가까이 와서 점프하며 인사를하여 귓말을 하던도중 제가 크로우사람에게 죽은 얘기를 하던중 크로우를 욕한다고 러지련들 이라는 말을 치는걸\n\n일반창으로 잘못 실수로 치게되었는데 그 부분이 전부 해명이 되었음에도 불구하고 그당시 혼자나와 가입해있던 축복 길드에 길드적대를 걸고 길드적대 이유가 축복길드에서\n\n칼을 먼저걸어 적대를 걸었다 했는데 그때에 제가 누가 칼을넣어 적대가 걸렸는지 수십차례 알려달라 요구했음에도 그 당사자 캐릭 닉네임은 알려주지않고 그상태로 흐지부지\n\n된게 사실이며 여기까지가 끝입니다.\n\n그리고 4t 장비를 구걸했다 하는데 그건 아폴론2섭에 있을때 형님들 4t장비 여유되는것 저한테 팔아달라 얘기를했었고 그때에 4t망토 다른 길드원분이 하나 주신것외에\n\n지금 서버에 가로롱 캐릭 닉네임 쓰고있는 형이 3t망토 하나 주신게 답니다. 하나 더 있네요 3t 축복단검 길드레이드 에서 나온것 받았습니다. 싸움이 있는당시 돌려드린다하니\n\n니가 구걸해서 준거라 그냥갖다 쓰라한게 끝입니다. 그리고 사랑이 형들에게 욕을하고 싸우게된 이유는 밍짱 점령전 방송을 보던중 당시 바로크양식(현:가로롱) 형이\n\n연합채팅에 제가 핑뚝과 싸우니 연합채팅에 정신나간 금쪽이니 무시하라는 말을 친걸 밍짱 방송을 통해 보게되어 서버채팅으로 바로크양식에게 욕을했던 사실이 있습니다.\n\n한치의 거짓도 없으며 진실만을 썻음을 말씀드립니다. 어떤 판단이든 형들이 하시고 어떤 조치를 하든 따르겠습니다 이상입니다.",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368492",
@@ -1129,7 +2302,7 @@
         },
         {
           "id": "0",
-          "text": "322% 오르고 12% 내리면 폭락?...램값 폭락설의 실체\n\n1/20",
+          "text": "'로스트아크 2026 윈터 쇼케이스' 금강선 본부장 등판 \"칼 갈고 나왔다\"\n\n1/20",
           "reply": false
         },
         {
@@ -1286,11 +2459,16 @@
           "id": "368746",
           "text": "읽어보니까 쳐맞을만했네요 계속 쳐맞으심 될듯",
           "reply": false
+        },
+        {
+          "id": "368874",
+          "text": "얘는 진짜 문제있네 온라인에서 쎈척하는데 나랑 만나서 떠볼래? ㅋㅋㅋㅋㅋㅋㅋㅋ 막상 가면 잠수탈새끼",
+          "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122693",
@@ -1300,7 +2478,7 @@
       "recommended": false,
       "contentText": "어느 린라겜이 공정성을 들먹이면서 패치를 하냐\n돈 쓰면 강해지는게 린라지\n\ne스포츠 게임을 쳐 만들려고 하나\n\n이 딴식으로 패치하면 피파를 하러 쳐 가지 린라를 하겠냐\n\ne스포츠와의 차이. 공정한 규칙과 피지컬·전략 대결을 전제로 하는 e스포츠 종목과 달리, 캐릭터 스펙과 과금 영향력이 절대적이라 정식 e스포츠 종목으로 다뤄지지 않습니다. (일부 게임에서 이벤트성 공성전 중계 등을 하기도 하지만 공식 e스포츠와는 성격이 다릅니다\n\n이 시벌련들아 챗지피티도 아는 장르다\n갈수록 패치 방향이 우린 모두 평등한 존재에요 ㅇㅈㄹ하는 패치만 쳐하네",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368482",
@@ -1389,7 +2567,7 @@
         },
         {
           "id": "0",
-          "text": "[체험기] 하이퍼 메카타우 보러 가볼까, 새로워진 '빌마 실험장' 먼저 해보니\n\n1/20",
+          "text": "그동안 전혀 몰랐는데…렌즈통 사이에 작은 구멍이 있는 이유\n\n1/20",
           "reply": false
         },
         {
@@ -1530,7 +2708,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122692",
@@ -1540,7 +2718,7 @@
       "recommended": false,
       "contentText": "거기서도 설침??",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368470",
@@ -1579,7 +2757,7 @@
         },
         {
           "id": "0",
-          "text": "이서진·한지민, 열애설마저 잠재운 20년 '현실 남매' 케미… \"나에게 이산은 이준호\" 폭탄 농담부터 11살 차 뛰어넘은 티격태격 총정리\n\n1/20",
+          "text": "이준호, 가족법인 통해 강남 건물 175억원 매입\n\n1/20",
           "reply": false
         },
         {
@@ -1600,7 +2778,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122691",
@@ -1610,7 +2788,7 @@
       "recommended": false,
       "contentText": "ㄱㅊ??",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368466",
@@ -1639,13 +2817,13 @@
         },
         {
           "id": "0",
-          "text": "조용했던 1년, 매일 플레이하고 고쳤다… 크래프톤 '팰월드 모바일' 개발 근황 공개\n\n1/20",
+          "text": "'홈쇼핑계 제니' 강주은, 연 매출 600억 터뜨린 역대급 영업 비결 전격 공개… 생방송 시작하자마자 주문 폭주\n\n1/20",
           "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122690",
@@ -1655,7 +2833,7 @@
       "recommended": false,
       "contentText": "아 뭐키우지",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368458",
@@ -1675,7 +2853,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122689",
@@ -1685,7 +2863,7 @@
       "recommended": false,
       "contentText": "알랴주세요",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368472",
@@ -1705,7 +2883,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122688",
@@ -1715,7 +2893,7 @@
       "recommended": false,
       "contentText": "제보들어왔다\n\n지금 헤라 피빕 랭킹 1등\n\n정필훈=전국오대짬뽕임\n\n잠잠한척하더니 부캐로 막피하면서 깝치고 있네?",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368439",
@@ -1744,7 +2922,7 @@
         },
         {
           "id": "0",
-          "text": "닌텐도, AI로 게임 파일 손실 없이 줄이는 특허 출원\n\n1/20",
+          "text": "생선 손질할 때 치약을 꺼내보세요… 비린내가 감쪽같이 사라지네요\n\n1/20",
           "reply": false
         },
         {
@@ -1755,7 +2933,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122687",
@@ -1765,7 +2943,7 @@
       "recommended": false,
       "contentText": "찐으로 쟁할라고 하는사람아니면\n\n지쳐서 떨어져나감\n\n악도 첨에는 아프2에서 보스도 노쇼하고 잠따만 했는데\n\n시간지날수록 구도가 바뀜",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368454",
@@ -1775,7 +2953,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122686",
@@ -1785,7 +2963,7 @@
       "recommended": false,
       "contentText": "멸공+우호중립 vs 사해(서약) + 꿀꿀\n\n멸공+우호중립 = 필드보스만 먹고 잿빛 테살 안전지역에 쳐박혔다고함. ㅋㅋ\n잿빛에서 하루종일 섭챗만 치는중",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368435",
@@ -1814,7 +2992,7 @@
         },
         {
           "id": "0",
-          "text": "“전 세계 합쳐도 한국 못 이겼다”…미국 땅서 벌어진 역대급 순위표에 ‘뿌듯’\n\n1/20",
+          "text": "'홈쇼핑계 제니' 강주은, 연 매출 600억 터뜨린 역대급 영업 비결 전격 공개… 생방송 시작하자마자 주문 폭주\n\n1/20",
           "reply": false
         },
         {
@@ -1830,7 +3008,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122685",
@@ -1840,7 +3018,7 @@
       "recommended": false,
       "contentText": "얼마정도임?\n\n그리고 구글깡아님 구글계정인데 이거 판매가능?",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368429",
@@ -1851,11 +3029,16 @@
           "id": "368469",
           "text": "가격이 궁금하해서유 .,.ㅠ",
           "reply": true
+        },
+        {
+          "id": "368887",
+          "text": "@글쓴 제수스(1.234) 80-90할듯",
+          "reply": true
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122684",
@@ -1865,7 +3048,7 @@
       "recommended": false,
       "contentText": "제우스 포세 헤라 아폴론\n\n5계 통제인 곳 좀 알려주라",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368409",
@@ -1894,7 +3077,7 @@
         },
         {
           "id": "0",
-          "text": "네오플 박종민 디렉터 \"더 맛있는 던파를 만들겠다\"\n\n1/20",
+          "text": "322% 오르고 12% 내리면 폭락?...램값 폭락설의 실체\n\n1/20",
           "reply": false
         },
         {
@@ -1920,7 +3103,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122683",
@@ -1930,7 +3113,7 @@
       "recommended": false,
       "contentText": "쟁 해보니 답없다 싶은갑다 ㅋㅋ",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368463",
@@ -1940,7 +3123,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122682",
@@ -1950,7 +3133,7 @@
       "recommended": false,
       "contentText": "현재 투지 '이스팡'은 거대 급으로 돈이 많은 처자임\n\n하데스, 디오니소스 계정을 구매할 예정\n\n거제야호 끝까지 추적하여 죽일 생각\n\n현재 구매한 계정\n\n디오니소스 2 '아스티리온' 구매 완료\n\n하데스 3은 현재 '이스팡' 대기중\n\n하데스 1,2 라인들에게 선언함\n\n디오니소스 1 라인 길마한테도 선언함\n\n(거제야호 받아들일 경우 적대)\n\n과연 거제야호. 너네 어떻게 도망갈래??\n\n잠 안오지?? 보스 노쇼 했다고 하던데..",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368407",
@@ -1984,7 +3167,7 @@
         },
         {
           "id": "0",
-          "text": "\"물 대신 구수해서 매일 마셨는데..\" 콩팥 기능 떨어진 사람은 주의해야 할 차.\n\n1/20",
+          "text": "그동안 전혀 몰랐는데…렌즈통 사이에 작은 구멍이 있는 이유\n\n1/20",
           "reply": false
         },
         {
@@ -1995,7 +3178,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122681",
@@ -2005,7 +3188,7 @@
       "recommended": false,
       "contentText": "풀매수. 우승. 어멍 등 3시즌 옮겨다니면서 여러 라인 중립으로있어봣는데\n\n어멍이 진짜 신사임\n\n우승이였을때 점령전 통제에다가 보스시간맞춘다고 서버공지방만들어서 중립영감들 공지잘못보고 말안들으면 적대걸고 길드폭파시킴...ㅋㅋㅋㅋ보스시간 다맞추고도 지들심심해서 길드적대안풀어주고 썰러다님ㅋㅋ 외창도 많이하고 말안들으면 적대걸리고 ㅋ\n\n첨에 우승 밑에잇을때는 중립이 말 안들으면 라인이 저정도는 해야지~ 햇는데 어멍밑에잇어보니까 ㅆㅂ 개악질인게 느껴지더라 난 이제 다른섭 라인어떤지보려고 떠난다",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368380",
@@ -2034,7 +3217,7 @@
         },
         {
           "id": "0",
-          "text": "\"지하철역에서 걸어서 9분 거리에 이런 곳이 있다니\"… 노천탕에 동굴탕까지 갖춘 대형 온천 명소\n\n1/20",
+          "text": "챗GPT 음성 답변 중에도 카메라 본다…GPT‑Live 1.2\n\n1/20",
           "reply": false
         },
         {
@@ -2095,7 +3278,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122680",
@@ -2105,7 +3288,7 @@
       "recommended": false,
       "contentText": "거기무슨일있어??\n\n- dc official App",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368384",
@@ -2139,13 +3322,13 @@
         },
         {
           "id": "0",
-          "text": "\"믿고 써보세요\" 연극 배우 엄마가 영화 제작사 직접 찾아갔다는 배우\n\n1/20",
+          "text": "이게 바로 K-오픈월드, 펄어비스 '도깨비' 영상 분석\n\n1/20",
           "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122679",
@@ -2155,7 +3338,7 @@
       "recommended": false,
       "contentText": "헤라는 진짜 역대급 개저주섭인 듯ㅋㅋㅋㅋㅋ\n\n템 시세는 좆박았고 그마저도 아예 팔리지도 않음. 살려는 물건도 다 없음ㅇㅇ\n\n1섭은 마바리들이 라인이라고 설치고 있고ㅋㅋㅋㅋ 섭이전인데 유입조차 없는 거 보면 답 나왔지 뭐 그냥 역대급 ㅈ망섭이네",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368381",
@@ -2205,7 +3388,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122678",
@@ -2215,11 +3398,11 @@
       "recommended": false,
       "contentText": "중립이라 그런가\n\n- dc official App",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122677",
@@ -2229,11 +3412,11 @@
       "recommended": false,
       "contentText": "우승/참교육/핑뚝 vs 폭군/아래/단검\n\n우승연합 보스트라이 30분만에 초기화4번당하고 포기...\n\n동건씨 우리 같이 즐쟁하기로 했는데 왜얼굴한번 안보여줘...\n\n근데 우승연합은 진짜 오더바꾸세요 왜 참교육/핑뚝 일때보다 더못싸우십니까들\n\n한투님 전설스킬도 배우셨던데",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122676",
@@ -2243,11 +3426,11 @@
       "recommended": false,
       "contentText": "이벤트로 이벤트 던전시충석도 주고 그래서 코인 느리게 모이게 해놨나\n\n- dc official App",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122675",
@@ -2257,7 +3440,7 @@
       "recommended": false,
       "contentText": "디씨투력은 라산급이노ㅋㅋㅋ",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368363",
@@ -2267,7 +3450,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122674",
@@ -2277,7 +3460,7 @@
       "recommended": false,
       "contentText": "1섭 표독길드 통발역할하던 3섭 길마 물독캐릭과 부길마 마트라가\n\n어제 보스아이템을 모두 들고 헤파로 닉세탁후 도망.\n\n배신당해 미쳐버린 충신 길드원의 절규이다...\n\n보고있는데 눈물난다.\n\n전 하데스에서 이전 왔는데\n\n물독캐릭을 표독길마가 사용하는거라는 다수의 증언 있음, 짜고 치는 고스돕에 갈 곳 잃은 길드원들만 눈물 흘리는중.....\n\n이 길드원들은 한 시즌동안 아무런 분배금도 받지 못하고 보스 딜싸개만 했다는 후문.",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368430",
@@ -2302,7 +3485,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122673",
@@ -2312,7 +3495,7 @@
       "recommended": false,
       "contentText": "뭐 이렇다네요!!!",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368351",
@@ -2376,7 +3559,7 @@
         },
         {
           "id": "0",
-          "text": "7년간 해온 매니저 일 그만두고 갑자기 배우로 전향했다는 남자\n\n1/20",
+          "text": "\"지하철역에서 걸어서 9분 거리에 이런 곳이 있다니\"… 노천탕에 동굴탕까지 갖춘 대형 온천 명소\n\n1/20",
           "reply": false
         },
         {
@@ -2452,7 +3635,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122670",
@@ -2462,11 +3645,11 @@
       "recommended": false,
       "contentText": "키우고있는데 나쁘지않네",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122669",
@@ -2476,7 +3659,7 @@
       "recommended": false,
       "contentText": "축방 1500에 3장 팔아먹었는데 이제 축장 뽑아야겠노",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368418",
@@ -2501,7 +3684,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122668",
@@ -2511,7 +3694,7 @@
       "recommended": false,
       "contentText": "궁금\n\n- dc official App",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368329",
@@ -2531,7 +3714,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122667",
@@ -2541,7 +3724,7 @@
       "recommended": false,
       "contentText": "pvp랭킹 0킬0어시4데스 300등까지 세이렌님 닉이 안보이는데\n\n- dc official App",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368356",
@@ -2570,7 +3753,7 @@
         },
         {
           "id": "0",
-          "text": "\"믿고 써보세요\" 연극 배우 엄마가 영화 제작사 직접 찾아갔다는 배우\n\n1/20",
+          "text": "그동안 전혀 몰랐는데…렌즈통 사이에 작은 구멍이 있는 이유\n\n1/20",
           "reply": false
         },
         {
@@ -2581,7 +3764,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122666",
@@ -2591,7 +3774,7 @@
       "recommended": false,
       "contentText": "뜨지>>>레이 포세1\n\n트윙클>>>이코르 포세1\n\n참고하세요 ^^^^",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368324",
@@ -2616,7 +3799,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122665",
@@ -2626,11 +3809,11 @@
       "recommended": false,
       "contentText": "여기 부캐통발이라고하는거같던데..\n\n지금 휘페서 키우는데 여긴생제잖아?.\n\n그럼 난통발못해?\n\n다른섭에다해야하나??\n\n다른섭해야되면 섭추천좀",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122664",
@@ -2640,7 +3823,7 @@
       "recommended": false,
       "contentText": "ㅇㅇ?",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368333",
@@ -2655,7 +3838,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122663",
@@ -2665,7 +3848,7 @@
       "recommended": false,
       "contentText": "ㅇㅇ",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368316",
@@ -2693,8 +3876,13 @@
           "reply": true
         },
         {
+          "id": "368867",
+          "text": "@도갤러(211.119) 제우스섭 통제없어 3섭 중립들이 라인한테 까불다가 3섭라인 공중분해 돼서 오리알되고 쳐맞는 길드는 좀 있음",
+          "reply": true
+        },
+        {
           "id": "0",
-          "text": "322% 오르고 12% 내리면 폭락?...램값 폭락설의 실체\n\n1/20",
+          "text": "닌텐도, AI로 게임 파일 손실 없이 줄이는 특허 출원\n\n1/20",
           "reply": false
         },
         {
@@ -2705,7 +3893,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122662",
@@ -2715,7 +3903,7 @@
       "recommended": false,
       "contentText": "우승와서 켈배쟁 하루종일 기대했는데\n\n30분만에 쟁포기 동건이도 오지도 않고\n\n농부는 농부인갑다",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368313",
@@ -2744,13 +3932,13 @@
         },
         {
           "id": "0",
-          "text": "\"믿고 써보세요\" 연극 배우 엄마가 영화 제작사 직접 찾아갔다는 배우\n\n1/20",
+          "text": "\"물 대신 구수해서 매일 마셨는데..\" 콩팥 기능 떨어진 사람은 주의해야 할 차.\n\n1/20",
           "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122661",
@@ -2760,7 +3948,7 @@
       "recommended": false,
       "contentText": "유저가 없다 얼른 돌아왕",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368441",
@@ -2770,7 +3958,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122660",
@@ -2780,7 +3968,7 @@
       "recommended": false,
       "contentText": "만약에임 연합이 저리 결정 되는게 아니라 ㅇㅇ",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368326",
@@ -2795,7 +3983,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122659",
@@ -2805,7 +3993,7 @@
       "recommended": false,
       "contentText": "멸공이 압승했다는데 길드 4개가 길드 2개 한테 지는거임?\n\n쿵쾅이 패용들 까비.켈베 못먹게 했으면 멸공 조리돌림으로 도배 할수있었을껀디 ㅋㅋ",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368302",
@@ -2844,7 +4032,7 @@
         },
         {
           "id": "0",
-          "text": "\"물 대신 구수해서 매일 마셨는데..\" 콩팥 기능 떨어진 사람은 주의해야 할 차.\n\n1/20",
+          "text": "네오플 박종민 디렉터 \"더 맛있는 던파를 만들겠다\"\n\n1/20",
           "reply": false
         },
         {
@@ -2855,7 +4043,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122658",
@@ -2865,7 +4053,7 @@
       "recommended": false,
       "contentText": "투력 10만따리 밖에 없음",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:31.475007+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368397",
@@ -2875,7 +4063,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122657",
@@ -2885,7 +4073,7 @@
       "recommended": true,
       "contentText": "데메연합\n\n사해 44명 , 꿀꿀이 37명, 패용 30명 = 눈에보니는거만 111명\n\n용캐 및 중저투력 이갑? 하려고 대기중인거 포함하면 130명 근사치로 보임\n\n헤르\n\n멸공 42명 에르메스 34명 = 76명\n\n김핑푸, 김쥬댕 방송보면 실제 참여자 비슷하거나 데메연합이 적음",
       "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T17:50:27.742687+00:00",
+      "contentFetchedAt": "2026-12-20T01:23:48.627339+00:00",
       "comments": [
         {
           "id": "368310",
@@ -2914,13 +4102,13 @@
         },
         {
           "id": "0",
-          "text": "이준호, 가족법인 통해 강남 건물 175억원 매입\n\n1/20",
+          "text": "네오플 박종민 디렉터 \"더 맛있는 던파를 만들겠다\"\n\n1/20",
           "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122655",
@@ -2950,7 +4138,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122654",
@@ -2980,7 +4168,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122653",
@@ -3010,7 +4198,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122652",
@@ -3049,7 +4237,7 @@
         },
         {
           "id": "0",
-          "text": "2027년 산후조리비, 최대 300만 원까지 지원 된다고?\n\n1/20",
+          "text": "이서진·한지민, 열애설마저 잠재운 20년 '현실 남매' 케미… \"나에게 이산은 이준호\" 폭탄 농담부터 11살 차 뛰어넘은 티격태격 총정리\n\n1/20",
           "reply": false
         },
         {
@@ -3060,7 +4248,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122650",
@@ -3104,7 +4292,7 @@
         },
         {
           "id": "0",
-          "text": "“젊어 보인다” 동안 외모에…스테파니 23세 연상 남친 첫 공개\n\n1/20",
+          "text": "대학가 번지는 조희대 탄핵소추 규탄 움직임…연세대도 학생총회 [초유의\n\n1/20",
           "reply": false
         },
         {
@@ -3140,7 +4328,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122649",
@@ -3160,7 +4348,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122648",
@@ -3180,7 +4368,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122647",
@@ -3219,13 +4407,18 @@
         },
         {
           "id": "0",
-          "text": "그동안 전혀 몰랐는데…렌즈통 사이에 작은 구멍이 있는 이유\n\n1/20",
+          "text": "[뷰티] 성수동에 퍼진 리센느의 향기…개장 첫날부터 오픈런\n\n1/20",
+          "reply": false
+        },
+        {
+          "id": "368908",
+          "text": "2만 받으셨능가",
           "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122646",
@@ -3255,7 +4448,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122645",
@@ -3269,7 +4462,7 @@
       "comments": [],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122644",
@@ -3289,7 +4482,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122643",
@@ -3328,7 +4521,7 @@
         },
         {
           "id": "0",
-          "text": "'로스트아크 2026 윈터 쇼케이스' 금강선 본부장 등판 \"칼 갈고 나왔다\"\n\n1/20",
+          "text": "이게 바로 K-오픈월드, 펄어비스 '도깨비' 영상 분석\n\n1/20",
           "reply": false
         },
         {
@@ -3349,7 +4542,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122642",
@@ -3379,7 +4572,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122641",
@@ -3399,7 +4592,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122640",
@@ -3424,7 +4617,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122639",
@@ -3438,7 +4631,7 @@
       "comments": [],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122638",
@@ -3458,7 +4651,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122637",
@@ -3488,7 +4681,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122636",
@@ -3527,7 +4720,7 @@
         },
         {
           "id": "0",
-          "text": "\"안전까지 완벽하게 챙겼네\"... 유로 NCAP서 별 5개로 인정 받은 더 뉴 BMW X5에 '환호'\n\n1/20",
+          "text": "LG 임찬규·프로골퍼 손새은, 5년 열애 끝 19일 결혼\n\n1/20",
           "reply": false
         },
         {
@@ -3543,7 +4736,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122635",
@@ -3568,7 +4761,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122634",
@@ -3598,7 +4791,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122633",
@@ -3612,7 +4805,7 @@
       "comments": [],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122632",
@@ -3626,7 +4819,7 @@
       "comments": [],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122631",
@@ -3665,7 +4858,7 @@
         },
         {
           "id": "0",
-          "text": "대학가 번지는 조희대 탄핵소추 규탄 움직임…연세대도 학생총회 [초유의\n\n1/20",
+          "text": "그동안 전혀 몰랐는데…렌즈통 사이에 작은 구멍이 있는 이유\n\n1/20",
           "reply": false
         },
         {
@@ -3676,7 +4869,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122630",
@@ -3706,7 +4899,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122629",
@@ -3736,7 +4929,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122628",
@@ -3750,7 +4943,7 @@
       "comments": [],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122627",
@@ -3789,13 +4982,13 @@
         },
         {
           "id": "0",
-          "text": "이서진·한지민, 열애설마저 잠재운 20년 '현실 남매' 케미… \"나에게 이산은 이준호\" 폭탄 농담부터 11살 차 뛰어넘은 티격태격 총정리\n\n1/20",
+          "text": "백종원, 핼쑥해진 모습으로 美 LA서 포착…푸드트럭 앞 ‘인산인해’\n\n1/20",
           "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122626",
@@ -3825,7 +5018,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122625",
@@ -3864,7 +5057,7 @@
         },
         {
           "id": "0",
-          "text": "그동안 전혀 몰랐는데…렌즈통 사이에 작은 구멍이 있는 이유\n\n1/20",
+          "text": "322% 오르고 12% 내리면 폭락?...램값 폭락설의 실체\n\n1/20",
           "reply": false
         },
         {
@@ -3885,7 +5078,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122624",
@@ -3910,7 +5103,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122623",
@@ -3949,7 +5142,7 @@
         },
         {
           "id": "0",
-          "text": "이서진·한지민, 열애설마저 잠재운 20년 '현실 남매' 케미… \"나에게 이산은 이준호\" 폭탄 농담부터 11살 차 뛰어넘은 티격태격 총정리\n\n1/20",
+          "text": "백종원, 핼쑥해진 모습으로 美 LA서 포착…푸드트럭 앞 ‘인산인해’\n\n1/20",
           "reply": false
         },
         {
@@ -3970,7 +5163,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122622",
@@ -4009,7 +5202,7 @@
         },
         {
           "id": "0",
-          "text": "이준호, 가족법인 통해 강남 건물 175억원 매입\n\n1/20",
+          "text": "닌텐도, AI로 게임 파일 손실 없이 줄이는 특허 출원\n\n1/20",
           "reply": false
         },
         {
@@ -4105,7 +5298,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122621",
@@ -4134,13 +5327,13 @@
         },
         {
           "id": "0",
-          "text": "“전 세계 합쳐도 한국 못 이겼다”…미국 땅서 벌어진 역대급 순위표에 ‘뿌듯’\n\n1/20",
+          "text": "이준호, 가족법인 통해 강남 건물 175억원 매입\n\n1/20",
           "reply": false
         }
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122620",
@@ -4165,7 +5358,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122619",
@@ -4200,7 +5393,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122618",
@@ -4244,7 +5437,7 @@
         },
         {
           "id": "0",
-          "text": "조용했던 1년, 매일 플레이하고 고쳤다… 크래프톤 '팰월드 모바일' 개발 근황 공개\n\n1/20",
+          "text": "[체험기] 하이퍼 메카타우 보러 가볼까, 새로워진 '빌마 실험장' 먼저 해보니\n\n1/20",
           "reply": false
         },
         {
@@ -4275,7 +5468,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122617",
@@ -4295,7 +5488,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     },
     {
       "id": "122616",
@@ -4330,679 +5523,7 @@
       ],
       "commentsStatus": "ok",
       "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122615",
-      "title": "라인이던 말던 !",
-      "publishedAt": "2026-12-19T19:49:13+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122615",
-      "recommended": false,
-      "contentText": "리세중이다녜- 미코쟝\n\n오늘 끝낼수있을카나\n\n지존 라인 길드원 모집 데수.\n\n- dc official App",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368130",
-          "text": "ㅋㅋㅋㅋ 학살자 길드 되니까 혼자 리세하면서 도망가뿟노",
-          "reply": false
-        },
-        {
-          "id": "368133",
-          "text": "겸지 깎이는거녜?",
-          "reply": true
-        },
-        {
-          "id": "368135",
-          "text": "공속 -30%임 ㅋㅋㅋㅋ",
-          "reply": true
-        },
-        {
-          "id": "368136",
-          "text": "@ㅇㅇ(61.81) 어쩐지 느리다라녜!!! 공속",
-          "reply": true
-        },
-        {
-          "id": "0",
-          "text": "“젊어 보인다” 동안 외모에…스테파니 23세 연상 남친 첫 공개\n\n1/20",
-          "reply": false
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122614",
-      "title": "미코 라인생활어떰?",
-      "publishedAt": "2026-12-19T19:45:40+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122614",
-      "recommended": false,
-      "contentText": "라인 안들어가겠다고 고집피우더니",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368120",
-          "text": "라인 첫날부터 학살자 길드되고 송키한테는 나는 빡빡이다 이러고 상황이 웃김 ㅋㅋㅋㅋ",
-          "reply": false
-        },
-        {
-          "id": "368125",
-          "text": "아.. 놓쳤네 지금 글리젠 너무 심해서 찾기도 힘든데 진짜 흐름 요약만 좀 부탁해도되냐 나 미코팬임",
-          "reply": true
-        },
-        {
-          "id": "368122",
-          "text": "없는 사람 취급 당하던데",
-          "reply": false
-        },
-        {
-          "id": "368127",
-          "text": "제일 궁금한건 길드채팅에서도 저말투쓰냐",
-          "reply": false
-        },
-        {
-          "id": "368128",
-          "text": "걍 리세하는케도",
-          "reply": false
-        },
-        {
-          "id": "368131",
-          "text": "섭이전이 끝나봐야 알겠구나 적당할때 중립->라인 후기 올려줘",
-          "reply": true
-        },
-        {
-          "id": "0",
-          "text": "'로스트아크 2026 윈터 쇼케이스' 금강선 본부장 등판 \"칼 갈고 나왔다\"\n\n1/20",
-          "reply": false
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122613",
-      "title": "길마가 학살자면 어떤 패널티 생기느녜",
-      "publishedAt": "2026-12-19T19:45:04+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122613",
-      "recommended": false,
-      "contentText": "길드원도 뭐 디버프 생기는거녜?\n\n- dc official App",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368117",
-          "text": "길드자체가 학살자 길드 되는건데 당연한거 아니냐 ㅋㅋㅋ 군대처럼 그냥 모두가 패널티 받는거임 ㅋㅋㅋㅋ 풀릴때까지 ㅋㅋㅋㅋ",
-          "reply": false
-        },
-        {
-          "id": "368121",
-          "text": "아 씌-",
-          "reply": true
-        },
-        {
-          "id": "368119",
-          "text": "군대보면 모두가 한몸인거 알제? 그거랑 똑같은 구조다 ㅋㅋㅋㅋ",
-          "reply": false
-        },
-        {
-          "id": "0",
-          "text": "\"물 대신 구수해서 매일 마셨는데..\" 콩팥 기능 떨어진 사람은 주의해야 할 차.\n\n1/20",
-          "reply": false
-        },
-        {
-          "id": "368159",
-          "text": "가입 탈퇴 불가됨",
-          "reply": false
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122612",
-      "title": "미코 이제 지존 1일차 아님?",
-      "publishedAt": "2026-12-19T19:43:14+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122612",
-      "recommended": false,
-      "contentText": "지존 글마다 열심히 커버치는 모습 개웃기네 ㅋㅋㅋ\n\n- dc official App",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368115",
-          "text": "지존 길마가 학살자 되서 학살자 길드 되버려서 패널티 같이 받는 상황임 ㅋㅋㅋ ㅈ됐어 그냥 근데 기왕 학살자 될거면 나는 빡빡이다 그런건 하지말고 시원하게 썰지 상황이 웃긴 상황임",
-          "reply": false
-        },
-        {
-          "id": "368126",
-          "text": "지존 라인 신규 길드원 모집한다요.",
-          "reply": false
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122611",
-      "title": "엉아들 99단으로 시작했는데 과금 질문점여..",
-      "publishedAt": "2026-12-19T19:37:49+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122611",
-      "recommended": false,
-      "contentText": "원래 멤버쉽만 끊고 하다가 구글 50%할인받고 지르다가 맛들려서 천장 600회까지 해버렸는데\n\n과금 가성비가 머있나요 이왕 질러버린거 전설천장해보려구여..\n\n월간은 꼬박구매하는데 주간도 무조건인가여?\n\n그리고 클스마스 소환패키지는 지를만한가요? 다 지르면 20만원쯤하는거 같던데",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368198",
-          "text": "소환위주패키지는 11뽑에 만원비율임\n주간월간도 추가로주는다이아계산해보면 조금더싼편 물론 이벤트패키지는 구성품서비스있는정도고 어짜피 비율로보면 거의 차이없다이말임ㅇㅇ",
-          "reply": false
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122610",
-      "title": "50리세 명중 컷은 몇임?",
-      "publishedAt": "2026-12-19T19:31:17+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122610",
-      "recommended": false,
-      "contentText": "45리세는 370명중이면 베딕스 잡고 끝나는 편인데 에픽 117인가?\n\n45리세는 무난해서 50리세 하고 싶은데\n\n50리세는 명중 몇이여야함?\n\n베딕스처럼 특정 보스 에픽기준이면 되는건가?\n\n검색해보면 120~124에픽에 395명중이상이라고는 하는데\n\n이건 ai답변이라 좀 더 정보가 필요함",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122609",
-      "title": "프모섭 쟁 안 하면 접는다로 협박하노",
-      "publishedAt": "2026-12-19T19:27:57+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122609",
-      "recommended": false,
-      "contentText": "이게 맞냐 ㅋㅋㅋ\n\n거의 일본옛날에 사무라이들이 전쟁 없으면 쿠데타 할까봐\n\n프모들이 억지로라도 구도 나오든 말든 쟁 해야하는 상황이네\n\n라인 내부 애들을 챙겨야 하는데 제3자애들이\n\n다들 쟁 안 하면 프모 짤려야한다 협박이노",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368100",
-          "text": "근데 솔직히 프모들이 쟁안하고 농사하면 그걸 무슨 재미로 보냐 ㅋㅋㅋ 쟁하는게 맞지",
-          "reply": false
-        },
-        {
-          "id": "368102",
-          "text": "누가",
-          "reply": false
-        },
-        {
-          "id": "368107",
-          "text": "쌀숭이들 쟁나야 쌀먹 잘되니까 발악하는거지ㅋㅋ",
-          "reply": false
-        },
-        {
-          "id": "368140",
-          "text": "유저들 보면서 대리만족하라고 프모주는건데... 컨텐츠 안만들고 그냥 지 혼자 농사만 지을꺼면 광고 왜줌? 차라리 방송볼시간에 내꺼하지",
-          "reply": false
-        },
-        {
-          "id": "368142",
-          "text": "쟁안할거면 공짜돈 프모한테 왜줌 육성하는거 보라고 주는거겠냐",
-          "reply": false
-        },
-        {
-          "id": "0",
-          "text": "백종원, 핼쑥해진 모습으로 美 LA서 포착…푸드트럭 앞 ‘인산인해’\n\n1/20",
-          "reply": false
-        },
-        {
-          "id": "368226",
-          "text": "야이 빡대가리새끼야 회사가 광고 하라고 돈주는거지 농사 하라고 돈주냐",
-          "reply": false
-        },
-        {
-          "id": "368280",
-          "text": "아테나 빈집되길 바라는 중립인척 하는 라인들 헛소리 잘 들엇구요",
-          "reply": false
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122608",
-      "title": "현재 아폴론 상황 어케댐 ㅠ??",
-      "publishedAt": "2026-12-19T19:27:12+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122608",
-      "recommended": false,
-      "contentText": "아폴가고싶은데 구도 어케대나여 빈집인가여 아직두",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368099",
-          "text": "우승이 메인인 서버인데 우승이 없으니 빈집 맞지 현재까지는",
-          "reply": false
-        },
-        {
-          "id": "368101",
-          "text": "개 쌉빈집 외창하나없어",
-          "reply": false
-        },
-        {
-          "id": "368139",
-          "text": "거기 에반길드 (우승 2군)이 집 지키고있다요",
-          "reply": false
-        },
-        {
-          "id": "368156",
-          "text": "넌 왜 ㅈㅈ 들어갔냐 거기 갠찬냐?",
-          "reply": true
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122607",
-      "title": "아르 서버 형들",
-      "publishedAt": "2026-12-19T19:20:39+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122607",
-      "recommended": false,
-      "contentText": "지금 서버 어때 아르 섭이전할려는데 1~3섭 추천좀",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368096",
-          "text": "2섭 라인도없고 평화로움 보탐은 3서버가 젤좋음",
-          "reply": false
-        },
-        {
-          "id": "368097",
-          "text": "보탐은 1서버도 괜춘",
-          "reply": true
-        },
-        {
-          "id": "368098",
-          "text": "@제수스2(1.236) 감사감사",
-          "reply": true
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122606",
-      "title": "님들도 보호조치 자동으로 풀림???",
-      "publishedAt": "2026-12-19T19:20:36+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122606",
-      "recommended": false,
-      "contentText": "17일 보호조치 많이 걸렸다던데\n\n나도 걸려서 이거 판매자한테 인증받아야되는데, 판매자가 연락두절임\n\n그러다가 오늘 연락돼서 인증번호 불러주기로해서 접속해보니 그냥 접속이 되는데?\n\n보호조치가 자동으로 풀려있어 뭐임?",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122605",
-      "title": "사해 이 병신새끼들은 뭐임?ㅋㅋㅋ",
-      "publishedAt": "2026-12-19T19:20:15+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122605",
-      "recommended": false,
-      "contentText": "쟁하러왔다는놈들이 일방적으로 쳐맞더니 쟁은 노쇼하고\n\n중립 자사만 죽이고있네ㅋㅋㅋ\n\n걍 ㅈㄴ추하다",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368210",
-          "text": "씹빨갱이새끼들이네...",
-          "reply": false
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122604",
-      "title": "캐릭 사는건 오딘큐 나오고 나서 봐야하나",
-      "publishedAt": "2026-12-19T19:06:17+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122604",
-      "recommended": false,
-      "contentText": "사람들 그거 하러갈 까봐 몬사겠네",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368087",
-          "text": "쿼터뷰라서 쌀숭이 아니면 안할거같은데 ㅋㅋㅋ 쿼터뷰인거부터 이미 답 나온거 아니냐 뭐 그래도 할놈이야 하겠지",
-          "reply": false
-        },
-        {
-          "id": "368088",
-          "text": "쿼터뷰나온게임 다망함ㄱㄱㅋㅋ",
-          "reply": false
-        },
-        {
-          "id": "368238",
-          "text": "린m이 쿼터뷰인데 븅신아",
-          "reply": true
-        },
-        {
-          "id": "368095",
-          "text": "캡틴큐나 사",
-          "reply": false
-        },
-        {
-          "id": "368103",
-          "text": "ㅋㅋ웃겼닼ㅋ",
-          "reply": true
-        },
-        {
-          "id": "0",
-          "text": "'로스트아크 2026 윈터 쇼케이스' 금강선 본부장 등판 \"칼 갈고 나왔다\"\n\n1/20",
-          "reply": false
-        },
-        {
-          "id": "368112",
-          "text": "유저풀이 별로 안겹칠거같은데.. 제우스해보니까 난 이제 쿼터뷰는 못하겠다라",
-          "reply": false
-        },
-        {
-          "id": "368148",
-          "text": "앞으로도 매물은 넘쳐 ㅋㅋㅋ 사는놈은 없다 ㅋㅋㅋㅋ",
-          "reply": false
-        },
-        {
-          "id": "368202",
-          "text": "어짜피 오딘큐가망하던 상관없이 계속우하향임 ㅋ\n그나마 기대를별로안하는데 막상까보고 좀 흥하면 그땐진짜많이내리지",
-          "reply": false
-        },
-        {
-          "id": "368301",
-          "text": "쿼터뷰가 뭘 다 망하냐 ㅋㅋㅋ 로드나인이 있는데 로드나인은 이제 많이 고여서 시세는 내려가도 꾸준히 쌀은 잘 팔림 ㅋㅋ",
-          "reply": false
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122603",
-      "title": "헤라에서 살아남는 꿀팁 알려준다.",
-      "publishedAt": "2026-12-19T19:06:06+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122603",
-      "recommended": false,
-      "contentText": "길드없이 작업장처럼 살면 ㄹㅇ 괜찮은서버임",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368086",
-          "text": "작업장처럼 사는것도 못함 인터나 엘리가서는 ㅋㅋㅋㅋ 송키나 깃털 입맛 안맞춰주면 또 우호중립 아니라고 다 죽임 통제하면서 ㅋㅋㅋ",
-          "reply": false
-        },
-        {
-          "id": "368091",
-          "text": "작업장처럼 살면 작업장이라고 패는 놈들 있다 뭘 모르네",
-          "reply": false
-        },
-        {
-          "id": "368104",
-          "text": "지가 작업장이라고 하고 다니네 ㅋㅋㅋㅋ 이새킨 지능10세누 ㅋㅋㅋㅋ",
-          "reply": false
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122601",
-      "title": "글리치로 돈버는애라서 그런가",
-      "publishedAt": "2026-12-19T18:43:27+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122601",
-      "recommended": false,
-      "contentText": "방송보는데 별 희한한거 많이아네 ㅋㅋ\n\n처맞다가 성벽에 딱 붙으니까 무적존이 있네 ㅋㅋㅋㅋ 개신기함",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368073",
-          "text": "ㄹㅇ 쌀먹의 대가 쌀먹충 그 자체",
-          "reply": false
-        },
-        {
-          "id": "368083",
-          "text": "누구?",
-          "reply": false
-        },
-        {
-          "id": "368186",
-          "text": "김핑푸인가 유류바 있엉",
-          "reply": true
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122600",
-      "title": "ㅋㅋ근데 지존은 뭐하는애들이냐",
-      "publishedAt": "2026-12-19T18:42:04+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122600",
-      "recommended": false,
-      "contentText": "오평리 방송보는데 지존 단톡방에서 정보 싹 다 유출되고있네 ㅋㅋ 그런데는 어케들어가있는거임?ㅋㅋㅋㅋㅋ\n\n공성다야 먹고 신나서 어깨뽕이 어디까지차야 ㅋㅋㅋㅋㅋ\n\n송도 키로 응원한다 저 마바리길드 해체 부탁\n\n+송키가 최우수샷(지존길마)한테 인터챗에 짖어보라고 했더니 짖었다는건 찌라시임? 이런 소문이 도냐 ㅋㅋ\n\n- dc official App",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368075",
-          "text": "멍멍하고 짖던데 븅읏련들 개꼴갑하더라.. 그래서 슈퍼마켓이 나간듯ㅋㅋㅋ",
-          "reply": false
-        },
-        {
-          "id": "368076",
-          "text": "? 진짜 짖었음? ㅆㅂㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ - dc App",
-          "reply": true
-        },
-        {
-          "id": "368081",
-          "text": "@개져빱 짖기만 한게 아냐. 송도색히들이 니 금마 패드립 쳐박아도 실실 쳐웃더라.. 최우수인가 고투였는데 그런 꼴 당하고 이제와서 학살자 길드 된건 개코메디네 ㅋㅋㅋ",
-          "reply": true
-        },
-        {
-          "id": "368078",
-          "text": "나는 빡빡이다라고는 했던거 봤구녜 어찌자고녜 근데-!",
-          "reply": false
-        },
-        {
-          "id": "368079",
-          "text": "으휴 가도 참 저딴곳을 가노 ㅋㅋㅋㅋ 미코랑 딱이긴하다.",
-          "reply": true
-        },
-        {
-          "id": "368084",
-          "text": "ㅋㅋㅋㅋㅋ",
-          "reply": true
-        },
-        {
-          "id": "368090",
-          "text": "어서 자고가봐!!!",
-          "reply": true
-        },
-        {
-          "id": "0",
-          "text": "[뷰티] 성수동에 퍼진 리센느의 향기…개장 첫날부터 오픈런\n\n1/20",
-          "reply": false
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122599",
-      "title": "아무리생각해도 오리신과는 주작임",
-      "publishedAt": "2026-12-19T18:41:20+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122599",
-      "recommended": false,
-      "contentText": "실패ㅈㄴ해서70퍼까지올라도 3연실패하는데\n\n꾸역꾸역몇천다이아쓰고 성공하면\n\n5연속40퍼성공함\n\n꼭오리신과때만 확률주작ㅈㄴ심한거같음",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122598",
-      "title": "형들 AI 자사 뭔가 이상한데",
-      "publishedAt": "2026-12-19T18:28:24+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122598",
-      "recommended": false,
-      "contentText": "AI 자사 10시간해서 수집품이 인벤에 3개밖에 없길래 확인해보니깐 AI상세기록에서는 10개 먹었거든?\n\n근데 이런게 한 두세번있었던거 같은데 나만 이럼?",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368059",
-          "text": "창고로 갔나 확인을 해봐 창고에 들어가있는데 인벤에 없다고 하고 있는건 아닌지 ㅋㅋㅋㅋ",
-          "reply": false
-        },
-        {
-          "id": "368061",
-          "text": "와 그러네? 창고에 중복물품이 있으면 집어넣느구나 자동으로 ㅋㅋㅋ 문의 때릴뻔 ㄳㄳ 내가 넣은건 아니고 그냥 자동으로 넣네",
-          "reply": true
-        },
-        {
-          "id": "368065",
-          "text": "그거 설정에 있음 AI 설정에서 창고로 안들어가게 하든가 ㅋㅋㅋ 근데 창고로 들어가두는게 인벤에 템 꽉차서 템 덜들어가게 할일도 없고 좋은거임",
-          "reply": true
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122597",
-      "title": "헤라가 멘헤라섭이라고 말이많지만 폭군아래가 거기출신임",
-      "publishedAt": "2026-12-19T18:23:08+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122597",
-      "recommended": false,
-      "contentText": "그러니 외창털기 수준 ㅈㄴ 심해서\n\n조신한 포세라인이나 우승애들 어이없을듯",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368042",
-          "text": "그게 뭔 의미가 있냐 ㅋㅋㅋ 그 폭군이랑 아래도 절레절레 하게 만든 송키 그 미친새끼가 레전드인거지 ㅋㅋㅋ 그새끼 때문에 멘헤라섭 다 떠나고 있는거다",
-          "reply": false
-        },
-        {
-          "id": "368047",
-          "text": "송키애들 포세넘어와서 폭군하고 외창 싸움하는데 폭군애들이 송키말투따라한거라매 ㅋㅋㅋㅋㅋㅋ 그거보고 개웃겻는데",
-          "reply": true
-        },
-        {
-          "id": "368044",
-          "text": "폭군 아래 애들 비하발언,패드립 난무...\n일단 깨롱이 부터가 정신적으로 문제 있는듯",
-          "reply": false
-        },
-        {
-          "id": "368051",
-          "text": "헤라는 더 심해 폭군 아래 정도면 헤라에서는 암전한 편임",
-          "reply": true
-        },
-        {
-          "id": "368057",
-          "text": "헤라에서 오래 절여져봐 그분들 채팅보면 매너인이다",
-          "reply": true
-        },
-        {
-          "id": "0",
-          "text": "닌텐도, AI로 게임 파일 손실 없이 줄이는 특허 출원\n\n1/20",
-          "reply": false
-        },
-        {
-          "id": "368048",
-          "text": "헤라에서 얌전한 수준이야 그정도 채팅은",
-          "reply": false
-        },
-        {
-          "id": "368072",
-          "text": "폭군 디게 신사적이었는데,,",
-          "reply": false
-        },
-        {
-          "id": "368074",
-          "text": "우승 애들도 채팅 개역겹던데 머가 조신함 ㅋㅋㅋㅋ",
-          "reply": false
-        },
-        {
-          "id": "368080",
-          "text": "오늘 본거는 너거미가 덤프에 갈렸는데 그게 노루인지 알고 뿌렸더라 이거 였을카나",
-          "reply": false
-        },
-        {
-          "id": "368082",
-          "text": "명원쿤!!!",
-          "reply": true
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
-    },
-    {
-      "id": "122596",
-      "title": "형들 제우스 전설 ㅁ신석 시세좀 알려주세요",
-      "publishedAt": "2026-12-19T18:21:00+09:00",
-      "url": "https://gall.dcinside.com/mgallery/board/view/?id=zeusthegodofpride&no=122596",
-      "recommended": false,
-      "contentText": "판매하려는데 ㅜㅜ\n\n시세를 몰라요",
-      "contentStatus": "text",
-      "contentFetchedAt": "2026-12-19T21:40:12.382232+00:00",
-      "comments": [
-        {
-          "id": "368045",
-          "text": "전설 영웅 희귀 중에 뭔지부터 말해",
-          "reply": false
-        },
-        {
-          "id": "368064",
-          "text": "전설입니다",
-          "reply": false
-        },
-        {
-          "id": "368094",
-          "text": "포세같이 용캐 모여있는 섭이면 10만에 한번 올려보고 별거없는 거지섭이면 5~6만선에 올리셈",
-          "reply": false
-        },
-        {
-          "id": "368216",
-          "text": "제우스전설신석 안팔려",
-          "reply": false
-        }
-      ],
-      "commentsStatus": "ok",
-      "commentsTruncated": false,
-      "commentsFetchedAt": "2026-12-19T21:40:12.382232+00:00"
+      "commentsFetchedAt": "2026-12-20T01:23:48.627339+00:00"
     }
   ]
 }
